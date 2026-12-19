@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#660099">
-<meta name="description" content="Educational contact lens optics calculators for ocular refraction, corneal astigmatism and axial length estimation.">
-<title>CL Calculator</title>
+<meta name="description" content="Educational calculator converting spectacle refraction to the corneal plane.">
+<title>Ocular refraction · CL Calculator</title>
 <link rel="icon" href="contact-lenses-192.png" type="image/png">
 <link rel="stylesheet" href="styles.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -20,13 +20,12 @@
   <div class="wrap head">
     <div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div>
     <div><h1>CL Calculator</h1><p>Optometry · University of Manchester</p></div>
-    <span class="version">v0.3</span>
+    <span class="version">v0.3.1</span>
   </div>
 </header>
 <main class="wrap">
-  <nav aria-label="Calculators" class="nav"><a href="#ocular">Ocular refraction</a><a href="#cornea">Corneal astigmatism</a><a href="axial-length.html">Axial length</a></nav>
-  <div class="workspace">
-    <section class="panel" id="ocular" aria-labelledby="ocular-title">
+  <nav aria-label="Calculators" class="nav"><a aria-current="page" href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a></nav>
+    <section class="panel calculator-panel" id="ocular" aria-labelledby="ocular-title">
       <div class="panel-heading"><h2 id="ocular-title">Ocular refraction</h2><p>Convert a spectacle refraction to the corneal plane.</p></div>
       <div class="panel-body">
         <div class="fields">
@@ -51,32 +50,6 @@
         <div class="actions"><button id="clear-ocular" class="secondary">Clear</button><button id="example-ocular" class="secondary">Load example</button></div>
       </div>
     </section>
-    <section class="panel" id="cornea" aria-labelledby="cornea-title">
-      <div class="panel-heading"><h2 id="cornea-title">Corneal astigmatism</h2><p>Approximate conversion between difference in K readings and cylindrical power.</p></div>
-      <div class="panel-body">
-        <div class="rule"><strong>Rule of thumb</strong><span>0.10 mm difference ≈ 0.50 D</span></div>
-        <div class="conversion">
-          <h3>Difference in Ks → astigmatism</h3>
-          <label for="kdiff">Difference in corneal radii <span class="unit">mm</span><input id="kdiff" type="text" inputmode="decimal" value="0.15" autocomplete="off" aria-describedby="k-error"></label>
-          <p class="error" id="k-error" role="status"></p>
-          <div class="small-result"><span>Anticipated cylinder magnitude</span><output id="astig-out" aria-live="polite">—</output></div>
-        </div>
-        <div class="conversion">
-          <h3>Astigmatism → difference in Ks</h3>
-          <label for="astig">Corneal astigmatism magnitude <span class="unit">D</span><input id="astig" type="text" inputmode="decimal" value="2.00" autocomplete="off" aria-describedby="astig-error"></label>
-          <p class="error" id="astig-error" role="status"></p>
-          <div class="small-result"><span>Expected difference in radii</span><output id="k-out" aria-live="polite">—</output></div>
-        </div>
-        <details open class="working">
-          <summary>How it works</summary>
-          <div class="equation"><span>mm × 5 ≈ D</span><span>D ÷ 5 ≈ mm</span></div>
-          <p class="note">This is an approximation, not an exact calculation from the two individual corneal radii. Cylinder values here are magnitudes.</p>
-          <p class="note">If refractive astigmatism corresponds to regular anterior corneal astigmatism, the minus-cylinder axis corresponds to the flatter corneal meridian. For example, −2.00 / −1.00 × 60 suggests a flatter meridian at 60 and a steeper meridian at 150 under that assumption.</p>
-        </details>
-        <div class="actions"><button id="clear-cornea" class="secondary">Clear</button><button id="example-cornea" class="secondary">Load example</button></div>
-      </div>
-    </section>
-  </div>
   <section class="install-panel" aria-label="Install the app">
   <button id="install-app" class="secondary" hidden>Install CL Calculator</button>
   <details id="install-help"><summary>Install on your device</summary>
@@ -84,7 +57,7 @@
   </details>
   <p id="offline-status" role="status">Checking offline availability…</p>
 </section>
-<footer>Educational prototype · Calculations run locally in your browser. No patient data is saved. Verify results independently before clinical use.</footer>
+<footer>Educational prototype · Calculations run locally in your browser. No patient data is saved. Verify results independently before clinical use.<br><span class="credit">Developed by PB Morgan with AI assistance · 2026</span></footer>
 </main>
 </body>
 </html>

@@ -41,15 +41,23 @@ function updateCornea(){
   updateConversion("astig","k-out","astig-error",math.dToK,"mm");
 }
 function assign(ids,vals){ids.forEach((id,i)=>{$(id).value=vals[i];});}
-ocularIds.forEach(id=>$(id).addEventListener("input",updateOcular));
-["kdiff","astig"].forEach(id=>$(id).addEventListener("input",updateCornea));
-document.querySelectorAll("[data-sign]").forEach(btn=>btn.addEventListener("click",()=>{
-  const el=$(btn.dataset.sign),value=el.value.trim().replace(/−/g,"-");
-  el.value = value.startsWith("-") ? value.slice(1) : "-" + value.replace(/^\+/,"");
-  el.focus(); updateOcular();
-}));
-$("clear-ocular").addEventListener("click",()=>{assign(ocularIds,["","","",""]);updateOcular();$("sphere").focus();});
-$("example-ocular").addEventListener("click",()=>{assign(ocularIds,["-10.25","-0.75","2","10"]);updateOcular();});
-$("clear-cornea").addEventListener("click",()=>{assign(["kdiff","astig"],["",""]);updateCornea();$("kdiff").focus();});
-$("example-cornea").addEventListener("click",()=>{assign(["kdiff","astig"],["0.15","2.00"]);updateCornea();});
-updateOcular();updateCornea();
+
+if ($("ocular")) {
+  ocularIds.forEach(id=>$(id).addEventListener("input",updateOcular));
+  document.querySelectorAll("[data-sign]").forEach(btn=>btn.addEventListener("click",()=>{
+    const el=$(btn.dataset.sign),value=el.value.trim().replace(/−/g,"-");
+    el.value = value.startsWith("-") ? value.slice(1) : "-" + value.replace(/^\+/,"");
+    el.focus(); updateOcular();
+  }));
+  $("clear-ocular").addEventListener("click",()=>{assign(ocularIds,["","","",""]);updateOcular();$("sphere").focus();});
+  $("example-ocular").addEventListener("click",()=>{assign(ocularIds,["-10.25","-0.75","2","10"]);updateOcular();});
+  updateOcular();
+  // Keep old links to the former corneal section working.
+  if (window.location.hash === "#cornea") window.location.replace("corneal-astigmatism.html");
+}
+if ($("cornea")) {
+  ["kdiff","astig"].forEach(id=>$(id).addEventListener("input",updateCornea));
+  $("clear-cornea").addEventListener("click",()=>{assign(["kdiff","astig"],["",""]);updateCornea();$("kdiff").focus();});
+  $("example-cornea").addEventListener("click",()=>{assign(["kdiff","astig"],["0.15","2.00"]);updateCornea();});
+  updateCornea();
+}

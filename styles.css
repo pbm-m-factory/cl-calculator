@@ -88,3 +88,5 @@ select{display:block;width:100%;padding:11px 13px;margin-top:6px;min-height:49px
 
 @media(max-width:600px){.brand-icon{width:60px;height:60px}.head{gap:10px}.head h1{font-size:24px}.version{padding:3px 6px}}
 @media(max-width:360px){.brand-icon{width:48px;height:48px}.head h1{font-size:21px}.head p{font-size:12px}}
+
+.calculator-panel{max-width:720px;margin:0 auto}
