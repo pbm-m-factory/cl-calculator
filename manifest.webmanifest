@@ -10,19 +10,19 @@
   "theme_color": "#153a52",
   "icons": [
     {
-      "src": "optometry-manchester-192.png",
+      "src": "contact-lenses-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "optometry-manchester-512.png",
+      "src": "contact-lenses-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "optometry-manchester-maskable.png",
+      "src": "contact-lenses-maskable.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
