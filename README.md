@@ -1,0 +1,32 @@
+# CL Calculator v0.2
+
+A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
+
+## Test locally
+Unzip the package and double-click `index.html`. No installation, accounts, network or server required. The calculator opens with the original worksheet examples. Clear and Load example buttons are provided.
+
+## Publish via GitHub Pages
+1. Create a repository under your GitHub account, e.g. `cl-calculator`. If using GitHub Free, choose a public repository only if you are comfortable making its code public. Private repositories require an eligible plan for Pages.
+2. Upload the contents of this folder to the repository root (including index.html, axial-length.html, styles.css, calculations.js, app.js, axial-length.js and icon.svg, manifest.webmanifest, pwa.js, sw.js, .nojekyll and the PNG icons). The README is useful for maintenance.
+3. In the repository, select Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save.
+4. After deployment, use the published Pages URL shown in Settings, e.g. https://pbm-m-factory.github.io/cl-calculator/.
+5. Test on actual teaching devices before distributing the URL.
+
+## Calculation details
+- Source: original teaching worksheet, tabs "Calculating ocular refraction" and "DIfference in Ks <-> Corneal astigmatism".
+- BVD is entered in mm, converted internally to metres.
+- Axis meridian power = sphere; perpendicular meridian = sphere + cylinder. Apply F' = F/(1 − dF) to both individually; reconstructed sphere = corrected axis meridian, cylinder = difference. Axis unchanged for nonzero cylinder. Intermediate meridian labels are corrected from the source. Both plus- and minus-cylinder notation supported without automatic transposition.
+- Sphere and cylinder independently rounded to nearest 0.25 D, matching the source sheet's ROUND convention (halves away from zero).
+- An axis is unnecessary for a spherical result and is omitted when rounded cylinder equals zero. For a purely spherical input the intermediate meridians are equivalent.
+- K conversion uses the source's rule-of-thumb magnitude: D ≈ mm × 5 and mm ≈ D ÷ 5, not exact keratometry. The corneal axis note is qualified because refractive astigmatism does not always match anterior corneal astigmatism.
+- Original examples: −10.25 / −0.75 × 2 at 10 mm → −9.30 / −0.61 × 2 (display precision); rounded −9.25 / −0.50 × 2. 0.15 mm → 0.75 D; 2.00 D → 0.40 mm.
+
+## Axial length estimation
+The third calculator uses the **Academy 2024 model** (Morgan PB, McCullough SJ, Saunders KJ, McParland M. Performance of an axial length equation derived from standard optometric and demographic measures).
+Verified against Philip Morgan's presentation "Axial length update", slide 31, with study limits and cycloplegic input definition from slide 29. A = 1/(0.19992/k + 0.00068S − 0.00005y + 0.00043g + 0.01690), where k is mean anterior corneal radius in mm, S is cycloplegic spherical equivalent in D, y is age in years, and g is 1 female or 0 male. The app calculates k and S from both K radii and spherocylindrical refraction. Example: age 10, male, K1 7.90 and K2 7.70 mm, sphere −3.00 and cylinder −0.50 D gives 25.11 mm. Reported limits of agreement are ±0.69 mm (MiSight dataset) and ±0.81 mm (CYPRESS dataset); these are not personalised prediction intervals. The model was developed in juvenile myopes, and is not suitable for monitoring individual axial length changes. A conservative input check rejects K radii outside 4–12 mm to help prevent unit-entry errors; this is not the model's published validation range. An extrapolation warning is shown for age outside approximately 6–15 years or non-myopic SER.
+ 
+## Automated calculation tests
+The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
+
+## Scope
+This is v0.2, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. There are no third-party dependencies. The hosted app includes a web app manifest and service worker that precaches the two pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
