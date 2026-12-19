@@ -1,4 +1,4 @@
-# CL Calculator v0.2.2
+# CL Calculator v0.3
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
 
@@ -29,4 +29,4 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.2.2, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. There are no third-party dependencies. The hosted app includes a web app manifest and service worker that precaches the two pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.3, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the two pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
