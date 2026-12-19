@@ -1,4 +1,4 @@
-# CL Calculator v0.2
+# CL Calculator v0.2.1
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
 
@@ -7,7 +7,7 @@ Unzip the package and double-click `index.html`. No installation, accounts, netw
 
 ## Publish via GitHub Pages
 1. Create a repository under your GitHub account, e.g. `cl-calculator`. If using GitHub Free, choose a public repository only if you are comfortable making its code public. Private repositories require an eligible plan for Pages.
-2. Upload the contents of this folder to the repository root (including index.html, axial-length.html, styles.css, calculations.js, app.js, axial-length.js and icon.svg, manifest.webmanifest, pwa.js, sw.js, .nojekyll and the PNG icons). The README is useful for maintenance.
+2. Upload the contents of this folder to the repository root (including index.html, axial-length.html, styles.css, calculations.js, app.js, axial-length.js and the Optometry Manchester PNG assets, manifest.webmanifest, pwa.js, sw.js, .nojekyll and the PNG icons). The README is useful for maintenance.
 3. In the repository, select Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save.
 4. After deployment, use the published Pages URL shown in Settings, e.g. https://pbm-m-factory.github.io/cl-calculator/.
 5. Test on actual teaching devices before distributing the URL.
@@ -29,4 +29,4 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.2, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. There are no third-party dependencies. The hosted app includes a web app manifest and service worker that precaches the two pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.2.1, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. There are no third-party dependencies. The hosted app includes a web app manifest and service worker that precaches the two pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.

@@ -1,11 +1,11 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.2";
+const CACHE = PREFIX + "v0.2.1";
 const ASSETS = [
   "./", "./index.html", "./axial-length.html", "./styles.css",
   "./app.js", "./calculations.js", "./axial-length.js", "./pwa.js",
-  "./manifest.webmanifest", "./icon.svg", "./icon-192.png",
-  "./icon-512.png", "./maskable-512.png", "./apple-touch-icon.png"
+  "./manifest.webmanifest", "./optometry-manchester-192.png",
+  "./optometry-manchester-512.png", "./optometry-manchester-maskable.png", "./optometry-manchester-180.png"
 ];
 const scope = self.registration.scope;
 const urls = new Set(ASSETS.map(path=>new URL(path,scope).href));
