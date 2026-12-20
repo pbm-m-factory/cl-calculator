@@ -1,9 +1,9 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.3.2";
+const CACHE = PREFIX + "v0.4";
 const ASSETS = [
   "./", "./index.html", "./corneal-astigmatism.html", "./axial-length.html", "./styles.css",
-  "./app.js", "./calculations.js", "./axial-length.js", "./pwa.js",
+  "./app.js", "./calculations.js", "./axial-length.js", "./pwa.js", "./test-yourself.js",
   "./OpenSans-Regular.ttf", "./OpenSans-Semibold.ttf", "./OpenSans-Bold.ttf",
   "./manifest.webmanifest", "./contact-lenses-192.png",
   "./contact-lenses-512.png", "./contact-lenses-maskable.png", "./contact-lenses-180.png"

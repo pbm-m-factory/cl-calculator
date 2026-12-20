@@ -14,13 +14,14 @@
 <script src="pwa.js" defer></script>
 <script src="calculations.js" defer></script>
 <script src="axial-length.js" defer></script>
+<script src="test-yourself.js" defer></script>
 </head>
 <body>
 <header class="masthead">
   <div class="wrap head">
     <div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div>
     <div><h1>CL Calculator</h1><p>Optometry · University of Manchester</p></div>
-    <span class="version">v0.3.2</span>
+    <span class="version">v0.4</span>
   </div>
 </header>
 <main class="wrap">
@@ -68,6 +69,18 @@
       <div class="actions"><button id="clear-al" class="secondary">Clear</button><button id="example-al" class="secondary">Load example</button></div>
     </div>
   </section>
+  <details class="panel practice-panel" data-practice="axial">
+    <summary>Test yourself <span>Optional practice</span></summary>
+    <div class="practice-body">
+      <p class="practice-prompt"></p>
+      <p class="note practice-instructions"></p>
+      <form hidden>
+        <div class="fields practice-fields"></div>
+        <div class="actions practice-actions"><button type="submit" class="secondary practice-check">Check answer</button><button type="button" class="secondary practice-next" hidden>New question</button></div>
+      </form>
+      <div class="practice-feedback" role="status" aria-live="polite" hidden></div>
+    </div>
+  </details>
   <section class="install-panel" aria-label="Install the app">
   <button id="install-app" class="secondary" hidden>Install CL Calculator</button>
   <details id="install-help"><summary>Install on your device</summary>
