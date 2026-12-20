@@ -27,6 +27,12 @@ document.querySelectorAll("[data-sign]").forEach(btn=>btn.addEventListener("clic
  const input=el(btn.dataset.sign),v=input.value.trim().replace(/−/g,"-");
  input.value=v.startsWith("-")?v.slice(1):"-"+v.replace(/^\+/,"");input.focus();updateAL();
 }));
-el("example-al").addEventListener("click",()=>{["10","0","7.90","7.70","-3.00","-0.50"].forEach((v,i)=>el(ids[i]).value=v);updateAL();});
+let lastAxialExample;
+el("example-al").addEventListener("click",()=>{
+ const next=alMath.example("axial",lastAxialExample,ids.map(id=>el(id).value));
+ lastAxialExample=next;
+ next.forEach((v,i)=>el(ids[i]).value=v);
+ updateAL();
+});
 el("clear-al").addEventListener("click",()=>{ids.forEach(id=>el(id).value="");updateAL();el("age").focus();});
 updateAL();

@@ -58,7 +58,38 @@
     if (!Number.isFinite(length)) throw new Error("The predicted axial length is outside the numerical range.");
     return {k,ser,length,reciprocal,outsidePopulation:age<6||age>15||ser>=0};
   };
-  const api = {parse,quarter,orthogonal,vertex,ocular,kToD,dToK,axialLength};
+  // Synthetic teaching examples; these ranges are deliberately conservative,
+  // not clinical reference limits. Sample in standard prescription increments.
+  const randInt = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
+  const decimal = n => n.toFixed(2);
+  const example = (topic, previous = [], current = []) => {
+    const make = () => {
+      if (topic === "ocular") {
+        const sphere = randInt(-24,20) / 4;
+        const cylinder = -randInt(0,10) / 4;
+        return [decimal(sphere),decimal(cylinder),cylinder === 0 ? "" : String(randInt(1,36)*5),String(randInt(10,14))];
+      }
+      if (topic === "cornea") {
+        // Independent examples for the two conversion directions.
+        return [decimal(randInt(1,12)*0.05),decimal(randInt(1,12)*0.25)];
+      }
+      if (topic === "axial") {
+        // Stay inside the original model's juvenile myopic study population.
+        const k1 = randInt(153,162)/20;
+        const k2 = k1-randInt(1,6)/20;
+        return [String(randInt(8,12)),String(randInt(0,1)),decimal(k1),decimal(k2),decimal(-randInt(3,16)/4),decimal(-randInt(0,5)/4)];
+      }
+      throw new Error("Unknown example topic");
+    };
+    const same = (a,b) => a.length === b.length && a.every((v,i)=>parse(v) === parse(b[i]));
+    // On the corneal page, ensure BOTH independently displayed cases change.
+    const repeats = (next, old) => same(next,old) || (topic === "cornea" &&
+      next.some((v,i)=>parse(v)===parse(old[i])));
+    let next;
+    do { next=make(); } while(repeats(next,previous)||repeats(next,current));
+    return next;
+  };
+  const api = {parse,quarter,orthogonal,vertex,ocular,kToD,dToK,axialLength,example};
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CLMath = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

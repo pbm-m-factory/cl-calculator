@@ -41,6 +41,13 @@ function updateCornea(){
   updateConversion("astig","k-out","astig-error",math.dToK,"mm");
 }
 function assign(ids,vals){ids.forEach((id,i)=>{$(id).value=vals[i];});}
+const lastExamples = {};
+function loadExample(topic, ids, update) {
+  const next = math.example(topic,lastExamples[topic],ids.map(id=>$(id).value));
+  lastExamples[topic] = next;
+  assign(ids,next);
+  update();
+}
 
 if ($("ocular")) {
   ocularIds.forEach(id=>$(id).addEventListener("input",updateOcular));
@@ -50,7 +57,7 @@ if ($("ocular")) {
     el.focus(); updateOcular();
   }));
   $("clear-ocular").addEventListener("click",()=>{assign(ocularIds,["","","",""]);updateOcular();$("sphere").focus();});
-  $("example-ocular").addEventListener("click",()=>{assign(ocularIds,["-10.25","-0.75","2","10"]);updateOcular();});
+  $("example-ocular").addEventListener("click",()=>loadExample("ocular",ocularIds,updateOcular));
   updateOcular();
   // Keep old links to the former corneal section working.
   if (window.location.hash === "#cornea") window.location.replace("corneal-astigmatism.html");
@@ -58,6 +65,6 @@ if ($("ocular")) {
 if ($("cornea")) {
   ["kdiff","astig"].forEach(id=>$(id).addEventListener("input",updateCornea));
   $("clear-cornea").addEventListener("click",()=>{assign(["kdiff","astig"],["",""]);updateCornea();$("kdiff").focus();});
-  $("example-cornea").addEventListener("click",()=>{assign(["kdiff","astig"],["0.15","2.00"]);updateCornea();});
+  $("example-cornea").addEventListener("click",()=>loadExample("cornea",["kdiff","astig"],updateCornea));
   updateCornea();
 }

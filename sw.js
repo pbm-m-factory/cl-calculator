@@ -1,6 +1,6 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.4";
+const CACHE = PREFIX + "v0.4.1";
 const ASSETS = [
   "./", "./index.html", "./corneal-astigmatism.html", "./axial-length.html", "./styles.css",
   "./app.js", "./calculations.js", "./axial-length.js", "./pwa.js", "./test-yourself.js",
