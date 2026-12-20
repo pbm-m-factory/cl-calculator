@@ -65,8 +65,8 @@
   const example = (topic, previous = [], current = []) => {
     const make = () => {
       if (topic === "ocular") {
-        const sphere = randInt(-24,20) / 4;
-        const cylinder = -randInt(0,10) / 4;
+        const sphere = randInt(-60,40) / 4;
+        const cylinder = -randInt(0,24) / 4;
         return [decimal(sphere),decimal(cylinder),cylinder === 0 ? "" : String(randInt(1,36)*5),String(randInt(10,14))];
       }
       if (topic === "cornea") {
