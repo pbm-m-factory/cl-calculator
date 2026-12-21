@@ -1,6 +1,6 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.6.0-beta.1";
+const CACHE = PREFIX + "v0.6.0";
 const ASSETS = [
   "./", "./index.html", "./corneal-astigmatism.html", "./axial-length.html", "./rigid-lens-simulator.html", "./soft-toric-simulator.html", "./toric.css", "./toric.js", "./toric-calculations.js", "./styles.css",
   "./app.js", "./calculations.js", "./axial-length.js", "./pwa.js", "./test-yourself.js",
