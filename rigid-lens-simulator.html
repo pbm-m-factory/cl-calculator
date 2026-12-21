@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="contact-lenses-192.png" type="image/png"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="contact-lenses-180.png"><meta name="theme-color" content="#660099"><meta name="apple-mobile-web-app-capable" content="yes"><script src="pwa.js" defer></script><title>Rigid lens simulator · CL Calculator</title>
+<style>
+:root{--purple:#642b89;--ink:#22233a;--muted:#626578;--line:#e7e5eb;--paper:#f5f4f8;--green:#94f633}*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--paper)}header{background:#29173b;color:white;padding:24px max(24px,calc((100vw - 1440px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}header h1{font-size:clamp(25px,3vw,38px);margin:0;font-weight:650;letter-spacing:-.04em}header p{margin:5px 0 0;color:#ded4e9}header small{color:#d6bedf;white-space:nowrap}.layout{max-width:1440px;margin:auto;padding:24px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}.card{border:1px solid var(--line);background:white;border-radius:16px;padding:20px;box-shadow:0 3px 12px #27223908}.controls{position:sticky;top:14px}.controls h2,.card h2{font-size:18px;letter-spacing:-.025em;margin:0 0 12px}.controls h3{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--purple);margin:22px 0 10px}.hint{font-size:12px;color:var(--muted);margin:6px 0 12px}.control{margin:12px 0}.control>div{display:flex;justify-content:space-between;align-items:center;gap:8px}label{font-size:13px;font-weight:600}output{font-size:13px;font-variant-numeric:tabular-nums;font-weight:650;color:var(--purple)}input[type=range]{width:100%;accent-color:var(--purple);margin:6px 0 0}select,button{font:inherit;border:1px solid #d8d3df;border-radius:9px;padding:8px 12px;color:var(--ink);background:white}select{width:100%;font-size:13px}button{cursor:pointer;font-size:13px;font-weight:650}button:hover{background:#f1ebf7}button.primary{background:var(--purple);color:white;border:0}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #b88ed5;outline-offset:3px}.btnrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}details{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}summary{cursor:pointer;font-size:13px;font-weight:650;color:var(--purple)}.stage{display:grid;gap:16px;min-width:0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.metric{padding:14px 15px;border:1px solid var(--line);background:white;border-radius:13px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:22px;letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums}.metric small{font-size:11px;color:var(--muted)}.views{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px}.viewhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}.viewhead small{color:var(--muted)}canvas{display:block;width:100%;height:auto;border-radius:11px;touch-action:none}#section{aspect-ratio:1.55;background:#f8f8fc}#map{aspect-ratio:1;background:#121b1b;cursor:crosshair}#mesh{aspect-ratio:2.3;background:#f7f6fb}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}.swatch{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}.scale{height:9px;border-radius:5px;background:linear-gradient(to right,#13261b,#376b24,#75b92a,#b8f73b,#edff98);margin-top:14px}.scale-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.probe{font-size:13px;margin-top:8px}.viewcontrols{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px}.viewcontrols .control{flex:1;min-width:115px;margin:0}.note{padding:12px 14px;background:#f5f0f9;border-left:3px solid var(--purple);border-radius:7px;color:#53435e;font-size:13px;margin-top:12px}.explain{display:grid;grid-template-columns:1fr 1fr;gap:14px}.explain p{font-size:13px;margin:7px 0;color:var(--muted)}footer{text-align:center;font-size:12px;color:var(--muted);padding:14px 20px 30px}a{color:var(--purple)}@media(max-width:1070px){.views{grid-template-columns:1fr}.view.mapcard{max-width:none}#map{max-width:500px;margin:auto}.metrics{grid-template-columns:1fr 1fr}}@media(max-width:680px){header{padding:18px;align-items:start}header small{display:none}.layout{padding:12px;grid-template-columns:1fr;gap:12px}.controls{position:static}.card{padding:14px}.explain{grid-template-columns:1fr}.metrics{gap:7px}.metric strong{font-size:20px}}
+
+#mesh{aspect-ratio:1100/650;background:#f2f5fa;cursor:grab}#mesh:active{cursor:grabbing}
+.viewer-toolbar{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0 13px}.viewer-toolbar button[aria-pressed=true],#auto[aria-pressed=true]{background:var(--purple);color:white;border-color:var(--purple)}
+.viewer-stage{position:relative;border:1px solid #e2e7ee;border-radius:12px;overflow:hidden;background:#f2f5fa}.viewer-help,.axis-tag{position:absolute;pointer-events:none;font-size:12px;color:#646879;background:#ffffffd9;border-radius:6px;padding:4px 8px}.viewer-help{bottom:10px;left:10px}.axis-tag{top:10px;right:10px}#meshError{padding:15px}.viewer-options{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 8px}.viewer-options label{display:flex;align-items:center;gap:5px}.viewer-options input{accent-color:var(--purple)}.thickness-gradient{height:9px;border-radius:5px;background:linear-gradient(to right,#1e1a54,#304f97,#1c9ba4,#80cd5f,#ffe77b);margin-top:12px}.map-select{display:flex;gap:7px;margin:0 0 10px;align-items:center}.map-select select{min-width:0}.map-select label{font-size:11px;white-space:nowrap}.map-select select:last-child{max-width:110px}button:disabled{opacity:.45;cursor:default}.viewer-toolbar .swatch{margin-right:6px}@media(max-width:680px){.axis-tag,.viewer-help{font-size:10px}.viewer-help{bottom:3px;left:3px}.axis-tag{top:3px;right:3px}.viewcontrols{gap:10px}}
+
+#optics,#comparison,#practice,#explorer{scroll-margin-top:18px}.teaching-nav{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 8px}.teaching-nav a{font-size:13px}.example-panel{border-bottom:1px solid var(--line);padding:0 0 12px;margin-bottom:8px}.example-panel button{width:100%}.example-panel .hint{margin-bottom:0}.optic-layout{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.4fr);gap:16px;align-items:center}.optic-values{display:grid;grid-template-columns:1fr 1fr;gap:8px}.optic-values>div{border:1px solid var(--line);border-radius:10px;padding:10px}.optic-values span,.optic-values small{display:block;font-size:11px;color:var(--muted)}.optic-values strong{display:block;font-size:22px}.clearance-caption{font-size:12px;font-weight:650;color:var(--muted);margin:12px 0 5px}#clearanceProfile{background:#f8f8fc}.comparison-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 4px}.comparison-controls label{display:flex;flex-direction:column;gap:4px}.comparison-controls label[hidden]{display:none}.compare-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px}.compare-card{border:1px solid var(--line);padding:10px;border-radius:12px;min-width:0}.compare-card h3{margin:0;font-size:15px}.compare-sub{font-size:12px;color:var(--muted);min-height:34px;margin:4px 0 8px}.compare-tear{margin-top:8px;cursor:grab}.compare-card dl{font-size:12px;margin:10px 0}.compare-card dl div{display:flex;justify-content:space-between;gap:5px;border-top:1px solid var(--line);padding:5px 0;align-items:baseline}.compare-card dt{color:var(--muted);flex-shrink:0}.compare-card dd{font-variant-numeric:tabular-nums;font-weight:650;text-align:right;margin:0;overflow-wrap:anywhere}.compare-card button{width:100%}#comparison details,#practice details{margin-top:0;padding-top:0;border:0}#comparison summary,#practice summary{font-size:18px}#quizNumber{font:inherit;border:1px solid #d8d3df;border-radius:9px;padding:8px 12px;display:block;width:100%;max-width:200px;margin-top:6px}.quizbox{border:1px solid var(--line);border-radius:11px;padding:16px;margin-top:12px}.quizbox p:first-child{margin:0 0 12px}#quizChoices{max-width:440px;display:block;margin-top:6px}.quizbox .note{margin-bottom:0}.fit-show-all{font-size:12px}
+@media(max-width:1070px){.comparison-controls{grid-template-columns:repeat(2,1fr)}.optic-layout{grid-template-columns:1fr}}@media(max-width:560px){.compare-grid{grid-template-columns:1fr}.compare-card canvas{max-width:330px;margin-left:auto;margin-right:auto}.compare-sub{min-height:0}.comparison-controls{grid-template-columns:1fr}.optic-values{grid-template-columns:1fr 1fr}}
+.tear-mode{display:grid;grid-template-columns: minmax(130px,1fr) minmax(0,2fr);align-items:center;gap:10px;margin-top:14px}.comparison-controls label.compare-anchor{grid-column:span 2}.tear-mode select:disabled,.comparison-controls select:disabled{opacity:.65;cursor:not-allowed}@media(max-width:560px){.tear-mode{grid-template-columns:1fr;gap:4px}.comparison-controls label.compare-anchor{grid-column:span 1}}
+@font-face{font-family:'Open Sans';src:url('OpenSans-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('OpenSans-Semibold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Open Sans';src:url('OpenSans-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--purple:#660099;--paper:#f5f5f5;--ink:#252525;--muted:#515151;--line:#d8d8d8}
+body{font-family:'Open Sans',Arial,sans-serif}
+header.masthead{display:block;background:#660099;color:#fff;padding:23px 0 25px;border-bottom:5px solid #ffcc33}
+.masthead .wrap,.calculator-nav-wrap,.sim-heading{max-width:1440px;margin:auto;padding:0 24px}
+.masthead .head{display:flex;align-items:center;gap:14px}
+.masthead .brand-icon{display:grid;place-items:center;border:1px solid #d9b4e9;background:#660099;border-radius:4px;overflow:hidden;width:76px;height:76px;flex-shrink:0}
+.masthead .brand-icon img{width:100%;height:100%;object-fit:contain;display:block}
+.masthead h1{font-size:30px;letter-spacing:-.6px;line-height:1.15;font-weight:700}
+.masthead .head p{font-size:14px;color:#fff;margin:5px 0 0}
+.masthead .version{margin-left:auto;align-self:flex-start;font-size:12px;color:#fff;padding:3px 9px;border:1px solid #d9b4e9;border-radius:6px}
+.calculator-nav-wrap .nav{display:flex;gap:12px;padding:24px 0 18px;flex-wrap:wrap}
+.calculator-nav-wrap .nav a{color:#660099;font-size:14px;text-decoration:none;border:1px solid #999;background:#fff;border-radius:4px;padding:10px 14px;font-weight:600}
+.calculator-nav-wrap .nav a:hover,.calculator-nav-wrap .nav a[aria-current=page]{background:#f5edf9;border-color:#660099}
+.calculator-nav-wrap .nav a[aria-current=page]{color:#fff;background:#660099}
+.sim-heading h2{color:#660099;font-size:23px;margin:0}
+.sim-heading p{font-size:14px;margin:6px 0;color:#515151}
+.layout{padding-top:14px}
+@media(max-width:780px){header.masthead{padding:17px 0}.masthead .wrap,.calculator-nav-wrap,.sim-heading{padding:0 16px}.calculator-nav-wrap .nav{padding-top:17px}.masthead .brand-icon{width:54px;height:54px}.masthead h1{font-size:24px}.masthead .head{gap:10px}.masthead .head p{font-size:12px}}
+@media(max-width:400px){.masthead .version{font-size:10px;padding:2px 4px}.masthead .head{flex-wrap:wrap}.calculator-nav-wrap .nav{gap:8px}.calculator-nav-wrap .nav a{font-size:13px;padding:8px 10px}}
+
+.install-panel{max-width:1392px;margin:0 auto;padding:14px 24px}.install-panel details{margin-top:0}.install-panel #offline-status{font-size:13px;color:var(--muted)}
+</style></head><body>
+<header class="masthead">
+  <div class="wrap head">
+    <div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div>
+    <div><h1>CL Calculator</h1><p>Optometry · University of Manchester</p></div>
+    <span class="version">v0.5.0</span>
+  </div>
+</header>
+<div class="calculator-nav-wrap"><nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a aria-current="page" href="rigid-lens-simulator.html">Rigid lens simulator</a></nav></div>
+<div class="sim-heading"><h2>Rigid lens simulator</h2><p>Explore corneal shape, lens fit and the post-lens tear film. <a href="#explorer">Open 3D assembly ↓</a></p></div>
+<main class="layout"><aside class="card controls"><h2>Fitting parameters</h2><div class="example-panel"><button class="primary" id="loadExample">Load example</button><p id="exampleLabel" class="hint">Start with the default fit, or load a teaching scenario.</p></div>
+<h3>Cornea</h3><div id="corneaControls"></div>
+<h3>Rigid lens</h3><label for="preset">Lens design</label><select id="preset"><option value="led9">Ledaperm 9.00 mm · model</option><option value="led96">Ledaperm 9.60 mm · model</option><option value="maxim">Maxim 9.30 mm · model</option><option value="quantum">Quantum 9.60 mm · model</option><option value="custom">Custom three-curve lens</option></select><p class="hint" id="presetInfo"></p><div id="lensControls"></div><div class="btnrow"><button id="fitFlat">Flatter fit</button><button id="fitSteep">Steeper fit</button><button id="align">On flat K</button></div>
+<details><summary>Advanced lens geometry</summary><div id="advancedControls"></div><p class="hint">Editing geometry switches to a custom lens. Circular peripheral segments are joined continuously; production blends are not modelled.</p></details>
+<h3>Lens position</h3><div id="positionControls"></div><div class="btnrow"><button id="centre">Centre lens</button><button id="reset" class="primary">Reset all</button></div>
+</aside>
+<section class="stage"><nav class="teaching-nav" aria-label="Explore"><a href="#explorer">3D assembly</a><a href="#optics">Tear-lens optics</a><a href="#comparison" id="compareJump">Compare fittings</a><a href="#practice" id="quizJump">Test yourself</a></nav><div class="metrics"><div class="metric"><span>Central clearance</span><strong id="central">—</strong><small>At lens centre</small></div><div class="metric"><span>Mean clearance</span><strong id="mean">—</strong><small>Under lens footprint</small></div><div class="metric"><span>Tear lens power</span><strong id="power">—</strong><small id="powerAxis">Thin-lens estimate</small></div><div class="metric"><span>Tear volume</span><strong id="volume">—</strong><small>Geometric estimate</small></div></div>
+<div class="views"><article class="card view"><div class="viewhead"><h2>Cross-section</h2><small id="sectionAxis">180°</small></div><canvas id="section" width="780" height="503" aria-label="Section through the lens and cornea"></canvas><div class="legend"><span><i class="swatch" style="background:#85a8e0"></i>Rigid lens</span><span><i class="swatch" style="background:#7bddba"></i>Tear film</span><span><i class="swatch" style="background:#d8a99e"></i>Cornea</span></div><div class="viewcontrols" id="sectionControls"></div><div class="clearance-caption">Clearance profile · µm (vertical scale expanded)</div><canvas id="clearanceProfile" width="780" height="180" aria-label="Clearance profile in micrometres across the selected meridian"></canvas><p class="hint">Section passes through the lens centre at actual geometric scale. The separate clearance plot makes micrometre differences visible without changing the lens shape.</p></article>
+<article class="card view mapcard"><div class="viewhead"><h2 id="mapTitle">Simulated fluorescein</h2><small>Anterior view</small></div><div class="map-select"><select id="mapMode" aria-label="Map type"><option value="fluorescein">Fluorescein</option><option value="thickness">Thickness (µm)</option></select><label for="rangeMax">3D / map max</label><select id="rangeMax" aria-label="Thickness colour scale maximum"><option value="100">100 µm</option><option value="150" selected>150 µm</option><option value="300">300 µm</option><option value="600">600 µm</option><option value="1200">1200 µm</option></select></div><canvas id="map" width="480" height="480" tabindex="0" aria-label="Fluorescein clearance map. Click or use arrow keys to probe tear thickness."></canvas><div class="scale" id="mapScale"></div><div class="scale-label" id="mapScaleLabels"><span>0 µm</span><span>50 µm</span><span>100 µm</span><span>150+ µm</span></div><div class="probe" id="probe" aria-live="polite"></div><p class="hint" id="mapHint">Click or drag to sample the film. Dashed line marks the section. Brightness is a schematic mapping of clearance, not a calibrated clinical photograph.</p></article></div>
+<article class="card" id="explorer"><div class="viewhead"><h2>3D assembly</h2><small id="viewStatus">Exploded view</small></div>
+<div class="viewer-toolbar" role="group" aria-label="Visible components">
+<button data-component="all" aria-pressed="true">Assembly</button><button data-component="cornea" aria-pressed="false"><i class="swatch" style="background:#d8a99e"></i>Cornea</button><button data-component="tear" aria-pressed="false"><i class="swatch" style="background:#7bddba"></i>Tear film</button><button data-component="lens" aria-pressed="false"><i class="swatch" style="background:#85a8e0"></i>Rigid lens</button>
+</div><div class="viewer-stage"><canvas id="mesh" width="1100" height="650" tabindex="0" aria-label="Interactive three-dimensional assembly. Drag or use arrow keys to rotate; plus and minus keys zoom."></canvas><div id="meshError" hidden>3D rendering is not supported by this browser. The cross-section and maps remain available.</div><div class="viewer-help">Drag to rotate · Scroll to zoom</div><div class="axis-tag" id="axisTag"></div></div>
+<div class="legend"><span><i class="swatch" style="background:#85a8e0"></i>Rigid lens</span><span><i class="swatch" style="background:#60bb82"></i>Tear film</span><span><i class="swatch" style="background:#d8a99e"></i>Cornea</span></div>
+<div class="btnrow"><button id="assemble">Assemble</button><button id="explode">Disassemble</button><button id="auto" aria-pressed="false">▶ Auto-rotate</button><button id="topView">Anterior</button><button id="sideView">Side</button><button id="cameraReset">Reset view</button></div>
+<div class="tear-mode"><label for="tearAnchor">Tear-film geometry</label><select id="tearAnchor"><option value="true" selected>True geometry (1×)</option><option value="anterior">Preserve anterior (lens) surface</option><option value="posterior">Preserve posterior (corneal) surface</option></select></div><div class="viewcontrols" id="meshControls"></div><div class="viewcontrols" id="cameraControls"></div>
+<div class="viewer-options"><label><input id="heat3d" type="checkbox" checked> Colour tear film by thickness</label><label><input id="transparentLens" type="checkbox"> Transparent lens</label></div>
+<div id="meshScale"><div class="thickness-gradient"></div><div class="scale-label" id="meshScaleLabels"></div></div>
+<p class="hint" id="meshNote"></p></article>
+<article class="card" id="optics"><div class="viewhead"><h2>Tear-lens optics</h2><small>Central paraxial estimate</small></div><div class="optic-layout"><canvas id="powerCross" width="400" height="245" aria-label="Principal meridional powers and their axes"></canvas><div><div class="optic-values"><div><span>Flat corneal meridian</span><strong id="flatPower"></strong><small id="flatDetail"></small></div><div><span>Steep corneal meridian</span><strong id="steepPower"></strong><small id="steepDetail"></small></div></div><p class="note" id="opticInterpret"></p><p class="hint">Meridional tear power = 336 × (1/BOZR − 1/K radius). The difference between meridional powers gives the minus cylinder. Thickness and shape away from the centre are not ray traced.</p></div></div></article>
+<article class="card" id="comparison"><details id="compareDetails"><summary>Compare fittings side by side</summary><div class="comparison-controls"><label>Comparison<select id="compareMode"><option value="radius">Steeper / current / flatter BOZR</option><option value="brand">Maxim vs Quantum</option></select></label><label id="compareStepLabel">BOZR difference<select id="compareStep"><option value=".1">0.10 mm</option><option value=".2" selected>0.20 mm</option><option value=".3">0.30 mm</option></select></label><label>Display<select id="compareMap"><option value="fluorescein">Fluorescein</option><option value="thickness">Thickness map</option></select></label><label class="compare-anchor">Tear-film geometry<select id="compareAnchor"><option value="true" selected>True geometry (1×)</option><option value="anterior">Preserve anterior (lens) surface</option><option value="posterior">Preserve posterior (corneal) surface</option></select></label><label>3D tear exaggeration<select id="compareMag"><option value="1" selected>1×</option><option value="4">4×</option><option value="8">8×</option><option value="15">15×</option></select></label></div><p class="hint" id="compareContext"></p><div class="compare-grid" id="compareGrid"></div><div id="compareLegend"><div class="clearance-caption">Anterior map scale</div><div class="scale" id="compareColorBar"></div><div class="scale-label" id="compareColorLabels"></div><div class="clearance-caption" id="compare3DLabel">3D tear thickness scale</div><div class="thickness-gradient"></div><div class="scale-label" id="compare3DLabels"></div></div><div class="btnrow"><button id="compareSpin">Auto-rotate together</button><button id="compareTop">Anterior view</button><button id="compareSide">Side view</button></div><p class="hint">Drag any 3D tear film to rotate all together; isolated volumes share the same orientation, quantitative thickness colour scale (surface lighting affects appearance), and spatial scale. Click “Use this fit” to explore one in the main viewer. Branded geometries remain educational approximations.</p></details></article>
+<article class="card" id="practice"><details id="quizDetails"><summary>Test yourself</summary><p class="hint">Work out the answer before revealing the explanation. The examples use the simulator's geometric and paraxial assumptions.</p><div class="quizbox" id="quizBox"><p id="quizPrompt">Select New question to start.</p><div id="quizInputs" hidden><div id="quizChoicesWrap" hidden><label for="quizChoices">Your prediction</label><select id="quizChoices"></select></div><div id="quizNumberWrap" hidden><label id="quizNumberLabel" for="quizNumber">Your answer (D)</label><input type="number" step="0.01" id="quizNumber" placeholder="e.g. +0.50"></div></div><div class="btnrow"><button class="primary" id="quizNew">New question</button><button id="quizCheck" disabled>Check answer</button><button id="quizLoad" disabled>Explore this scenario</button></div><p id="quizFeedback" class="note" hidden aria-live="polite"></p></div></details></article>
+<article class="card"><h2>Interpret the fit</h2><div class="note" id="interpret"></div><div class="explain"><div><p><strong>Optical estimate.</strong> Central meridional tear powers use 336 × (1/BOZR − 1/corneal radius), in dioptres. Minus-cylinder notation reflects the two principal meridians; decentration, thick-lens and higher-order optics are not included.</p></div><div><p><strong>Model limits.</strong> The lens follows the local corneal tangent using a small-angle height approximation, then seats axially at the closest sampled approach plus 2 µm. Offsets are constrained near the mathematical surface edge. Full rigid-body rotation, force balance, lids, flexure, blink and tear exchange are not modelled. This is a geometric teaching model, not a clinical fitting predictor.</p></div></div><details><summary>Geometry and sources</summary><p class="hint">Cornea: biconic surface using the principal radii and a shared eccentricity. Keratometric axis denotes the flatter principal meridian. Lens: spherical back optic zone, continuous radial periphery; Ledaperm mode approximates its published axial edge lift by a smooth interpolation. The exact proprietary curve profile is not specified and is not reproduced. Source: <a href="https://cdn.menicon.nl/uk/pdfs/Gas-Permeable-Leaflet.pdf" target="_blank" rel="noopener">Menicon GP fitting leaflet</a> (9.00/7.40 mm and 9.60/7.80 mm total/optic diameters, 0.12 mm axial edge lift). Maxim and Quantum: <a href="https://bauschsvp.co.uk/wp-content/uploads/2024/12/RGP-Fitting-Guide-2024-RGP.0012.UK_.24.pdf" target="_blank" rel="noopener">Bausch + Lomb RGP fitting guide (2024)</a>. Maxim 9.30 mm uses spherical optic and peripheral zones from the historical <a href="https://theses.lib.polyu.edu.hk/bitstream/200/690/1/b15995422.pdf#page=100" target="_blank" rel="noopener">Maxim tricurve parameter table (Table 3.1)</a>, with rounded interpolation and axial-height joins in place of exact manufactured blends. Quantum 9.60 mm uses a spherical optic zone and illustrative polynomial flattening of the periphery; its BOZD (7.60 mm), axial edge lift (0.12 mm) and polynomial coefficients are assumptions because exact manufacturer geometry is unavailable. These are educational approximations, not fitting-set replicas. Front lens surface is illustrative (constant axial thickness). Values are in mm internally. The 3D viewer uses closed triangulated components in the same coordinate system. A raw, unexaggerated mesh API is available internally for future STL or 3MF export; export is not enabled. The cornea has an illustrative 0.35 mm axial backing, and its visible patch is extended if necessary to cover the lens footprint. Display-only separation and exaggeration do not change analytical results. v0.3.1 never warps the lens to match exaggerated tears: assembled and partly separated views use 1×, and fully separated views allow translation of the lens or cornea without deformation. The true-geometry mode is default in both the main and comparison views. Exaggeration preserves either the anterior lens-facing or the posterior cornea-facing surface, necessarily distorting the other. The section plots true surfaces; the thickness profile is a separate quantitative graph. Decentration retains the original approximate tangent-height model.</p></details></article>
+</section></main><section class="install-panel" aria-label="Install the app">
+  <button id="install-app" class="secondary" hidden>Install CL Calculator</button>
+  <details id="install-help"><summary>Install on your device</summary>
+    <ul><li>iPhone or iPad: open in Safari, tap Share, then Add to Home Screen.</li><li>Android: open in Chrome, open its menu, and select Install app or Add to Home Screen.</li><li>Mac: use Safari's File → Add to Dock, or the install option in Chrome or Edge.</li><li>Windows: open in Edge or Chrome and choose the browser's app installation option.</li></ul>
+  </details>
+  <p id="offline-status" role="status">Checking offline availability…</p>
+</section><footer>Developed by PB Morgan (2026) · © University of Manchester (2026) · Teaching prototype v0.3.1</footer>
+<script>
+"use strict";
+const DEFAULT={flat:7.8,steep:7.75,axis:180,e:.5,bozr:7.8,diam:9,bozd:7.4,mid:8.8,edge:11,midWidth:.4,ael:.12,dx:0,dy:0,lift:0,angle:180,mag:4,meshMag:1,tearAnchor:"true",az:35,el:22,roll:0,zoom:1,separation:70,preset:"led9"};
+let p={...DEFAULT},probe={x:0,y:0};
+const $=id=>document.getElementById(id), clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), rad=d=>d*Math.PI/180;
+const controls={
+corneaControls:[["flat","Flat radius",6.8,9,.05,"mm",2],["steep","Steep radius",6.5,9,.05,"mm",2],["axis","Flat meridian axis",0,180,5,"°",0],["e","Corneal eccentricity",0,.8,.05,"",2]],
+lensControls:[["bozr","Back optic zone radius",6.5,9,.05,"mm",2]],
+advancedControls:[["diam","Total diameter",8,10.5,.1,"mm",2],["bozd","Back optic zone diameter",6,9,.1,"mm",2],["mid","Intermediate radius",7,14,.1,"mm",1],["edge","Peripheral radius",8,18,.1,"mm",1],["midWidth","Intermediate zone width",.1,1,.05,"mm",2]],
+positionControls:[["dx","Horizontal offset",-1.5,1.5,.1,"mm",1],["dy","Vertical offset",-1.5,1.5,.1,"mm",1],["lift","Additional axial clearance",0,100,5,"µm",0]],
+sectionControls:[["angle","Section meridian",0,180,5,"°",0]],
+meshControls:[["separation","Disassembly",0,100,1,"%",0],["meshMag","Tear thickness exaggeration",1,20,1,"×",0],["zoom","Zoom",.6,2.5,.05,"×",2]],cameraControls:[["az","Azimuth",0,360,1,"°",0],["el","Elevation",-90,90,1,"°",0],["roll","Roll",-180,180,1,"°",0]]};
+const customKeys=new Set(["diam","bozd","mid","edge","midWidth"]);
+for(const [id,arr] of Object.entries(controls))for(const [key,label,min,max,step,unit,dec] of arr){let d=document.createElement("div");d.className="control";d.innerHTML='<div><label for="'+key+'">'+label+'</label><output id="'+key+'Val" for="'+key+'"></output></div><input id="'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'">';$(id).appendChild(d);$(key).addEventListener("input",()=>{p[key]=Number($(key).value);if(id==="meshControls"||id==="cameraControls"){if(key==="az"||key==="el"||key==="roll")setAuto(false);if(key==="separation")cancelAnimationFrame(explosionAnim);changeCamera();return}if(customKeys.has(key))p.preset="custom";if(key==="flat"&&p.steep>p.flat)p.steep=p.flat;if(key==="steep"&&p.steep>p.flat)p.flat=p.steep;normalize();redraw()});}
+// Published historical Maxim 9.30 mm spherical zones (Table 3.1).
+// Radius-dependent dimensions follow the grouped table; smooth production blends are not reproduced.
+function maximParams(R){
+  const g=R<7.425?0:R<7.975?1:R<8.475?2:3;
+  const starts=[7,7.45,8,8.5],blend1=[.25,.25,.30,.35],mid=[.50,.50,.60,.70],blend2=[8.05,8.85,9.78,10.75],edge=[8.6,9.75,10.95,12.3];
+  return {bozd:[7.4,7.7,7.9,8.0][g],blend1R:R+blend1[g],mid:R+mid[g],blend2R:blend2[g]+1.5*(R-starts[g]),edge:edge[g]+2*(R-starts[g])};
+}
+function normalize(){
+  if(p.preset==="maxim"){p.bozr=clamp(p.bozr,7,9);let m=maximParams(p.bozr);p.diam=9.3;p.bozd=m.bozd;p.mid=m.mid;p.edge=m.edge;p.midWidth=(8.5-p.bozd)/2;}
+  if(p.preset==="quantum"){p.bozr=clamp(p.bozr,6.8,9);p.diam=9.6;p.bozd=7.6;p.ael=.12;}
+p.bozd=Math.min(p.bozd,p.diam-.4);p.midWidth=Math.min(p.midWidth,(p.diam-p.bozd)/2-.07);p.midWidth=Math.max(.1,p.midWidth);p.mid=Math.max(p.mid,p.bozr);p.edge=Math.max(p.edge,p.mid);let maxOffset=Math.max(0,p.steep-.08-p.diam/2),d=Math.hypot(p.dx,p.dy);if(d>maxOffset){p.dx=Math.trunc(p.dx*maxOffset/d*10)/10;p.dy=Math.trunc(p.dy*maxOffset/d*10)/10;}}
+function setPreset(k){p.preset=k;if(k==="led9"){p.diam=9;p.bozd=7.4;p.ael=.12;}if(k==="led96"){p.diam=9.6;p.bozd=7.8;p.ael=.12;}if(k==="maxim"){p.diam=9.3;}if(k==="quantum"){p.diam=9.6;p.bozd=7.6;p.ael=.12;}if(k==="custom"){p.mid=Math.max(8.8,p.bozr);p.edge=Math.max(11,p.mid);p.midWidth=.4;}normalize();redraw();}
+$("preset").onchange=()=>setPreset($("preset").value);
+$("fitFlat").onclick=()=>{p.bozr=clamp(p.flat+.2,6.5,9);normalize();redraw()};$("fitSteep").onclick=()=>{p.bozr=clamp(p.flat-.2,6.5,9);normalize();redraw()};$("align").onclick=()=>{p.bozr=p.flat;normalize();redraw()};$("centre").onclick=()=>{p.dx=p.dy=p.lift=0;redraw()};$("reset").onclick=()=>{p={...DEFAULT};probe={x:0,y:0};resetView();mapMode="fluorescein";thicknessMax=150;$("mapMode").value=mapMode;$("rangeMax").value="150";updateMapLegend();$("compareAnchor").value="true";$("compareMag").value="1";$("compareMag").disabled=true;$("exampleLabel").textContent="Default fit restored.";redraw()};
+function corneaSag(x,y){let a=rad(p.axis),u=x*Math.cos(a)+y*Math.sin(a),v=-x*Math.sin(a)+y*Math.cos(a),q=1-p.e*p.e;const t=1-q*(u*u/(p.flat*p.flat)+v*v/(p.steep*p.steep));return (u*u/p.flat+v*v/p.steep)/(1+Math.sqrt(Math.max(0,t)));}
+function sphere(r,R){return R-Math.sqrt(Math.max(0,R*R-r*r))}
+function lensSag(r){let b=p.bozd/2,h=p.diam/2,R=p.bozr;if(r<=b)return sphere(r,R);
+if(p.preset==="maxim"){
+  const m=maximParams(R),zones=[[b+.1,m.blend1R],[4.25,m.mid],[4.35,m.blend2R],[h,m.edge]];
+  let prev=b,z=sphere(b,R);
+  for(let [end,curv] of zones){if(r<=end)return z+sphere(r,curv)-sphere(prev,curv);z+=sphere(end,curv)-sphere(prev,curv);prev=end;}
+  return z;
+}
+if(p.preset==="quantum"){
+  const t=clamp((r-b)/(h-b),0,1);
+  // Illustrative polynomial periphery with continuous slope at BOZD; not the manufacturer's polynomial.
+  return sphere(r,R)-p.ael*t*t*(.6+.4*t);
+}
+if(p.preset!=="custom"){let t=clamp((r-b)/(h-b),0,1);return sphere(r,R)-p.ael*(t*t*(3-2*t));}
+let m=Math.min(b+p.midWidth,h-.05);if(r<=m)return sphere(b,R)+sphere(r,p.mid)-sphere(b,p.mid);return sphere(b,R)+sphere(m,p.mid)-sphere(b,p.mid)+sphere(r,p.edge)-sphere(m,p.edge);}
+let seating=0,tx=0,ty=0;
+function delta(x,y){return lensSag(Math.hypot(x,y))-corneaSag(x+p.dx,y+p.dy)-tx*x-ty*y}
+function seat(){const eps=.001;tx=-(corneaSag(p.dx+eps,p.dy)-corneaSag(p.dx-eps,p.dy))/(2*eps);ty=-(corneaSag(p.dx,p.dy+eps)-corneaSag(p.dx,p.dy-eps))/(2*eps);let h=p.diam/2,m=-Infinity;for(let i=0;i<=90;i++){let r=h*i/90;for(let j=0;j<180;j++){let a=j*Math.PI/90;m=Math.max(m,delta(r*Math.cos(a),r*Math.sin(a)))}}seating=m+.002+p.lift/1000;}
+function clearance(x,y){return Math.max(0,seating-delta(x,y))}
+function sampleSurfaces(x,y){let c=-corneaSag(x+p.dx,y+p.dy),back=seating-lensSag(Math.hypot(x,y))+tx*x+ty*y;return {x:x+p.dx,y:y+p.dy,cornea:c,lensBack:back,lensFront:back+.15,tearLower:c,tearUpper:Math.max(c,back)};}
+window.rigidLensGeometry={sampleSurfaces,parameters:()=>({...p}),footprintRadius:()=>p.diam/2};
+function metrics(){let h=p.diam/2,sum=0,n=0,min=Infinity,max=0;for(let i=0;i<70;i++){let r=h*Math.sqrt((i+.5)/70);for(let j=0;j<144;j++){let a=2*Math.PI*j/144,g=clearance(r*Math.cos(a),r*Math.sin(a));sum+=g;n++;min=Math.min(min,g);max=Math.max(max,g)}}let mean=sum/n;return{central:clearance(0,0),mean,volume:mean*Math.PI*h*h,min,max}}
+const signed=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(2);
+function color(g){let t=clamp(g/.15,0,1),stops=[[19,38,27],[55,107,36],[117,185,42],[184,247,59],[237,255,152]],i=Math.min(3,Math.floor(t*4)),f=t*4-i;return stops[i].map((v,j)=>Math.round(v+(stops[i+1][j]-v)*f))}
+function updateUI(){$("bozr").min=p.preset==="maxim"?7:p.preset==="quantum"?6.8:6.5;for(const arr of Object.values(controls))for(const [key,, , , ,unit,dec] of arr){$(key).value=p[key];$(key+"Val").textContent=p[key].toFixed(dec)+(unit==="°"||unit==="×"?unit:unit?" "+unit:"")}$("preset").value=p.preset;$("presetInfo").textContent=p.preset==="custom"?"Editable, idealised three spherical curves.":p.preset==="maxim"?"Published historical spherical tricurve dimensions, including two blend zones; optic zone varies with BOZR. Continuous axial-height joins are approximate.":p.preset==="quantum"?"Spherical optic zone with illustrative polynomial periphery. BOZD 7.60 mm and axial edge lift 0.12 mm are teaching assumptions, not manufacturer specifications.":"Published Ledaperm diameters and 0.12 mm axial edge lift; approximate periphery.";}
+function drawMap(){let cv=$("map"),c=cv.getContext("2d"),w=cv.width,h=cv.height,scale=w/14,center=w/2,L=p.diam/2,im=c.createImageData(w,h);
+for(let j=0;j<h;j++)for(let i=0;i<w;i++){let x=(i-center)/scale-p.dx,y=(center-j)/scale-p.dy,r=Math.hypot(x,y),col;if(r<=L)col=(mapMode==="thickness"?thicknessColor:color)(clearance(x,y));else{let dist=Math.hypot(x+p.dx,y+p.dy);col=dist<5.8?[29,44,43]:[15,25,26]}let k=(j*w+i)*4;im.data[k]=col[0];im.data[k+1]=col[1];im.data[k+2]=col[2];im.data[k+3]=255}c.putImageData(im,0,0);
+let cx=center+p.dx*scale,cy=center-p.dy*scale;function circle(x,y,r,stroke){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.strokeStyle=stroke;c.stroke();}
+c.lineWidth=1.5;circle(center,center,5.8*scale,"#81928c");circle(cx,cy,L*scale,"#d4f7cd");c.setLineDash([5,5]);circle(cx,cy,p.bozd/2*scale,"#cde3cb88");let a=rad(p.angle);c.strokeStyle="#f5f8f0";c.beginPath();c.moveTo(cx-L*scale*Math.cos(a),cy+L*scale*Math.sin(a));c.lineTo(cx+L*scale*Math.cos(a),cy-L*scale*Math.sin(a));c.stroke();c.setLineDash([]);let fx=cx+probe.x*scale,fy=cy-probe.y*scale;c.strokeStyle="#fff";c.lineWidth=2;circle(fx,fy,7,"#fff");c.beginPath();c.moveTo(fx-11,fy);c.lineTo(fx+11,fy);c.moveTo(fx,fy-11);c.lineTo(fx,fy+11);c.stroke();c.fillStyle="#d4e8d8";c.font="15px system-ui";c.textAlign="center";c.fillText("90°",center,22);c.fillText("180°",32,center+5);c.fillText("0°",w-26,center+5);c.fillText("270°",center,h-12);
+$("probe").textContent="Selected point: "+(clearance(probe.x,probe.y)*1000).toFixed(1)+" µm  ·  "+Math.hypot(probe.x,probe.y).toFixed(2)+" mm from lens centre";}
+function drawSection(){let cv=$("section"),c=cv.getContext("2d"),w=cv.width,h=cv.height,L=p.diam/2,a=rad(p.angle),span=6,pts=[],all=[];for(let i=0;i<=240;i++){let s=-span+2*span*i/240,x=p.dx+s*Math.cos(a),y=p.dy+s*Math.sin(a);if(Math.hypot(x,y)<p.steep/Math.sqrt(1-p.e*p.e)-.02){let cor=-corneaSag(x,y);all.push([s,cor]);}}for(let i=0;i<=240;i++){let s=-L+2*L*i/240,x=s*Math.cos(a),y=s*Math.sin(a),q=sampleSurfaces(x,y);pts.push([s,q.cornea,q.lensBack]);}
+let min=Math.min(...all.map(q=>q[1]))-.3,max=Math.max(.4,...pts.map(q=>q[2]+.15))+.12,scale=Math.min((w-72)/(2*span),(h-82)/(max-min)),px=s=>w/2+s*scale,py=z=>h/2+(max+min-2*z)*scale/2;c.clearRect(0,0,w,h);c.fillStyle="#f8f8fc";c.fillRect(0,0,w,h);c.strokeStyle="#dedde8";c.lineWidth=1;c.setLineDash([4,5]);for(let s=-5;s<=5;s++){c.beginPath();c.moveTo(px(s),28);c.lineTo(px(s),h-38);c.stroke()}c.setLineDash([]);
+function fillBand(a,lo,hi,col,line){c.beginPath();a.forEach((q,i)=>i?c.lineTo(px(q[0]),py(hi(q))):c.moveTo(px(q[0]),py(hi(q))));for(let i=a.length-1;i>=0;i--)c.lineTo(px(a[i][0]),py(lo(a[i])));c.closePath();c.fillStyle=col;c.fill();c.strokeStyle=line;c.lineWidth=1.5;c.stroke();}
+fillBand(all,q=>q[1]-.28,q=>q[1],"#e8bfb6","#b88378");fillBand(pts,q=>q[1],q=>q[2],"#a0e8c6","#4eab88");fillBand(pts,q=>q[2],q=>q[2]+.15,"#abc1eb","#587eb7");
+c.font="16px system-ui";c.fillStyle="#55546b";c.textAlign="center";for(let s=-5;s<=5;s++)c.fillText(String(s),px(s),h-16);c.textAlign="left";c.font="14px system-ui";c.fillText("mm from lens centre",14,h-37);
+let b=p.bozd/2;c.strokeStyle="#74628d";c.setLineDash([4,4]);for(const x of [-b,b]){c.beginPath();c.moveTo(px(x),22);c.lineTo(px(x),py(pts[Math.round((x+L)/(2*L)*240)][2])-.02);c.stroke()}c.setLineDash([]);c.fillStyle="#74628d";c.textAlign="center";c.font="14px system-ui";c.fillText("Back optic zone",px(0),18);$("sectionAxis").textContent=p.angle+"° meridian · true geometry";
+}
+// True 3D meshes in millimetres, generated from the original fitting model.
+// A closed radial solid uses unique central vertices and outward-facing triangles.
+function radialSolid(radius,cx,cy,heights,rows=32,cols=96){
+  let vertices=[],faces=[],colors=[];
+  function vertex(r,a,upper){const x=r*Math.cos(a),y=r*Math.sin(a),z=heights(x,y);
+    vertices.push([cx+x,cy+y,upper?z.upper:z.lower]);colors.push(z.gap||0);return vertices.length-1}
+  const rings=[[],[]],centers=[];
+  for(let k=0;k<2;k++){centers.push(vertex(0,0,k===1));for(let i=1;i<=rows;i++){let ring=[];for(let j=0;j<cols;j++)ring.push(vertex(radius*i/rows,2*Math.PI*j/cols,k===1));rings[k].push(ring)}}
+  function tri(a,b,c,reverse=false){faces.push(reverse?[a,c,b]:[a,b,c])}
+  for(let k=0;k<2;k++){let rev=k===0;
+    for(let j=0;j<cols;j++){let n=(j+1)%cols;tri(centers[k],rings[k][0][j],rings[k][0][n],rev);
+      for(let i=1;i<rows;i++){let a=rings[k][i-1][j],b=rings[k][i][j],c=rings[k][i][n],d=rings[k][i-1][n];tri(a,b,c,rev);tri(a,c,d,rev)}}}
+  for(let j=0;j<cols;j++){let n=(j+1)%cols,a=rings[0][rows-1][j],b=rings[0][rows-1][n],c=rings[1][rows-1][n],d=rings[1][rows-1][j];tri(a,b,c);tri(a,c,d)}
+  return {vertices,faces,colors};
+}
+// Axially scale only the tear film, retaining the explicitly chosen bounding surface.
+function tearBounds(x,y,mag=1,anchor="true"){
+  const s=sampleSurfaces(x,y),gap=s.tearUpper-s.tearLower;
+  if(anchor==="true"||mag===1)return {lower:s.tearLower,upper:s.tearUpper,gap};
+  if(anchor==="anterior")return {lower:s.tearUpper-gap*mag,upper:s.tearUpper,gap};
+  return {lower:s.tearLower,upper:s.tearLower+gap*mag,gap};
+}
+function componentMeshes(mag=1,anchor="true"){
+  const R=p.diam/2,patch=Math.max(5.8,R+Math.hypot(p.dx,p.dy));
+  return {
+    cornea:radialSolid(patch,0,0,(x,y)=>{let z=-corneaSag(x,y);return {lower:z-.35,upper:z}}),
+    tear:radialSolid(R,p.dx,p.dy,(x,y)=>tearBounds(x,y,mag,anchor)),
+    lens:radialSolid(R,p.dx,p.dy,(x,y)=>{let s=sampleSurfaces(x,y);return {lower:s.lensBack,upper:s.lensFront}})
+  }
+}
+window.rigidLensGeometry.componentMeshes=()=>componentMeshes(1);
+const thicknessStops=[[30,26,84],[48,79,151],[28,155,164],[128,205,95],[255,231,123]];
+let thicknessMax=150,mapMode="fluorescein";
+function thicknessColor(g){let t=clamp(g*1000/thicknessMax,0,1),i=Math.min(3,Math.floor(t*4)),f=t*4-i;return thicknessStops[i].map((v,j)=>Math.round(v+(thicknessStops[i+1][j]-v)*f))}
+function scaleLabels(id){$(id).innerHTML=[0,1/3,2/3,1].map((x,i)=>'<span>'+Math.round(x*thicknessMax)+(i===3?'+':'')+' µm</span>').join('')}
+let gl=null,program=null,meshBuffers={},meshKey="",viewMode="all",frame=0,lastTime=0,explosionAnim=0;
+let autoRotate=false;
+const cv3=$("mesh");
+let drag=null;
+function init3D(){
+  gl=cv3.getContext("webgl",{antialias:true,alpha:false,preserveDrawingBuffer:true});
+  if(!gl){$("meshError").hidden=false;return}
+  const vert=`attribute vec3 aPos;attribute vec3 aNormal;attribute vec3 aColor;
+uniform vec3 uRight,uUp,uToward,uCenter;uniform vec2 uScale;uniform float uOffset,uDepth;
+varying vec3 vColor;varying float vLight;
+void main(){vec3 pt=aPos+vec3(0.,0.,uOffset)-uCenter;gl_Position=vec4(dot(pt,uRight)*uScale.x,dot(pt,uUp)*uScale.y,-dot(pt,uToward)*uDepth,1.);
+vec3 n=normalize(vec3(dot(aNormal,uRight),dot(aNormal,uUp),dot(aNormal,uToward)));
+vLight=.43+.57*max(0.,dot(n,normalize(vec3(-.4,.65,.9))));vColor=aColor;}`;
+  const frag=`precision mediump float;varying vec3 vColor;varying float vLight;uniform float uAlpha;void main(){gl_FragColor=vec4(vColor*vLight,uAlpha);}`;
+  function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+  program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vert));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+  cv3.addEventListener("webglcontextlost",e=>{e.preventDefault();setAuto(false);gl=null;$("meshError").hidden=false});cv3.addEventListener("webglcontextrestored",()=>{try{meshBuffers={};meshKey="";init3D();$("meshError").hidden=!gl;drawMesh()}catch(e){gl=null;$("meshError").hidden=false}});gl.enable(gl.DEPTH_TEST);gl.clearColor(.95,.96,.98,1);gl.enable(gl.CULL_FACE);gl.frontFace(gl.CCW);
+}
+// Only an isolated tear film or a fully disassembled assembly may display exaggerated thickness.
+function canExaggerate(){return viewMode==="tear"||(viewMode==="all"&&p.separation===100)}
+function effectiveTearAnchor(){return canExaggerate()?p.tearAnchor:"true"}
+function effectiveTearMag(){return effectiveTearAnchor()==="true"?1:p.meshMag}
+function tearModeDescription(anchor,mag){return mag===1||anchor==="true"?"True geometry · 1× · both original surfaces":anchor==="anterior"?mag+"× · anterior (lens) surface preserved; posterior surface distorted":mag+"× · posterior (corneal) surface preserved; anterior surface distorted"}
+
+function uploadMeshes(){
+  const ms=componentMeshes(effectiveTearMag(),effectiveTearAnchor()),base={cornea:[.92,.66,.57],tear:[.33,.77,.54],lens:[.52,.75,.96]};
+  for(const [name,m] of Object.entries(ms)){
+    const data=[],normals=m.vertices.map(()=>[0,0,0]);
+    // Smooth area-weighted vertex normals preserve the sampled geometry.
+    for(const f of m.faces){let [a,b,c]=f.map(i=>m.vertices[i]),u=b.map((x,i)=>x-a[i]),v=c.map((x,i)=>x-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];for(let i of f)for(let j=0;j<3;j++)normals[i][j]+=n[j]}
+    for(let f of m.faces)for(let i of f){let n=normals[i],len=Math.hypot(...n)||1,col=name==="tear"&&$("heat3d").checked?thicknessColor(m.colors[i]).map(v=>v/255):base[name];data.push(...m.vertices[i],...n.map(v=>v/len),...col)}
+    if(meshBuffers[name])gl.deleteBuffer(meshBuffers[name].buffer);
+    let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+    meshBuffers[name]={buffer,count:data.length/9,vertices:m.vertices,gapMax: name==="tear"?Math.max(...m.colors):0};
+  }
+}
+function syncViewUI(){for(const b of document.querySelectorAll("[data-component]"))b.setAttribute("aria-pressed",b.dataset.component===viewMode);
+  $("explode").disabled=$("assemble").disabled=viewMode!=="all";$("separation").disabled=viewMode!=="all";$("transparentLens").disabled=viewMode==="cornea"||viewMode==="tear";
+  $("tearAnchor").disabled=!canExaggerate();$("tearAnchor").value=effectiveTearAnchor();$("meshMag").disabled=!canExaggerate()||effectiveTearAnchor()==="true";$("meshMag").value=effectiveTearMag();$("meshMagVal").textContent=effectiveTearMag()+"×";$("viewStatus").textContent=viewMode==="all"?(p.separation===0?"Assembled":p.separation===100?"Fully disassembled":"Partially disassembled"):{cornea:"Cornea isolated",tear:"Tear film isolated",lens:"Rigid lens isolated"}[viewMode];
+  $("axisTag").textContent="Azimuth "+Math.round(p.az)+"° · elevation "+Math.round(p.el)+"°";
+  const desc=tearModeDescription(effectiveTearAnchor(),effectiveTearMag());
+  $("meshNote").textContent=viewMode==="all"?(p.separation===100?desc+". Lens and cornea retain their own shapes and are translated to avoid overlap.":"True geometry · 1×. Both tear surfaces match their corresponding lens and corneal surfaces in the model. Fully disassemble or isolate the tear film to exaggerate."):viewMode==="tear"?desc+". Colour shows actual clearance, not exaggerated thickness.":viewMode==="cornea"?"Anterior corneal surface with illustrative 0.35 mm backing.":"Lens surface geometry is independent of tear-film exaggeration. Illustrative 0.15 mm axial thickness; decentration uses the original small-angle tangent approximation.";
+  $("meshScale").hidden=!$("heat3d").checked||!["all","tear"].includes(viewMode);scaleLabels("meshScaleLabels");
+}
+function syncCameraSliders(){for(let key of ["az","el","roll","zoom","separation","meshMag"]){let item=[...controls.meshControls,...controls.cameraControls].find(i=>i[0]===key);$(key).value=p[key];$(key+"Val").textContent=p[key].toFixed(item[6])+(item[5]||"")}}
+function drawMesh(){
+  syncViewUI();if(!gl)return;
+  let key=JSON.stringify([p.flat,p.steep,p.axis,p.e,p.bozr,p.diam,p.bozd,p.mid,p.edge,p.midWidth,p.ael,p.dx,p.dy,p.lift,p.preset,seating,tx,ty,effectiveTearMag(),effectiveTearAnchor(),$("heat3d").checked,thicknessMax]);
+  if(key!==meshKey){uploadMeshes();meshKey=key}
+  let shown=viewMode==="all"?["cornea","tear","lens"]:[viewMode],gap=p.separation/100*3.8,offsets={cornea:-gap,tear:0,lens:gap};
+  if(viewMode!=="all")offsets[viewMode]=0;else if(effectiveTearMag()>1){let extra=meshBuffers.tear.gapMax*(effectiveTearMag()-1);if(effectiveTearAnchor()==="anterior")offsets.cornea-=extra;else offsets.lens+=extra;}
+  let min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+  for(let name of shown)for(let v of meshBuffers[name].vertices)for(let i=0;i<3;i++){let t=v[i]+(i===2?offsets[name]:0);min[i]=Math.min(min[i],t);max[i]=Math.max(max[i],t)}
+  let center=min.map((v,i)=>(v+max[i])/2),radius=Math.hypot(...max.map((v,i)=>(v-min[i])/2));
+  const a=rad(p.az),e=rad(p.el),roll=rad(p.roll),ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);
+  let right=[ca,sa,0],toward=[sa*ce,-ca*ce,se],up=[-sa*se,ca*se,ce];
+  let r=right.map((v,i)=>v*Math.cos(roll)+up[i]*Math.sin(roll)),u=up.map((v,i)=>v*Math.cos(roll)-right[i]*Math.sin(roll));
+  let aspect=cv3.width/cv3.height,scale=.92/Math.max(radius/1.17,1)*p.zoom;
+  gl.viewport(0,0,cv3.width,cv3.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const ul=n=>gl.getUniformLocation(program,n);gl.uniform3fv(ul("uRight"),r);gl.uniform3fv(ul("uUp"),u);gl.uniform3fv(ul("uToward"),toward);gl.uniform3fv(ul("uCenter"),center);gl.uniform2f(ul("uScale"),scale/aspect,scale);gl.uniform1f(ul("uDepth"),1/(radius*1.2+1));
+  function render(name,alpha){let m=meshBuffers[name];gl.bindBuffer(gl.ARRAY_BUFFER,m.buffer);
+    for(let [a,o] of [["aPos",0],["aNormal",12],["aColor",24]]){let i=gl.getAttribLocation(program,a);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,o)}
+    gl.uniform1f(ul("uOffset"),offsets[name]);gl.uniform1f(ul("uAlpha"),alpha);gl.drawArrays(gl.TRIANGLES,0,m.count)}
+  gl.disable(gl.BLEND);gl.depthMask(true);gl.cullFace(gl.BACK);
+  for(let name of shown)if(name!=="lens"||!$("transparentLens").checked)render(name,1);
+  if(shown.includes("lens")&&$("transparentLens").checked){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.cullFace(gl.FRONT);render("lens",.22);gl.cullFace(gl.BACK);render("lens",.35);gl.depthMask(true);gl.disable(gl.BLEND)}
+}
+function changeCamera(){syncCameraSliders();drawMesh();drawComparison3D()}
+function setAuto(on){autoRotate=on;$("auto").setAttribute("aria-pressed",on);$("auto").textContent=on?"❚❚ Pause rotation":"▶ Auto-rotate";if(on&&!frame){lastTime=0;frame=requestAnimationFrame(spin)}if(comparisonOpen())$("compareSpin").textContent=on?"Pause rotation":"Auto-rotate together"}
+function spin(t){frame=0;if(!autoRotate)return;if(lastTime)p.az=(p.az+Math.min(t-lastTime,60)*.025)%360;lastTime=t;changeCamera();frame=requestAnimationFrame(spin)}
+function animateSeparation(target){cancelAnimationFrame(explosionAnim);let start=p.separation,t0=performance.now();function step(t){let k=clamp((t-t0)/450,0,1);p.separation=Math.round(start+(target-start)*(k*k*(3-2*k)));changeCamera();if(k<1)explosionAnim=requestAnimationFrame(step)}explosionAnim=requestAnimationFrame(step)}
+function resetView(){cancelAnimationFrame(explosionAnim);setAuto(false);viewMode="all";Object.assign(p,{az:35,el:22,roll:0,zoom:1,separation:70,meshMag:1,tearAnchor:"true"});$("transparentLens").checked=false;$("heat3d").checked=true;changeCamera()}
+function initInteractions(){
+  for(let b of document.querySelectorAll("[data-component]"))b.onclick=()=>{viewMode=b.dataset.component;drawMesh()};
+  $("assemble").onclick=()=>animateSeparation(0);$("explode").onclick=()=>animateSeparation(100);
+  $("auto").onclick=()=>setAuto(!autoRotate);$("topView").onclick=()=>{p.el=90;p.roll=0;changeCamera()};$("sideView").onclick=()=>{p.el=0;p.roll=0;changeCamera()};$("cameraReset").onclick=resetView;
+  for(let id of ["heat3d","transparentLens"])$(id).onchange=drawMesh;
+  $("tearAnchor").onchange=()=>{p.tearAnchor=$("tearAnchor").value;if(p.tearAnchor!=="true"&&p.meshMag===1)p.meshMag=4;changeCamera()};
+  cv3.addEventListener("pointerdown",e=>{setAuto(false);drag={x:e.clientX,y:e.clientY};cv3.setPointerCapture(e.pointerId)});
+  cv3.addEventListener("pointermove",e=>{if(!drag)return;p.az=(p.az+(e.clientX-drag.x)*.55+360)%360;p.el=clamp(p.el-(e.clientY-drag.y)*.55,-90,90);drag={x:e.clientX,y:e.clientY};changeCamera()});
+  for(let k of ["pointerup","pointercancel","lostpointercapture"])cv3.addEventListener(k,()=>drag=null);
+  cv3.addEventListener("wheel",e=>{e.preventDefault();p.zoom=clamp(p.zoom*Math.exp(-e.deltaY*.001),.6,2.5);changeCamera()},{passive:false});
+  cv3.addEventListener("keydown",e=>{let k=e.key;if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","=","-"].includes(k))return;e.preventDefault();setAuto(false);if(k==="ArrowLeft")p.az=(p.az+355)%360;if(k==="ArrowRight")p.az=(p.az+5)%360;if(k==="ArrowUp")p.el=clamp(p.el+5,-90,90);if(k==="ArrowDown")p.el=clamp(p.el-5,-90,90);if(k==="+"||k==="=")p.zoom=clamp(p.zoom+.1,.6,2.5);if(k==="-")p.zoom=clamp(p.zoom-.1,.6,2.5);changeCamera()});
+  $("mapMode").onchange=()=>{mapMode=$("mapMode").value;updateMapLegend();drawMap()};
+  $("rangeMax").onchange=()=>{thicknessMax=Number($("rangeMax").value);updateMapLegend();drawMap();drawMesh();refreshComparison()};
+}
+function updateMapLegend(){let t=mapMode==="thickness";$("mapTitle").textContent=t?"Tear-film thickness":"Simulated fluorescein";$("mapScale").className=t?"thickness-gradient":"scale";$("mapHint").textContent=t?"Quantitative geometric thickness in µm (not a clinical measurement). Values at or above the selected maximum share the final colour. Click or drag to probe.":"Click or drag to sample the film. Dashed line marks the section. Brightness is schematic, not a calibrated clinical photograph.";
+  if(t)scaleLabels("mapScaleLabels");else $("mapScaleLabels").innerHTML="<span>0 µm</span><span>50 µm</span><span>100 µm</span><span>150+ µm</span>"}
+function redraw(){normalize();seat();let h=p.diam/2,r=Math.hypot(probe.x,probe.y);if(r>h){probe.x*=h/r;probe.y*=h/r}updateUI();let m=metrics();$("central").textContent=(m.central*1000).toFixed(1)+" µm";$("mean").textContent=(m.mean*1000).toFixed(1)+" µm";$("volume").textContent=m.volume.toFixed(2)+" µL";let a=336*(1/p.bozr-1/p.flat),b=336*(1/p.bozr-1/p.steep);$("power").textContent=signed(a)+" / "+signed(b-a);$("powerAxis").textContent="D · minus cyl × "+(p.axis||180)+"°";let g=m.central*1000;let d=clearance(p.bozd*.45*Math.cos(rad(p.axis)),p.bozd*.45*Math.sin(rad(p.axis)))*1000;let msg=g>d+15?"Central pooling relative to the optic-zone periphery.":g<d-15?"Relatively low central clearance with greater clearance toward the optic-zone periphery.":"Central and sampled peripheral clearances are relatively similar along the flat corneal meridian."; $("interpret").textContent=msg+" Clearance distribution depends on corneal toricity, eccentricity and lens geometry. Change the BOZR or decentre the lens to compare patterns.";drawSection();drawClearancePlot();drawMap();drawMesh();drawOptics();refreshComparison();}
+function pick(e){let cv=$("map"),rect=cv.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width*14-7-p.dx,y=7-(e.clientY-rect.top)/rect.height*14-p.dy,h=p.diam/2,r=Math.hypot(x,y);if(r>h){x*=h/r;y*=h/r}probe={x,y};drawMap();}
+$("map").addEventListener("pointerdown",e=>{$("map").setPointerCapture(e.pointerId);pick(e)});$("map").addEventListener("pointermove",e=>{if(e.buttons)pick(e)});$("map").addEventListener("keydown",e=>{let k={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!k)return;e.preventDefault();let x=probe.x+k[0],y=probe.y+k[1],r=Math.hypot(x,y),h=p.diam/2;if(r>h){x*=h/r;y*=h/r}probe={x,y};drawMap()});
+// A comparison evaluates independent copies of the same analytic model without mutating the active fit.
+function evaluateFit(params,fn){
+  const saved={p,seating,tx,ty};try{p={...params};normalize();seat();return fn()}finally{({p,seating,tx,ty}=saved)}
+}
+function tearPowers(q=p){return {flat:336*(1/q.bozr-1/q.flat),steep:336*(1/q.bozr-1/q.steep),axis:q.axis||180}}
+function fitPowerText(q){let o=tearPowers(q);return signed(o.flat)+" / "+signed(o.steep-o.flat)+" × "+o.axis+"°"}
+function fitName(k){return {led9:"Ledaperm 9.00",led96:"Ledaperm 9.60",maxim:"Maxim 9.30",quantum:"Quantum 9.60",custom:"Custom"}[k]}
+function presetParams(k,base){let q={...base,preset:k};if(k==="led9")Object.assign(q,{diam:9,bozd:7.4,ael:.12});if(k==="led96")Object.assign(q,{diam:9.6,bozd:7.8,ael:.12});if(k==="maxim")q.diam=9.3;if(k==="quantum")Object.assign(q,{diam:9.6,bozd:7.6,ael:.12});if(k==="custom")Object.assign(q,{diam:9.3,bozd:7.6,mid:8.8,edge:11,midWidth:.4});return q}
+function drawOptics(){
+ let o=tearPowers(),steepAxis=(o.axis+90)%180||180;
+ $("flatPower").textContent=signed(o.flat)+" D";$("steepPower").textContent=signed(o.steep)+" D";
+ $("flatDetail").textContent=p.flat.toFixed(2)+" mm · "+o.axis+"°";$("steepDetail").textContent=p.steep.toFixed(2)+" mm · "+steepAxis+"°";
+ $("opticInterpret").textContent="Tear lens: "+fitPowerText(p)+" D. "+(Math.abs(o.steep-o.flat)<.005?"The central tear lens is spherical in this model.":"The spherical lens on a toric cornea creates different central tear powers in the two principal meridians. Changing BOZR changes both powers, while their difference is set by corneal toricity.");
+ let c=$("powerCross").getContext("2d"),w=$("powerCross").width,h=$("powerCross").height,cx=w/2,cy=h/2,R=Math.min(w,h)*.36;c.clearRect(0,0,w,h);c.fillStyle="#f6f2fa";c.fillRect(0,0,w,h);c.beginPath();c.arc(cx,cy,R,0,2*Math.PI);c.strokeStyle="#d7c9e3";c.lineWidth=2;c.stroke();
+ for(const [ang,pow,col,txt] of [[o.axis,o.flat,"#65318c","Flat"],[steepAxis,o.steep,"#167d6b","Steep"]]){
+  let a=rad(ang),dx=Math.cos(a),dy=-Math.sin(a);c.beginPath();c.moveTo(cx-R*dx,cy-R*dy);c.lineTo(cx+R*dx,cy+R*dy);c.strokeStyle=col;c.lineWidth=4;c.stroke();c.fillStyle=col;c.font="bold 14px system-ui";c.textAlign="center";c.fillText(txt+" "+ang+"°",cx+R*1.17*dx,cy+R*1.17*dy+5);
+ }
+ c.fillStyle="#fff";c.beginPath();c.arc(cx,cy,5,0,2*Math.PI);c.fill();
+}
+function drawClearancePlot(){
+ let cv=$("clearanceProfile"),c=cv.getContext("2d"),w=cv.width,h=cv.height,R=p.diam/2,a=rad(p.angle),samples=Array.from({length:181},(_,i)=>{let s=(i/180*2-1)*R;return clearance(s*Math.cos(a),s*Math.sin(a))*1000});
+ let max=Math.max(25,Math.ceil(Math.max(...samples)/25)*25),left=50,top=12,bottom=h-30,x=i=>left+i/180*(w-left-18),y=g=>bottom-g/max*(bottom-top);
+ c.fillStyle="#f8f8fc";c.fillRect(0,0,w,h);c.font="13px system-ui";c.fillStyle="#626578";c.textAlign="right";
+ for(let i=0;i<=4;i++){let g=i*max/4;c.strokeStyle="#dedde8";c.beginPath();c.moveTo(left,y(g));c.lineTo(w-18,y(g));c.stroke();c.fillText(g.toFixed(0),left-6,y(g)+4)}
+ c.beginPath();c.moveTo(x(0),bottom);samples.forEach((g,i)=>c.lineTo(x(i),y(g)));c.lineTo(x(180),bottom);c.closePath();c.fillStyle="#a9e5cf";c.fill();c.strokeStyle="#2d9573";c.lineWidth=2;c.beginPath();samples.forEach((g,i)=>i?c.lineTo(x(i),y(g)):c.moveTo(x(i),y(g)));c.stroke();
+ c.fillStyle="#626578";c.textAlign="center";c.fillText("−"+R.toFixed(2),x(0),h-9);c.fillText("0 mm",x(90),h-9);c.fillText("+"+R.toFixed(2),x(180),h-9);
+}
+const EXAMPLES=[
+ {name:"Spherical cornea",changes:{flat:7.8,steep:7.8,e:.45,bozr:7.8}},
+ {name:"Toric cornea",changes:{flat:7.85,steep:7.5,axis:180,e:.5,bozr:7.85}},
+ {name:"High eccentricity",changes:{flat:7.85,steep:7.8,e:.75,bozr:7.85}},
+ {name:"Steeper BOZR",changes:{flat:7.9,steep:7.8,bozr:7.65}},
+ {name:"Flatter BOZR",changes:{flat:7.65,steep:7.55,bozr:7.9}},
+ {name:"Decentred lens",changes:{flat:7.85,steep:7.65,axis:135,bozr:7.8,dx:.8,dy:-.5}},
+ {name:"Maxim on toric cornea",changes:{flat:7.8,steep:7.55,bozr:7.75,preset:"maxim"}},
+ {name:"Quantum on toric cornea",changes:{flat:7.8,steep:7.55,bozr:7.75,preset:"quantum"}}
+];
+let lastExample=-1;
+function applyTeachingFit(q){let next={...p};for(let k of ["flat","steep","axis","e","bozr","diam","bozd","mid","edge","midWidth","ael","dx","dy","lift","preset"])if(k in q)next[k]=q[k];p=next;probe={x:0,y:0};redraw()}
+function loadExample(){
+ let i=lastExample<0?Math.floor(Math.random()*EXAMPLES.length):(lastExample+1+Math.floor(Math.random()*(EXAMPLES.length-1)))%EXAMPLES.length;lastExample=i;
+ let item=EXAMPLES[i],q={...DEFAULT,...item.changes};q=presetParams(q.preset,q);applyTeachingFit(q);
+ $("exampleLabel").textContent=item.name+" · "+fitName(p.preset);if(i>=6){$("compareMode").value="brand";$("compareDetails").open=true;refreshComparison()}
+}
+// The comparison uses real analytic clearance sampled into a common scale and true 3D isolated tear meshes.
+let compareFits=[],compareKey="",compareDrag=null;
+function comparisonOpen(){return $("compareDetails").open}
+function comparisonMap(canvas,q){
+ const c=canvas.getContext("2d"),w=canvas.width,h=canvas.height,S=w/14,centre=w/2,R=p.diam/2,im=c.createImageData(w,h),mode=$("compareMap").value;
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){let x=(i-centre)/S-p.dx,y=(centre-j)/S-p.dy;let rgb=Math.hypot(x,y)<=R?(mode==="thickness"?thicknessColor:color)(clearance(x,y)):[19,31,29],k=(j*w+i)*4;im.data[k]=rgb[0];im.data[k+1]=rgb[1];im.data[k+2]=rgb[2];im.data[k+3]=255}c.putImageData(im,0,0);
+ c.strokeStyle="#cde3cb";c.lineWidth=1;c.beginPath();c.arc(centre+p.dx*S,centre-p.dy*S,R*S,0,2*Math.PI);c.stroke();c.setLineDash([4,4]);c.beginPath();c.arc(centre+p.dx*S,centre-p.dy*S,p.bozd/2*S,0,2*Math.PI);c.stroke();c.setLineDash([]);
+}
+function comparisonParams(){
+ if($("compareMode").value==="brand")return ["maxim","quantum"].map(k=>({label:fitName(k),params:presetParams(k,p)}));
+ let d=Number($("compareStep").value)||.2;
+ return [{label:"Steeper",params:{...p,bozr:clamp(p.bozr-d,6.5,9)}},{label:"Current",params:{...p}},{label:"Flatter",params:{...p,bozr:clamp(p.bozr+d,6.5,9)}}];
+}
+function refreshComparison(){
+ if(!comparisonOpen())return;
+ let mode=$("compareMode").value,anchor=$("compareAnchor").value||"true",mag=anchor==="true"?1:Number($("compareMag").value)||1,items=comparisonParams();
+ $("compareMag").disabled=anchor==="true";$("compareMag").value=String(mag);
+ $("compareStepLabel").hidden=mode==="brand";
+ let key=JSON.stringify([items.map(i=>geometryKey(i.params)),mag,anchor,$("compareMap").value,thicknessMax]);
+ if(key===compareKey){drawComparison3D();return}compareKey=key;
+ $("compareContext").textContent="Same cornea: "+p.flat.toFixed(2)+" / "+p.steep.toFixed(2)+" mm × "+(p.axis||180)+"°, e = "+p.e.toFixed(2)+". "+(mode==="brand"?"Same requested BOZR, within each design's range; published diameter differs.":"BOZR changes relative to current lens; values are constrained to its available range.");
+ $("compareGrid").innerHTML=items.map((item,i)=>'<section class="compare-card"><h3>'+item.label+'</h3><p class="compare-sub" id="cmpSub'+i+'"></p><canvas id="cmpMap'+i+'" width="260" height="260" aria-label="'+item.label+' clearance map"></canvas><canvas class="compare-tear" id="cmp3d'+i+'" width="360" height="230" tabindex="0" aria-label="'+item.label+' isolated rotating tear film"></canvas><dl id="cmpMetrics'+i+'"></dl><button id="cmpUse'+i+'">Use this fit</button></section>').join("");
+ compareFits=items.map(({label,params},i)=>evaluateFit(params,()=>{
+  let m=metrics(),q={...p},R=p.diam/2;
+  comparisonMap($("cmpMap"+i),q);
+  const mesh=radialSolid(R,p.dx,p.dy,(x,y)=>tearBounds(x,y,mag,anchor),9,36);
+  $("cmpSub"+i).textContent=fitName(p.preset)+" · BOZR "+p.bozr.toFixed(2)+" mm";
+  $("cmpMetrics"+i).innerHTML='<div><dt>Central</dt><dd>'+Math.round(m.central*1000)+' µm</dd></div><div><dt>Mean</dt><dd>'+Math.round(m.mean*1000)+' µm</dd></div><div><dt>Volume</dt><dd>'+m.volume.toFixed(2)+' µL</dd></div><div><dt>Tear power</dt><dd>'+fitPowerText(q)+' D</dd></div>';
+  $("cmpUse"+i).onclick=()=>{applyTeachingFit(q);$("exampleLabel").textContent="Comparison selection: "+label;document.getElementById("explorer").scrollIntoView({block:"start",behavior:"smooth"})};
+  let cv=$("cmp3d"+i);cv.addEventListener("pointerdown",e=>{setAuto(false);compareDrag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId)});cv.addEventListener("pointermove",e=>{if(!compareDrag)return;p.az=(p.az+(e.clientX-compareDrag.x)*.55+360)%360;p.el=clamp(p.el-(e.clientY-compareDrag.y)*.55,-90,90);compareDrag={x:e.clientX,y:e.clientY};changeCamera()});for(let k of ["pointerup","pointercancel","lostpointercapture"])cv.addEventListener(k,()=>compareDrag=null);
+  cv.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();setAuto(false);if(e.key==="ArrowLeft")p.az=(p.az+355)%360;if(e.key==="ArrowRight")p.az=(p.az+5)%360;if(e.key==="ArrowUp")p.el=clamp(p.el+5,-90,90);if(e.key==="ArrowDown")p.el=clamp(p.el-5,-90,90);changeCamera()});
+  return {q,mesh,canvas:cv};
+ }));
+ let thick=$("compareMap").value==="thickness";$("compareColorBar").className=thick?"thickness-gradient":"scale";if(thick)scaleLabels("compareColorLabels");else $("compareColorLabels").innerHTML="<span>0 µm</span><span>50 µm</span><span>100 µm</span><span>150+ µm</span>";
+ $("compare3DLabel").textContent="3D tears · "+tearModeDescription(anchor,mag)+" (colour shows true clearance)";scaleLabels("compare3DLabels");drawComparison3D();
+}
+function geometryKey(q){return [q.flat,q.steep,q.axis,q.e,q.bozr,q.diam,q.bozd,q.mid,q.edge,q.midWidth,q.ael,q.dx,q.dy,q.lift,q.preset]}
+function drawComparison3D(){
+ if(!comparisonOpen()||!compareFits.length)return;
+ $("compareSpin").textContent=autoRotate?"Pause rotation":"Auto-rotate together";
+ let a=rad(p.az),e=rad(p.el),r=rad(p.roll),ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),right=[ca,sa,0],up=[-sa*se,ca*se,ce],toward=[sa*ce,-ca*ce,se];
+ let R=right.map((v,i)=>v*Math.cos(r)+up[i]*Math.sin(r)),U=up.map((v,i)=>v*Math.cos(r)-right[i]*Math.sin(r)),dot=(x,y)=>x.reduce((s,v,i)=>s+v*y[i],0);
+ let zMin=Infinity,zMax=-Infinity,xy=0;for(let f of compareFits)for(let v of f.mesh.vertices){zMin=Math.min(zMin,v[2]);zMax=Math.max(zMax,v[2]);xy=Math.max(xy,Math.hypot(v[0],v[1]))}
+ let zMid=(zMin+zMax)/2,radius=Math.hypot(xy,(zMax-zMin)/2);
+ for(let fit of compareFits){let cv=fit.canvas,c=cv.getContext("2d"),w=cv.width,h=cv.height,scale=Math.min(w,h)*.45/Math.max(radius,1);c.fillStyle="#f2f5fa";c.fillRect(0,0,w,h);
+  let points=fit.mesh.vertices.map(v=>{let q=[v[0],v[1],v[2]-zMid];return [w/2+dot(q,R)*scale,h/2-dot(q,U)*scale,dot(q,toward)]});
+  let faces=[];for(let ids of fit.mesh.faces){let pts=ids.map(i=>points[i]),[a,b,d]=pts,area=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);if(area>=0)continue;let depth=(a[2]+b[2]+d[2])/3,g=ids.reduce((s,i)=>s+fit.mesh.colors[i],0)/3,base=thicknessColor(g),v=[(b[0]-a[0])/scale,-(b[1]-a[1])/scale,b[2]-a[2]],u=[(d[0]-a[0])/scale,-(d[1]-a[1])/scale,d[2]-a[2]],n=[v[1]*u[2]-v[2]*u[1],v[2]*u[0]-v[0]*u[2],v[0]*u[1]-v[1]*u[0]],len=Math.hypot(...n)||1,light=.55+.45*Math.max(0,(-.35*n[0]+.55*n[1]+.76*n[2])/len);faces.push({pts,depth,col:"rgb("+base.map(x=>Math.round(x*light)).join(",")+")"})}
+  faces.sort((a,b)=>a.depth-b.depth);for(let f of faces){c.beginPath();f.pts.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.fillStyle=f.col;c.fill();c.strokeStyle=f.col;c.lineWidth=.7;c.stroke()}
+ }
+}
+// Practice: numerical tear power and qualitative comparisons are derived from the exact teaching model.
+let question=null,lastQuizType=-1;
+function newQuestion(){
+ let types=5,t=lastQuizType<0?Math.floor(Math.random()*types):(lastQuizType+1+Math.floor(Math.random()*(types-1)))%types;
+ lastQuizType=t;let flat=+(7.55+Math.floor(Math.random()*10)*.05).toFixed(2),steep=+(flat-(1+Math.floor(Math.random()*5))*.05).toFixed(2),bozr=+(flat+([-3,-2,-1,1,2,3][Math.floor(Math.random()*6)])*.05).toFixed(2),q={...DEFAULT,flat,steep,bozr,axis:[90,135,180][Math.floor(Math.random()*3)]};
+ let o=tearPowers(q),stem="Flat K radius "+flat.toFixed(2)+" mm; steep K radius "+steep.toFixed(2)+" mm at flat axis "+q.axis+"°; BOZR "+bozr.toFixed(2)+" mm. ";
+ if(t===0)question={q,stem:stem+"Calculate the tear-lens power in the flat principal meridian (D).",numeric:true,answer:o.flat,explain:"Use 336 × (1/"+bozr.toFixed(2)+" − 1/"+flat.toFixed(2)+") = "+signed(o.flat)+" D."};
+ if(t===1)question={q,stem:stem+"Calculate the minus-cylinder component of the tear lens (D).",numeric:true,answer:o.steep-o.flat,explain:"Flat meridian "+signed(o.flat)+" D; steep meridian "+signed(o.steep)+" D. Subtract flat from steep: "+signed(o.steep-o.flat)+" D."};
+ if(t===2)question={q,stem:stem+"To make the flat-meridian tear lens more positive, which change to BOZR is required?",choices:["Increase BOZR","Decrease BOZR","No change"],answer:1,explain:"Decreasing BOZR makes the radius steeper and increases 336/BOZR, making the tear-lens power more positive."};
+ if(t===3){q.steep=q.flat;q.bozr=+(q.flat+((Math.random()<.5?-1:1)*.25)).toFixed(2);let result=evaluateFit(q,()=>{let g=clearance(0,0),r=clearance(p.bozd*.45,0);return {g,r}});let d=result.g-result.r,ans=d>.015?0:d<-.015?1:2;question={q,stem:"Spherical cornea: radius "+q.flat.toFixed(2)+" mm, e = "+q.e.toFixed(2)+". Ledaperm model BOZR "+q.bozr.toFixed(2)+" mm. Predict central brightness relative to the outer optic zone.",choices:["Brighter central pooling","Darker central clearance","Similar central and peripheral clearance"],answer:ans,explain:"Modelled central clearance "+(1000*result.g).toFixed(1)+" µm versus "+(1000*result.r).toFixed(1)+" µm at 90% of the optic-zone radius. Greater clearance appears brighter in the schematic fluorescein map."}}
+ if(t===4){q=presetParams("custom",q);q.steep=q.flat;let diam=Math.random()<.5,alt={...q,...(diam?{diam:q.diam+.6}:{e:.75})},g=evaluateFit(q,()=>clearance(0,0)),g2=evaluateFit(alt,()=>clearance(0,0));let diff=g2-g;question={q,alt,stem:"Custom lens on a spherical "+q.flat.toFixed(2)+" mm cornea, BOZR "+q.bozr.toFixed(2)+" mm. "+(diam?"Increase total diameter from "+q.diam.toFixed(1)+" to "+alt.diam.toFixed(1)+" mm, leaving BOZD and curves unchanged.":"Increase corneal eccentricity from "+q.e.toFixed(2)+" to "+alt.e.toFixed(2)+", leaving radii unchanged.")+" How does central clearance change in this model?",choices:["Increases","Decreases","Changes by less than 5 µm"],answer:diff>=.005?0:diff<=-.005?1:2,explain:"Re-seating the lens gives central clearance "+(g*1000).toFixed(1)+" µm before and "+(g2*1000).toFixed(1)+" µm after. The lens is seated at closest approach, so the effect depends on the complete geometry rather than diameter or eccentricity alone."}}
+ $("quizPrompt").textContent=question.stem;$("quizInputs").hidden=false;$("quizNumberWrap").hidden=!question.numeric;$("quizChoicesWrap").hidden=!!question.numeric;$("quizNumber").value="";$("quizChoices").innerHTML=question.numeric?"":'<option value="">Choose an answer</option>'+question.choices.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join("");$("quizCheck").disabled=false;$("quizLoad").disabled=true;$("quizFeedback").hidden=true;
+}
+function checkQuestion(){
+ if(!question)return;let v=question.numeric?$("quizNumber").value:$("quizChoices").value;if(v===""){ $("quizFeedback").hidden=false;$("quizFeedback").textContent="Enter or select an answer first.";return}
+ let correct=question.numeric?Math.abs(Number(v)-question.answer)<=.051:Number(v)===question.answer;
+ $("quizFeedback").hidden=false;$("quizFeedback").textContent=(correct?"Correct! ":"Not quite. ")+question.explain;$("quizLoad").disabled=false;
+}
+function initTeaching(){
+ $("loadExample").onclick=loadExample;$("compareJump").onclick=()=>{$("compareDetails").open=true;refreshComparison()};$("quizJump").onclick=()=>{$("quizDetails").open=true};
+ $("compareDetails").addEventListener("toggle",()=>{if(comparisonOpen())refreshComparison()});
+ for(let k of ["compareMode","compareStep","compareMap","compareMag"])$(k).onchange=refreshComparison;
+ $("compareAnchor").onchange=()=>{if($("compareAnchor").value!=="true"&&Number($("compareMag").value)===1)$("compareMag").value="4";refreshComparison()};$("compareMag").disabled=true;
+ $("compareSpin").onclick=()=>{setAuto(!autoRotate);drawComparison3D()};$("compareTop").onclick=()=>{p.el=90;p.roll=0;changeCamera()};$("compareSide").onclick=()=>{p.el=0;p.roll=0;changeCamera()};
+ $("quizNew").onclick=newQuestion;$("quizCheck").onclick=checkQuestion;$("quizLoad").onclick=()=>{if(question){applyTeachingFit(question.q);if(question.alt){$("exampleLabel").textContent="Practice baseline; change the indicated parameter to compare."}else $("exampleLabel").textContent="Practice scenario loaded."}};
+}
+
+try{init3D()}catch(e){console.error("3D initialization failed",e);gl=null;$("meshError").hidden=false}initInteractions();initTeaching();updateMapLegend();redraw();
+</script></body></html>

@@ -1,4 +1,4 @@
-# CL Calculator v0.4.2
+# CL Calculator v0.5.0
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
 
@@ -29,10 +29,14 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.4.2, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the three calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.5.0, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the four calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
 
 ## Test yourself
 
 Each calculator includes optional, randomly generated practice questions with numeric answer checking and worked solutions. All practice runs locally, including offline; no answers are stored or transmitted.
 
 Load example generates a new synthetic teaching case on each press within conservative input ranges; the two corneal conversions use separate examples. Ranges are not clinical reference limits. The initial worksheet examples remain unchanged.
+
+## Rigid lens simulator
+
+The fourth module integrates Rigid Lens Simulator v0.3.1. It preserves the original model and 3D geometry, comparison, optical estimates and practice tools. The teaching model is not a validated clinical fitting predictor. The simulator is self-contained; its runtime works offline with the calculator service worker. The links to external references require an internet connection.
