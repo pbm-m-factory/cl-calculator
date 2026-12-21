@@ -1,8 +1,8 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.6.0";
+const CACHE = PREFIX + "v0.7.0";
 const ASSETS = [
-  "./", "./index.html", "./corneal-astigmatism.html", "./axial-length.html", "./rigid-lens-simulator.html", "./soft-toric-simulator.html", "./toric.css", "./toric.js", "./toric-calculations.js", "./styles.css",
+  "./", "./index.html", "./corneal-astigmatism.html", "./axial-length.html", "./rigid-lens-simulator.html", "./soft-toric-simulator.html", "./oxygen-transmissibility.html", "./oxygen.css", "./oxygen.js", "./oxygen-calculations.js", "./toric.css", "./toric.js", "./toric-calculations.js", "./styles.css",
   "./app.js", "./calculations.js", "./axial-length.js", "./pwa.js", "./test-yourself.js",
   "./OpenSans-Regular.ttf", "./OpenSans-Semibold.ttf", "./OpenSans-Bold.ttf",
   "./manifest.webmanifest", "./contact-lenses-192.png",

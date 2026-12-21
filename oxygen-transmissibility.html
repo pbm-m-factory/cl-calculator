@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#660099">
+<meta name="description" content="Explore oxygen permeability, contact lens thickness and oxygen transmissibility.">
+<title>Oxygen transmissibility · CL Calculator</title>
+<link rel="icon" href="contact-lenses-192.png" type="image/png">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="oxygen.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="contact-lenses-180.png">
+<script src="pwa.js" defer></script><script src="oxygen-calculations.js" defer></script><script src="oxygen.js" defer></script>
+</head>
+<body>
+<header class="masthead"><div class="wrap head"><div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div><div><h1>CL Calculator</h1><p>Optometry · University of Manchester</p></div><span class="version">v0.7.0</span></div></header>
+<main class="wrap">
+<nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a aria-current="page" href="oxygen-transmissibility.html">Oxygen transmissibility</a></nav>
+<section class="panel">
+<div class="panel-heading"><h2>Oxygen transmissibility</h2><p>Explore how material permeability and lens thickness affect oxygen transmissibility (Dk/t).</p></div>
+<div class="panel-body oxygen-body">
+<div class="oxygen-intro">
+<div><strong>Dk</strong><p>Oxygen permeability: a property of the lens material.</p></div>
+<div><strong>Dk/t</strong><p>Oxygen transmissibility: a property of the lens material and its thickness.</p></div>
+</div>
+<h3>Compare two lenses</h3>
+<p class="note oxygen-note">Enter Dk in traditional units and thickness in micrometres (µm). The starting values are illustrative, not brand specifications.</p>
+<div class="oxygen-compare">
+<section class="oxygen-lens lens-a"><h4>Lens A</h4><div class="fields"><label for="dk-a">Dk<input type="number" id="dk-a" min="1" max="300" step="1" value="25"></label><label for="t-a">Thickness (µm)<input type="number" id="t-a" min="20" max="1000" step="1" value="100"></label></div><label class="slider-label" for="dk-a-range">Material Dk</label><input id="dk-a-range" type="range" min="1" max="300" value="25"><label class="slider-label" for="t-a-range">Thickness</label><input id="t-a-range" type="range" min="20" max="1000" value="100"><div class="oxygen-result"><small>Dk/t</small><output id="dkt-a">25.0</output><span>traditional units</span></div></section>
+<section class="oxygen-lens lens-b"><h4>Lens B</h4><div class="fields"><label for="dk-b">Dk<input type="number" id="dk-b" min="1" max="300" step="1" value="100"></label><label for="t-b">Thickness (µm)<input type="number" id="t-b" min="20" max="1000" step="1" value="100"></label></div><label class="slider-label" for="dk-b-range">Material Dk</label><input id="dk-b-range" type="range" min="1" max="300" value="100"><label class="slider-label" for="t-b-range">Thickness</label><input id="t-b-range" type="range" min="20" max="1000" value="100"><div class="oxygen-result"><small>Dk/t</small><output id="dkt-b">100.0</output><span>traditional units</span></div></section>
+</div>
+<p id="compare-error" class="error" role="status"></p>
+<div class="oxygen-bars" aria-live="polite"><div><span>A</span><div class="bar-track"><div id="bar-a" class="bar a"></div></div><output id="bar-label-a"></output></div><div><span>B</span><div class="bar-track"><div id="bar-b" class="bar b"></div></div><output id="bar-label-b"></output></div><p id="ratio" class="note"></p></div>
+<div class="actions oxygen-actions"><button class="secondary" id="same-dk">Same Dk, different thickness</button><button class="secondary" id="same-t">Same thickness, different Dk</button><button class="secondary" id="equal-dkt">Same Dk/t</button><button class="secondary" id="reset-compare">Reset example</button></div>
+<details class="working"><summary>Units and worked calculation</summary><div class="equation"><span>Dk/t = 100 × Dk ÷ thickness (µm)</span><small>Dk is expressed in units of 10⁻¹¹ (cm²/s)(mL O₂/mL/mmHg); Dk/t in units of 10⁻⁹ (cm/s)(mL O₂/mL/mmHg). 100 µm = 0.01 cm.</small></div><p id="compare-work" class="note"></p></details>
+</div></section>
+<section class="panel oxygen-profile-panel"><div class="panel-heading"><h2>How lens power changes the thickness profile</h2><p>Explore an idealised spherical optic zone: minus lenses are thicker towards its edge; plus lenses are thicker centrally.</p></div>
+<div class="panel-body oxygen-profile">
+<div>
+<div class="fields"><label for="profile-dk">Material Dk<input id="profile-dk" type="number" min="1" max="300" value="100" step="1"></label><label for="minimum-t">Minimum thickness (µm)<input id="minimum-t" type="number" min="20" max="500" value="80" step="1"></label><label for="optic-diameter">Optic zone diameter (mm)<input id="optic-diameter" type="number" min="4" max="10" step="0.5" value="8"></label><label for="lens-index">Refractive index<input id="lens-index" type="number" min="1.35" max="1.6" value="1.4" step="0.01"></label></div>
+<div class="power-row"><label for="lens-power">Lens power (D)</label><output id="power-readout">−6.00 D</output></div><input type="range" id="lens-power" min="-12" max="12" step="0.25" value="-6"><div class="range-labels"><span>−12 D</span><span>Plano</span><span>+12 D</span></div>
+<div class="actions oxygen-actions"><button class="secondary" data-power="-6">−6.00 D</button><button class="secondary" data-power="0">Plano</button><button class="secondary" data-power="6">+6.00 D</button></div>
+<p id="profile-error" class="error" role="status"></p>
+<table><thead><tr><th>Optic zone</th><th>Thickness (µm)</th><th>Dk/t</th></tr></thead><tbody id="profile-results"></tbody></table>
+<p id="profile-note" class="note"></p>
+<details class="working"><summary>Model assumptions</summary><p class="note">The model uses the paraxial difference in spherical surface sag, assuming a single refractive index and a selected minimum thickness. The change in thickness across optic radius R (mm) is |F|R²/[2(n − 1)] µm. This is a simplified illustrative design, not measured lens geometry. The peripheral curve, toric stabilisation, tear layer, lens flexure and edge outside the optic zone are not modelled.</p></details>
+</div>
+<div class="oxygen-figures"><div class="oxygen-figure"><h3>Optic zone cross-section</h3><canvas id="thickness-canvas" width="640" height="265" role="img" aria-label="Idealised lens thickness profile"></canvas><p class="caption">Thickness is exaggerated relative to lateral dimensions. The outer optic-zone point is not the physical lens edge.</p></div><div class="oxygen-figure"><h3>Local oxygen transmissibility</h3><canvas id="oxygen-canvas" width="640" height="320" role="img" aria-label="Local Dk/t across the optic zone"></canvas><p class="caption">Dk/t is calculated separately at each radial position, not averaged or treated as corneal oxygen delivery.</p></div></div>
+</div></section>
+<details class="panel practice-panel" id="oxygen-practice"><summary>Test yourself <span>Optional practice</span></summary><div class="practice-body"><p id="question" class="practice-prompt"></p><form id="quiz"><div class="fields practice-fields"><label id="answer-label" for="answer">Answer<input id="answer" type="number" step="any" required min="0"></label></div><div class="actions"><button class="secondary practice-check" type="submit">Check answer</button><button class="secondary" type="button" id="next">New question</button></div></form><div id="feedback" class="practice-feedback" role="status" hidden></div></div></details>
+<section class="oxygen-source note"><strong>Teaching context:</strong> Sessions 03 and 07. The distinction between Dk and Dk/t and local thickness variation is discussed in <a href="https://www.sciencedirect.com/science/article/abs/pii/S1367048414003440" target="_blank" rel="noopener">Importance of contact lens power and thickness in oxygen transmissibility</a>. This is an educational calculation, not a prediction of corneal oxygen uptake, hypoxia, safety or suitable wearing schedule.</section>
+<footer>Educational prototype · No patient data is saved. Verify results independently before clinical use.<br><span class="credit">Developed by PB Morgan (2026) and © University of Manchester (2026)<br>Developed with AI assistance</span></footer>
+</main></body></html>
