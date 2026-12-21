@@ -1,4 +1,4 @@
-# CL Calculator v0.5.0
+# CL Calculator v0.6.0-beta.1
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
 
@@ -29,7 +29,7 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.5.0, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the four calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.6.0-beta.1, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the five calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
 
 ## Test yourself
 
@@ -40,3 +40,7 @@ Load example generates a new synthetic teaching case on each press within conser
 ## Rigid lens simulator
 
 The fourth module integrates Rigid Lens Simulator v0.3.1. It preserves the original model and 3D geometry, comparison, optical estimates and practice tools. The teaching model is not a validated clinical fitting predictor. The simulator is self-contained; its runtime works offline with the calculator service worker. The links to external references require an internet connection.
+
+## Soft toric lens simulator (v0.6.0 beta)
+
+Session 05 companion: compare the ocular refraction and a labelled soft toric lens power in the corneal plane. Use the rotation slider, observe the lens axis and independent illustrative scribe mark, view the predicted residual over-refraction and explore axis compensation. Includes a live residual-cylinder plot, power-vector workings and random practice cases. Positive rotation is anticlockwise as seen by the examiner. The vector difference is target minus on-eye lens using M = S + C/2, J0 = −C/2 cos(2a), J45 = −C/2 sin(2a); results are reconstructed in minus-cylinder notation. For matched cylinders the residual magnitude is 2|C||sin(theta)|. Source: Thibos, Wheeler and Horner (1997), Power vectors, Optom Vis Sci 74:367–375. The model assumes thin lenses at the same plane and stable observed rotation; it does not predict lens fit, visual acuity, clinical outcomes, or brand availability. No intermediate rounding. Test with `node tests/toric.test.js`.
