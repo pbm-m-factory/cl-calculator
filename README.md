@@ -1,4 +1,4 @@
-# CL Calculator v0.7.0
+# CL Calculator v0.8.0
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
 
@@ -29,7 +29,7 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.7.0, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the six calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.8.0, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
 
 ## Test yourself
 
@@ -48,3 +48,7 @@ Session 05 companion: compare the ocular refraction and a labelled soft toric le
 ## Oxygen transmissibility (v0.7.0)
 
 Teaching companion to Sessions 03 and 07. Compare two lenses with different material Dk and thickness, using traditional units: Dk/t = 100 × Dk / thickness in micrometres. Includes equal-Dk, equal-thickness and equal-Dk/t examples, an idealised spherical optic-zone thickness model and local Dk/t profile across the optic zone. The paraxial thickness difference across an optic zone of radius R in mm is |F|R²/[2(n−1)] micrometres; the selected minimum thickness is at the centre for minus lenses and the outer optic zone for plus lenses. This is not measured or branded lens geometry, and does not predict oxygen delivery, hypoxia, safe wearing time or fitting. Reference: Importance of contact lens power and thickness in oxygen transmissibility (Contact Lens and Anterior Eye, 2015), https://www.sciencedirect.com/science/article/abs/pii/S1367048414003440. Run numerical tests with `node oxygen.test.js` and `node toric.test.js`.
+
+## Soft lens sagittal geometry (v0.8.0)
+
+Session 04 companion, with an idealised axisymmetric cornea, tangent continuation beyond the limbus and two theoretical lens back surfaces. Compare BOZR, total diameter and eccentricity; plot apex-aligned geometry at equal horizontal and vertical scales. Calculate lens and ocular sag at each lens diameter and compare both lenses at a shared chord. The rationalised conic equation is s = x² / [r + √(r² − (1 − e²)x²)] where x is half chord, r apical radius and e eccentricity. The scleral continuation is illustrative, and each lens is a single conic, not a commercial product specification. No prediction of on-eye deformation, clearance, centration, movement, tightness or suitability is made. Includes worked examples and random practice. Teaching references: Young (1992), https://doi.org/10.1016/0141-7037(92)80031-T and https://www.sciencedirect.com/science/article/pii/S1367048422002028. Run `node sag.test.js`, `node oxygen.test.js` and `node toric.test.js`.
