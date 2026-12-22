@@ -1,16 +1,21 @@
-# CL Calculator v0.8.0
+# CL Calculator v0.8.1
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
 
 ## Test locally
-Unzip the package and double-click `index.html`. No installation, accounts, network or server required. The calculator opens with the original worksheet examples. Clear and Load example buttons are provided.
+Unzip the package and open `index.html` for Manchester or `iacle/index.html` for IACLE. Both include all seven modules. No server or installation required for local use.
 
-## Publish via GitHub Pages
-1. Create a repository under your GitHub account, e.g. `cl-calculator`. If using GitHub Free, choose a public repository only if you are comfortable making its code public. Private repositories require an eligible plan for Pages.
-2. Upload the contents of this folder to the repository root (including index.html, corneal-astigmatism.html, axial-length.html, styles.css, calculations.js, app.js, axial-length.js and the Optometry Manchester PNG assets, manifest.webmanifest, pwa.js, sw.js, .nojekyll and the PNG icons). The README is useful for maintenance.
-3. In the repository, select Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save.
-4. After deployment, use the published Pages URL shown in Settings, e.g. https://pbm-m-factory.github.io/cl-calculator/.
-5. Test on actual teaching devices before distributing the URL.
+## Shared development
+- Source of truth: the root calculator pages and shared JavaScript/CSS. The `iacle/` pages are generated outputs: make functional edits in the root pages, then run `python3 build-editions.py`.
+- `editions.json` lists modules and sponsor tiers. Each edition's enabled list is independent; use "all" or a list of filenames beginning with index.html. This controls module visibility, not private access control. IACLE generated pages are removed when disabled. Manchester canonical pages remain available by direct URL.
+- IACLE-specific visual overrides and assets live in `iacle-assets/`. Both editions have separately scoped web app manifests/service workers and share scientific calculation code.
+- Run `python3 test-editions.py`, `node sag.test.js`, `node oxygen.test.js`, and `node toric.test.js` before release. Verify mobile, desktop and installed/offline operation in an actual browser.
+- Keep the stable version on main. Develop on a feature branch; after approval, review and merge, tag v0.8.1 and deploy GitHub Pages. Edition URLs: https://pbm-m-factory.github.io/cl-calculator/ and https://pbm-m-factory.github.io/cl-calculator/iacle/.
+
+## Branding and attribution
+The neutral footer credits PB Morgan and AI assistance in both editions; this is not a determination of copyright or ownership.
+
+The IACLE logo uses the December 2026 supplied artwork, and the sponsor panel uses original logo artwork cropped from the 2027 IACLE sponsorship brochure, page 5. Silver: Alcon, CooperVision, Johnson & Johnson, Bausch + Lomb. Bronze: Menicon, Ophtecs, SEED. The panel reflects the brochure, rather than independent verification of partner renewals. The skin uses a digital approximation of IACLE blue, with a darker accessible control colour. Open Sans is retained instead of bundling the licensed brand typeface. Scientific plot colours remain consistent across editions.
 
 ## Calculation details
 - Source: original teaching worksheet, tabs "Calculating ocular refraction" and "DIfference in Ks <-> Corneal astigmatism".
@@ -29,7 +34,7 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.8.0, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.8.1, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
 
 ## Test yourself
 
