@@ -1,6 +1,9 @@
-# Contact Lens Calculator v0.9.0
+# Contact Lens Calculator v0.9.2
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
+
+## v0.9.2 review
+The soft-lens draping animation includes a fixed, synchronised corneoscleral junction inset. The highlighted region and inset share the same geometry and animation progress; the narrow layout places the main view below the inset. The original schematic model is unchanged.
 
 ## Test locally
 Unzip the package and open `index.html` for Manchester or `iacle/index.html` for IACLE. Both include all seven modules. No server or installation required for local use.
