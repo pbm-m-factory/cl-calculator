@@ -1,6 +1,6 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.8.2";
+const CACHE = PREFIX + "v0.9.0";
 const ASSETS = [
   "./",
   "./index.html",
@@ -38,6 +38,7 @@ const ASSETS = [
   "../iacle-assets/icon-512.png",
   "../iacle-assets/icon-maskable.png",
   "../iacle-assets/johnson-johnson.png",
+  "../iacle-assets/localisation.js",
   "../iacle-assets/logo.png",
   "../iacle-assets/menicon.png",
   "../iacle-assets/ophtecs.png",

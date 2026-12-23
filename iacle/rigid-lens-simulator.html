@@ -34,19 +34,19 @@ header.masthead{display:block;background:#660099;color:#fff;padding:23px 0 25px;
 @media(max-width:400px){.masthead .version{font-size:10px;padding:2px 4px}.masthead .head{flex-wrap:wrap}.calculator-nav-wrap .nav{gap:8px}.calculator-nav-wrap .nav a{font-size:13px;padding:8px 10px}}
 
 .install-panel{max-width:1392px;margin:0 auto;padding:14px 24px}.install-panel details{margin-top:0}.install-panel #offline-status{font-size:13px;color:var(--muted)}
-</style><link rel="stylesheet" href="../iacle-assets/theme.css"></head><body>
+</style><link rel="stylesheet" href="../iacle-assets/theme.css"><script src="../iacle-assets/localisation.js" defer></script></head><body>
 <header class="masthead">
   <div class="wrap head">
     <div class="brand-icon"><img src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"></div>
-    <div><h1>Contact Lens Calculator</h1><p>IACLE · Contact lens education</p></div>
-    <span class="version">v0.8.2</span>
+    <div><h1>Contact Lens Calculator</h1></div>
+    <span class="version">v0.9.0</span>
   </div>
 </header>
-<div class="calculator-nav-wrap"><nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a aria-current="page" href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a><a href="about.html">About IACLE</a></nav></div>
+<div class="calculator-nav-wrap"><nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a aria-current="page" href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen permeability and transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a><a href="about.html">About IACLE</a></nav></div>
 <div class="sim-heading"><h2>Rigid lens simulator</h2><p>Explore corneal shape, lens fit and the post-lens tear film. <a href="#explorer">Open 3D assembly ↓</a></p></div>
 <main class="layout"><aside class="card controls"><h2>Fitting parameters</h2><div class="example-panel"><button class="primary" id="loadExample">Load example</button><p id="exampleLabel" class="hint">Start with the default fit, or load a teaching scenario.</p></div>
 <h3>Cornea</h3><div id="corneaControls"></div>
-<h3>Rigid lens</h3><label for="preset">Lens design</label><select id="preset"><option value="led9">Ledaperm 9.00 mm · model</option><option value="led96">Ledaperm 9.60 mm · model</option><option value="maxim">Maxim 9.30 mm · model</option><option value="quantum">Quantum 9.60 mm · model</option><option value="custom">Custom three-curve lens</option></select><p class="hint" id="presetInfo"></p><div id="lensControls"></div><div class="btnrow"><button id="fitFlat">Flatter fit</button><button id="fitSteep">Steeper fit</button><button id="align">On flat K</button></div>
+<h3>Rigid lens</h3><label for="preset">Lens design</label><select id="preset"><option value="led9">Menicon Ledaperm 9.00 mm · model</option><option value="led96">Menicon Ledaperm 9.60 mm · model</option><option value="maxim">Bausch + Lomb Maxim 9.30 mm · model</option><option value="quantum">Bausch + Lomb Quantum 9.60 mm · model</option><option value="custom">Custom three-curve lens</option></select><p class="hint" id="presetInfo"></p><div id="lensControls"></div><div class="btnrow"><button id="fitFlat">Flatter fit</button><button id="fitSteep">Steeper fit</button><button id="align">On flat K</button></div>
 <details><summary>Advanced lens geometry</summary><div id="advancedControls"></div><p class="hint">Editing geometry switches to a custom lens. Circular peripheral segments are joined continuously; production blends are not modelled.</p></details>
 <h3>Lens position</h3><div id="positionControls"></div><div class="btnrow"><button id="centre">Centre lens</button><button id="reset" class="primary">Reset all</button></div>
 </aside>
