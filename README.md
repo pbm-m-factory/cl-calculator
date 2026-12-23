@@ -1,6 +1,11 @@
-# Contact Lens Calculator v0.9.3
+# Contact Lens Calculator v0.9.4
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
+
+## v0.9.4 release
+
+- Ocular refraction: two independently playable vertex-distance animations (±10 D at 10 mm), showing a move to 15 mm, power correction, movement to the corneal plane, and final power correction. Ray geometry uses a relaxed paraxial reduced eye; an 8× retinal inset makes the focal shift visible.
+- Both editions cache the new teaching module for offline use.
 
 ## v0.9.3 release
 The soft-lens draping animation includes a fixed, synchronised 8× magnified corneoscleral junction inset. The highlighted region and inset share the same geometry and animation progress; the narrow layout places the main view below the inset. The original schematic model is unchanged.
@@ -13,7 +18,7 @@ Unzip the package and open `index.html` for Manchester or `iacle/index.html` for
 - `editions.json` lists modules and sponsor tiers. Each edition's enabled list is independent; use "all" or a list of filenames beginning with index.html. This controls module visibility, not private access control. IACLE generated pages are removed when disabled. Manchester canonical pages remain available by direct URL.
 - IACLE-specific visual overrides and assets live in `iacle-assets/`. Both editions have separately scoped web app manifests/service workers and share scientific calculation code.
 - Run `python3 test-editions.py`, `node toric-drag.test.js`, `node sag.test.js`, `node oxygen.test.js`, and `node toric.test.js` before release. Verify mobile, desktop and installed/offline operation in an actual browser.
-- Keep the stable version on main. Develop on a feature branch; after approval, review and merge, tag v0.9.3 and deploy GitHub Pages. Edition URLs: https://pbm-m-factory.github.io/cl-calculator/ and https://pbm-m-factory.github.io/cl-calculator/iacle/.
+- Keep the stable version on main. Develop on a feature branch; after approval, review and merge, tag v0.9.0 and deploy GitHub Pages. Edition URLs: https://pbm-m-factory.github.io/cl-calculator/ and https://pbm-m-factory.github.io/cl-calculator/iacle/.
 
 ## Branding and attribution
 The neutral footer credits PB Morgan in both editions; this is not a determination of copyright or ownership.
@@ -45,7 +50,7 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.9.3, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.9.4, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
 
 ## Test yourself
 
