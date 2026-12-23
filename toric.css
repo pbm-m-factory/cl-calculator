@@ -30,3 +30,8 @@
 .toric-working a{color:#660099}
 @media(max-width:850px){.toric-layout{grid-template-columns:1fr}.toric-working{padding:0 17px 20px}}
 @media(max-width:380px){.toric-fields{gap:6px}.toric-fields input{font-size:15px;padding:6px}.toric-figure{padding:9px}}
+
+/* Direct lens rotation uses pointer events (mouse, touch and pen). */
+#eye-view{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#eye-view.dragging{cursor:grabbing}
+.eye-drag-help{margin-top:9px}

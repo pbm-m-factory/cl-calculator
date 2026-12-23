@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parent
 cfg = json.loads((root/'editions.json').read_text())
 all_pages = [m['file'] for m in cfg['modules']]
 def pages(e):
-    return all_pages if cfg[e]['enabled'] == 'all' else cfg[e]['enabled']
+    return (all_pages if cfg[e]['enabled'] == 'all' else cfg[e]['enabled']) + (['about.html'] if e=='iacle' else [])
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(); self.nav=False; self.links=[]; self.active=[]; self.assets=[]; self.sponsors=[]; self.scripts=[]; self.feed(path.read_text())
@@ -29,6 +29,9 @@ for e,folder in [('manchester',root),('iacle',root/'iacle')]:
         assert p.active==[name],(e,name,p.active)
         assert 'v'+cfg['version'] in h
         assert '© University of Manchester' not in h
+        assert '<h1>Contact Lens Calculator</h1>' in h
+        assert 'with AI assistance' not in h
+        assert 'Contact Lens Calculator</title>' in h
         for link in p.assets: assert (folder/link.split('#')[0]).exists(),(name,link)
         if e=='iacle':
             expected=[('../iacle-assets/'+l['file'],l['name']) for g in cfg['iacle']['sponsors'] for l in g['logos']]
@@ -37,10 +40,11 @@ for e,folder in [('manchester',root),('iacle',root/'iacle')]:
             assert 'src="../iacle-assets/logo.png"' in h
             assert 'Optometry Manchester' not in h
             assert '2027 sponsorship brochure' in h
-            assert [(folder/x).resolve() for x in p.scripts]==[(root/x).resolve() for x in Page(root/name).scripts]
+            if name!='about.html': assert [(folder/x).resolve() for x in p.scripts]==[(root/x).resolve() for x in Page(root/name).scripts]
         else: assert not p.sponsors
     manifest=json.loads((folder/'manifest.webmanifest').read_text())
     assert manifest['scope']=='./' and manifest['id']=='./'
+    assert manifest['name']=='Contact Lens Calculator'
     for icon in manifest['icons']:assert (folder/icon['src']).is_file()
     sw=(folder/'sw.js').read_text()
     assets=json.loads(re.search(r'const ASSETS = (\[.*?\]);',sw,re.S).group(1))

@@ -1,6 +1,6 @@
 {
   "id": "./",
-  "name": "IACLE CL Calculator",
+  "name": "Contact Lens Calculator",
   "short_name": "IACLE CL",
   "description": "Educational optometry calculators",
   "start_url": "./index.html",

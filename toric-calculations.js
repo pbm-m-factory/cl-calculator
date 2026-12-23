@@ -19,7 +19,14 @@
     return {onEyeAxis, residual:fromVector(difference), targetVector:t, lensVector:l,
       difference, compensatedAxis:axis(target.axis-rotation)};
   }
-  const api={axis,vector,fromVector,calculate};
+  // Shortest signed angular displacement, positive anticlockwise.
+  function dragDelta(previous, next) {
+    return ((next-previous+540)%360)-180;
+  }
+  function dragRotation(rotation, delta) {
+    return Math.max(-90,Math.min(90,rotation+delta));
+  }
+  const api={axis,vector,fromVector,calculate,dragDelta,dragRotation};
   if(typeof module!=="undefined" && module.exports) module.exports=api;
   else root.ToricCalculations=api;
 })(typeof window!=="undefined"?window:this);

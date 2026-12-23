@@ -1,4 +1,4 @@
-# CL Calculator v0.8.1
+# Contact Lens Calculator v0.8.2
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
 
@@ -9,11 +9,11 @@ Unzip the package and open `index.html` for Manchester or `iacle/index.html` for
 - Source of truth: the root calculator pages and shared JavaScript/CSS. The `iacle/` pages are generated outputs: make functional edits in the root pages, then run `python3 build-editions.py`.
 - `editions.json` lists modules and sponsor tiers. Each edition's enabled list is independent; use "all" or a list of filenames beginning with index.html. This controls module visibility, not private access control. IACLE generated pages are removed when disabled. Manchester canonical pages remain available by direct URL.
 - IACLE-specific visual overrides and assets live in `iacle-assets/`. Both editions have separately scoped web app manifests/service workers and share scientific calculation code.
-- Run `python3 test-editions.py`, `node sag.test.js`, `node oxygen.test.js`, and `node toric.test.js` before release. Verify mobile, desktop and installed/offline operation in an actual browser.
-- Keep the stable version on main. Develop on a feature branch; after approval, review and merge, tag v0.8.1 and deploy GitHub Pages. Edition URLs: https://pbm-m-factory.github.io/cl-calculator/ and https://pbm-m-factory.github.io/cl-calculator/iacle/.
+- Run `python3 test-editions.py`, `node toric-drag.test.js`, `node sag.test.js`, `node oxygen.test.js`, and `node toric.test.js` before release. Verify mobile, desktop and installed/offline operation in an actual browser.
+- Keep the stable version on main. Develop on a feature branch; after approval, review and merge, tag v0.8.2 and deploy GitHub Pages. Edition URLs: https://pbm-m-factory.github.io/cl-calculator/ and https://pbm-m-factory.github.io/cl-calculator/iacle/.
 
 ## Branding and attribution
-The neutral footer credits PB Morgan and AI assistance in both editions; this is not a determination of copyright or ownership.
+The neutral footer credits PB Morgan in both editions; this is not a determination of copyright or ownership.
 
 The IACLE logo uses the December 2026 supplied artwork, and the sponsor panel uses original logo artwork cropped from the 2027 IACLE sponsorship brochure, page 5. Silver: Alcon, CooperVision, Johnson & Johnson, Bausch + Lomb. Bronze: Menicon, Ophtecs, SEED. The panel reflects the brochure, rather than independent verification of partner renewals. The skin uses a digital approximation of IACLE blue, with a darker accessible control colour. Open Sans is retained instead of bundling the licensed brand typeface. Scientific plot colours remain consistent across editions.
 
@@ -34,7 +34,7 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.8.1, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.8.2, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
 
 ## Test yourself
 
@@ -57,3 +57,6 @@ Teaching companion to Sessions 03 and 07. Compare two lenses with different mate
 ## Soft lens sagittal geometry (v0.8.0)
 
 Session 04 companion, with an idealised axisymmetric cornea, tangent continuation beyond the limbus and two theoretical lens back surfaces. Compare BOZR, total diameter and eccentricity; plot apex-aligned geometry at equal horizontal and vertical scales. Calculate lens and ocular sag at each lens diameter and compare both lenses at a shared chord. The rationalised conic equation is s = x² / [r + √(r² − (1 − e²)x²)] where x is half chord, r apical radius and e eccentricity. The scleral continuation is illustrative, and each lens is a single conic, not a commercial product specification. No prediction of on-eye deformation, clearance, centration, movement, tightness or suitability is made. Includes worked examples and random practice. Teaching references: Young (1992), https://doi.org/10.1016/0141-7037(92)80031-T and https://www.sciencedirect.com/science/article/pii/S1367048422002028. Run `node sag.test.js`, `node oxygen.test.js` and `node toric.test.js`.
+
+## v0.8.2
+Both editions use the full Contact Lens Calculator title and neutral developer credit. The toric simulator supports direct mouse, touch or pen rotation by dragging around the centre of the eye diagram; the existing slider and buttons remain in sync.
