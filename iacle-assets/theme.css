@@ -32,3 +32,8 @@ button.primary:hover,.practice-check:hover,#install-app:hover{background:#065d80
 .iacle-sponsor-wrap{padding:0 16px;box-sizing:border-box}
 .sponsor-panel .review-notice{color:#526674;font-size:12px;margin:12px 0 0}
 @media(max-width:650px){.masthead .head{flex-wrap:wrap}.masthead .brand-icon{width:138px}.masthead .head h1{font-size:23px}.masthead .head p{font-size:12px}.masthead .version{margin-left:auto}.sponsor-panel{padding:16px}.sponsor-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}.sponsor-logo{max-height:54px}}
+
+.iacle-language-control{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:16px 0 0}
+.iacle-language-control label{font-size:13px;font-weight:600}
+.iacle-language-control select{font:inherit;max-width:200px;padding:8px 12px;border:1px solid #8ba8b2;border-radius:4px;background:white;color:#075c80}
+.iacle-translation-notice{background:#eff8fb;border-left:3px solid #0777a1;color:#245565;font-size:13px;padding:10px 12px;margin-top:10px;line-height:1.45}
