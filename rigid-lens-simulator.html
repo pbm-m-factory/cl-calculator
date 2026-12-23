@@ -39,14 +39,14 @@ header.masthead{display:block;background:#660099;color:#fff;padding:23px 0 25px;
   <div class="wrap head">
     <div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div>
     <div><h1>Contact Lens Calculator</h1><p>Optometry · University of Manchester</p></div>
-    <span class="version">v0.8.2</span>
+    <span class="version">v0.9.0</span>
   </div>
 </header>
-<div class="calculator-nav-wrap"><nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a aria-current="page" href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a></nav></div>
+<div class="calculator-nav-wrap"><nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a aria-current="page" href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen permeability and transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a></nav></div>
 <div class="sim-heading"><h2>Rigid lens simulator</h2><p>Explore corneal shape, lens fit and the post-lens tear film. <a href="#explorer">Open 3D assembly ↓</a></p></div>
 <main class="layout"><aside class="card controls"><h2>Fitting parameters</h2><div class="example-panel"><button class="primary" id="loadExample">Load example</button><p id="exampleLabel" class="hint">Start with the default fit, or load a teaching scenario.</p></div>
 <h3>Cornea</h3><div id="corneaControls"></div>
-<h3>Rigid lens</h3><label for="preset">Lens design</label><select id="preset"><option value="led9">Ledaperm 9.00 mm · model</option><option value="led96">Ledaperm 9.60 mm · model</option><option value="maxim">Maxim 9.30 mm · model</option><option value="quantum">Quantum 9.60 mm · model</option><option value="custom">Custom three-curve lens</option></select><p class="hint" id="presetInfo"></p><div id="lensControls"></div><div class="btnrow"><button id="fitFlat">Flatter fit</button><button id="fitSteep">Steeper fit</button><button id="align">On flat K</button></div>
+<h3>Rigid lens</h3><label for="preset">Lens design</label><select id="preset"><option value="led9">Menicon Ledaperm 9.00 mm · model</option><option value="led96">Menicon Ledaperm 9.60 mm · model</option><option value="maxim">Bausch + Lomb Maxim 9.30 mm · model</option><option value="quantum">Bausch + Lomb Quantum 9.60 mm · model</option><option value="custom">Custom three-curve lens</option></select><p class="hint" id="presetInfo"></p><div id="lensControls"></div><div class="btnrow"><button id="fitFlat">Flatter fit</button><button id="fitSteep">Steeper fit</button><button id="align">On flat K</button></div>
 <details><summary>Advanced lens geometry</summary><div id="advancedControls"></div><p class="hint">Editing geometry switches to a custom lens. Circular peripheral segments are joined continuously; production blends are not modelled.</p></details>
 <h3>Lens position</h3><div id="positionControls"></div><div class="btnrow"><button id="centre">Centre lens</button><button id="reset" class="primary">Reset all</button></div>
 </aside>
@@ -73,7 +73,8 @@ header.masthead{display:block;background:#660099;color:#fff;padding:23px 0 25px;
     <ul><li>iPhone or iPad: open in Safari, tap Share, then Add to Home Screen.</li><li>Android: open in Chrome, open its menu, and select Install app or Add to Home Screen.</li><li>Mac: use Safari's File → Add to Dock, or the install option in Chrome or Edge.</li><li>Windows: open in Edge or Chrome and choose the browser's app installation option.</li></ul>
   </details>
   <p id="offline-status" role="status">Checking offline availability…</p>
-</section><footer>Developed by PB Morgan (2026) · Teaching prototype v0.3.1</footer>
+</section><section class="teaching-context note"><strong>Teaching context:</strong> Sessions 07–09 · Selecting and fitting rigid lenses, including astigmatism management. Use the simulator to explore the relationship between back surface geometry, tear-lens optics and corneal shape.</section>
+<footer>Developed by PB Morgan (2026) · Teaching prototype v0.3.1</footer>
 <script>
 "use strict";
 const DEFAULT={flat:7.8,steep:7.75,axis:180,e:.5,bozr:7.8,diam:9,bozd:7.4,mid:8.8,edge:11,midWidth:.4,ael:.12,dx:0,dy:0,lift:0,angle:180,mag:4,meshMag:1,tearAnchor:"true",az:35,el:22,roll:0,zoom:1,separation:70,preset:"led9"};

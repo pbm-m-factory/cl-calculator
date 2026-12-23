@@ -35,6 +35,8 @@ def source(file):
     p.write_text(s)
     return s
 def generate_iacle(file,s):
+    # Manchester teaching-session context is edition-specific; independent model limitations stay shared.
+    s=re.sub(r'<section class="teaching-context[^"]*">.*?</section>\s*','',s,flags=re.S)
     s=re.sub(r'<nav aria-label="Calculators" class="nav">.*?</nav>',nav('iacle',file),s,count=1)
     # Share scripts, fonts and styles from the canonical root. Page links remain relative to edition.
     def rel(m):
@@ -47,10 +49,10 @@ def generate_iacle(file,s):
     s=s.replace('url(\'OpenSans-', 'url(\'../OpenSans-')
     s=s.replace('href="contact-lenses-192.png"','href="../iacle-assets/icon-192.png"').replace('href="contact-lenses-180.png"','href="../iacle-assets/icon-180.png"')
     s=s.replace('src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"','src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"')
-    s=s.replace('Optometry · University of Manchester','IACLE · Contact lens education')
+    s=s.replace('<p>Optometry · University of Manchester</p>','')
     s=re.sub(r'<title>(.*?)</title>',r'<title>IACLE · \1</title>',s,count=1)
     s=s.replace('<meta name="theme-color" content="#660099">','<meta name="theme-color" content="#0777a1">')
-    s=s.replace('</head>','<link rel="stylesheet" href="../iacle-assets/theme.css"></head>',1)
+    s=s.replace('</head>','<link rel="stylesheet" href="../iacle-assets/theme.css"><script src="../iacle-assets/localisation.js" defer></script></head>',1)
     s=s.replace('<footer>',sponsor()+'<footer>',1)
     return s
 def about_page():
@@ -67,11 +69,12 @@ def about_page():
 <link rel="apple-touch-icon" href="../iacle-assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script src="../pwa.js" defer></script>
+<script src="../iacle-assets/localisation.js" defer></script>
 </head>
 <body>
 <header class="masthead"><div class="wrap head">
 <div class="brand-icon"><img src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"></div>
-<div><h1>Contact Lens Calculator</h1><p>IACLE · Contact lens education</p></div>
+<div><h1>Contact Lens Calculator</h1></div>
 <span class="version">{VERSION}</span>
 </div></header>
 <main class="wrap">
@@ -115,7 +118,7 @@ def main():
         s=source(file)
         if file in enabled('iacle'):(out/file).write_text(generate_iacle(file,s))
     (out/'about.html').write_text(about_page())
-    m=json.loads((ROOT/'manifest.webmanifest').read_text());m.update(name='Contact Lens Calculator',short_name='IACLE CL',theme_color='#0777a1')
+    m=json.loads((ROOT/'manifest.webmanifest').read_text());m.update(name='Contact Lens Calculator',short_name='Contact Lens Calculator',theme_color='#0777a1')
     m['icons']=[{'src':'../iacle-assets/icon-192.png','sizes':'192x192','type':'image/png','purpose':'any'},{'src':'../iacle-assets/icon-512.png','sizes':'512x512','type':'image/png','purpose':'any'},{'src':'../iacle-assets/icon-maskable.png','sizes':'512x512','type':'image/png','purpose':'maskable'}]
     (out/'manifest.webmanifest').write_text(json.dumps(m,indent=2)+'\n')
     make_workers()

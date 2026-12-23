@@ -110,3 +110,5 @@ select{display:block;width:100%;padding:11px 13px;margin-top:6px;min-height:49px
 .practice-feedback ul,.practice-feedback ol{padding-left:21px;margin:9px 0 0}
 .practice-feedback li{margin-top:6px}
 @media(max-width:780px){.practice-body{padding:17px}.practice-panel>summary{padding:15px 17px}}
+
+.teaching-context{margin:20px 0;text-align:left}

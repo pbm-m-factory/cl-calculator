@@ -1,6 +1,11 @@
 "use strict";
 const assert=require("node:assert/strict"),O=require("./oxygen-calculations.js");
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+// Regression against Table 1 (rounded published predictions) and the corrected formula.
+for(const [w,dk] of [[38,7.5],[42,8.8],[50,12.2],[63,20.4],[68,24.8],[70,26.9]])assert.equal(O.hydrogelPermeability(w).toFixed(1),dk.toFixed(1));
+near(O.hydrogelPermeability(58),16.700248948854973);
+assert.ok(O.hydrogelPermeability(70)>O.hydrogelPermeability(38));
+for(const w of [0,100,-1,101,NaN,Infinity])assert.throws(()=>O.hydrogelPermeability(w),RangeError);
 near(O.transmissibility(100,100),100);
 near(O.transmissibility(25,100),25);
 near(O.transmissibility(100,200),50);
@@ -16,4 +21,4 @@ for(const p of [-12,-6,0,6,12]){
 assert.throws(()=>O.transmissibility(100,0),RangeError);
 assert.throws(()=>O.transmissibility(-1,80),RangeError);
 assert.throws(()=>O.thicknessAt(6,80,4,5),RangeError);
-console.log("PASS: Dk/t units, equal and inverse comparisons, symmetric profiles, power sign, bounds and invalid inputs.");
+console.log("PASS: conventional hydrogel Dk, published predictions, Dk/t units, equal and inverse comparisons, symmetric profiles, power sign, bounds and invalid inputs.");
