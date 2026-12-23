@@ -36,10 +36,17 @@ function verifyDetail(mobile){
   calls.length=0;mSlider.value=String(p);mSlider.listeners.input();
   const rect=calls.find(c=>c[0]==='rect');assert(rect);assert(calls.some(c=>c[0]==='clip'));
   if(crop)assert.deepEqual(rect,crop);crop=rect;
-  assert(calls.some(c=>c[0]==='fillText'&&c[1].includes('Corneoscleral junction')));
+  assert(calls.some(c=>c[0]==='fillText'&&c[1]==='Corneoscleral junction · ×8'));
+  const overview=calls.find(c=>c[0]==='strokeRect');
+  assert(Math.abs(rect[3]/overview[3]-8)<1e-10);
+  assert(Math.abs(rect[4]/overview[4]-8)<1e-10);
   assert(rect[1]>=0&&rect[2]>=0&&rect[1]+rect[3]<mCanvas.width&&rect[2]+rect[4]<mCanvas.height);
  }
  assert.equal(mCanvas.width,mobile?480:800);
+ for(let p=0;p<=1;p+=.01){
+  const rear=D.profile(5.9,p),front=rear-(.04+.18*Math.pow(1-(5.9/7)**2,.45));
+  assert(front>=-.2&&rear<=4.1,'lens must remain visible at limbus');
+ }
 }
 verifyDetail(false);media.matches=true;onLayoutChange();verifyDetail(true);delete global.matchMedia;
 console.log('Fixed inset crop, drawing and responsive layout checks passed');
