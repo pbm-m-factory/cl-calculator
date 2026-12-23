@@ -23,14 +23,20 @@
     const ctx=canvas.getContext('2d'), play=doc.getElementById('drape-play'), slider=doc.getElementById('drape-progress'), label=doc.getElementById('drape-stage');
     const narrow=typeof matchMedia==='function'?matchMedia('(max-width: 600px)'):null;
     let W,H,main,inset,detail;
-    const roi={left:4.2,right:7.55,top:-1.05,bottom:4.12};
+    // Expand the junction itself at eight times the overview scale.
+    // The narrow fixed crop includes the lens at the limbus throughout approach and flexure.
+    const roi={left:5.35,right:7.08,top:-.2,bottom:4.1};
+    const magnification=8;
     function layout(){
       const mobile=narrow&&narrow.matches;
-      W=canvas.width=mobile?480:800;H=canvas.height=mobile?650:370;
-      main=mobile?{cx:240,apex:472,scale:26}:{cx:275,apex:143,scale:32};
-      inset=mobile?{x:177,y:12,w:291,h:377,scale:64}:{x:554,y:12,w:234,h:350,scale:58};
-      const ix=inset.x+inset.w/2-(roi.left+roi.right)/2*inset.scale;
-      detail={cx:ix,apex:inset.y+32-roi.top*inset.scale,scale:inset.scale};
+      W=canvas.width=mobile?480:800;
+      main=mobile?{cx:240,apex:685,scale:16,bottom:790}:{cx:218,apex:341,scale:20,bottom:451};
+      const scale=main.scale*magnification;
+      const w=(roi.right-roi.left)*scale+24,h=(roi.bottom-roi.top)*scale+54;
+      inset=mobile?{x:(W-w)/2,y:12,w,h,scale}:{x:W-w-12,y:12,w,h,scale};
+      H=canvas.height=mobile?800:Math.ceil(inset.y+h+12);
+      const ix=inset.x+inset.w/2-(roi.left+roi.right)/2*scale;
+      detail={cx:ix,apex:inset.y+32-roi.top*scale,scale};
     }
     // Both views use the same physical coordinates and lens profile.
     layout();
@@ -56,7 +62,8 @@
     }
     function draw(p){
       ctx.clearRect(0,0,W,H);
-      anatomy(main,p,-8.7,8.7,H);
+      anatomy(main,p,-8.7,8.7,main.bottom);
+      ctx.font='600 15px sans-serif';ctx.textAlign='center';ctx.fillStyle='#394054';ctx.fillText('Full view',main.cx,main.apex-55);
       const left=X(main,roi.left),right=X(main,roi.right),top=Y(main,roi.top),bottom=Y(main,roi.bottom);
       // Fixed region and matching detail window: no changing zoom or independent animation.
       ctx.save();
@@ -69,7 +76,7 @@
       ctx.fillStyle='#ffffff';ctx.fillRect(inset.x,inset.y,inset.w,inset.h);
       ctx.strokeStyle='#69418b';ctx.lineWidth=1.6;ctx.strokeRect(inset.x+.8,inset.y+.8,inset.w-1.6,inset.h-1.6);
       ctx.font='600 15px sans-serif';ctx.fillStyle='#394054';ctx.textAlign='center';
-      ctx.fillText('Corneoscleral junction · ×'+(detail.scale/main.scale).toFixed(1),inset.x+inset.w/2,inset.y+20);
+      ctx.fillText('Corneoscleral junction · ×'+String(magnification),inset.x+inset.w/2,inset.y+20);
       const dw=(roi.right-roi.left)*detail.scale,dh=(roi.bottom-roi.top)*detail.scale;
       const dx=X(detail,roi.left),dy=Y(detail,roi.top);
       ctx.save();ctx.beginPath();ctx.rect(dx,dy,dw,dh);ctx.clip();
@@ -80,7 +87,7 @@
       ctx.fillText('Sclera',inset.x+inset.w-55,inset.y+inset.h-5);
     }
     let p=0, frame=0,last=0,running=false;
-    function render(){draw(p);slider.value=Math.round(100*p);const s=stage(p);if(label.textContent!==s){label.textContent=s;canvas.setAttribute('aria-label','Side view of eye and soft contact lens with synchronised magnified corneoscleral junction: '+s);}}
+    function render(){draw(p);slider.value=Math.round(100*p);const s=stage(p);if(label.textContent!==s){label.textContent=s;canvas.setAttribute('aria-label','Side view of eye and soft contact lens with synchronised 8× magnified corneoscleral junction: '+s);}}
     function stop(){running=false;cancelAnimationFrame(frame);play.textContent=p>=1?'Replay animation':p>0?'Resume animation':'Play animation';}
     function tick(now){if(!running)return;if(!last)last=now;p=clamp(p+(now-last)/3800);last=now;render();if(p>=1)stop();else frame=requestAnimationFrame(tick);}
     play.addEventListener('click',()=>{if(running){stop();return;}if(p>=1)p=0;running=true;last=0;play.textContent='Pause animation';render();frame=requestAnimationFrame(tick);});
