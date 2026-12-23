@@ -24,3 +24,13 @@
 .oxygen-figure canvas{display:block;width:100%;height:auto;background:#faf8fb;border-radius:4px;margin-top:10px}
 .caption{font-size:12px;color:#555;margin-top:8px}.oxygen-source{margin:20px 0;text-align:left}.oxygen-source a{color:#660099}
 @media(max-width:800px){.oxygen-profile,.oxygen-compare{grid-template-columns:1fr}.oxygen-intro{gap:10px}.oxygen-intro>div{padding:10px}}
+
+.hydrogel-permeability{border:1px solid var(--line);border-left:4px solid var(--navy);border-radius:5px;padding:18px;margin-bottom:24px}
+.hydrogel-equation{margin:12px 0 16px}
+.hydrogel-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+#water-content-range{min-height:25px;padding:0;border:none;accent-color:var(--navy);margin:8px 0 2px}
+.hydrogel-result{background:var(--light);border-radius:4px;padding:15px;color:var(--navy)}
+.hydrogel-result .large-result{color:var(--navy);margin:4px 0}
+.hydrogel-result .result-label{color:var(--navy)}
+.hydrogel-result small{font-size:12px}
+@media(max-width:520px){.hydrogel-fields{grid-template-columns:1fr;gap:12px}.hydrogel-permeability{padding:13px}}

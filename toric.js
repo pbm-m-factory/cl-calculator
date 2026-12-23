@@ -120,7 +120,7 @@
     const target=read(targetIds),lens=read(lensIds),result=T.calculate(target,lens,r);
     current={target,lens,r,result};
     const rr=result.residual;
-    $("residual").textContent=signed(rr.sphere)+" DS"+(rr.cylinder===0?"":" / "+signed(rr.cylinder)+" DC × "+axisLabel(rr.axis));
+    $("residual").textContent=signed(rr.sphere)+(rr.cylinder===0?"":" / "+signed(rr.cylinder)+" × "+axisLabel(rr.axis));
     $("magnitude").textContent=fixed(Math.abs(rr.cylinder))+" D";
     $("actual").textContent=lens.cylinder===0?"Not applicable":axisLabel(result.onEyeAxis);
     $("compensated").textContent=target.cylinder===0||lens.cylinder===0?"Not applicable":axisLabel(result.compensatedAxis);
@@ -139,7 +139,7 @@
   const pick=a=>a[Math.floor(Math.random()*a.length)];
   function newQuestion(){
     const previous=q; do{q={c:pick([-0.75,-1.25,-1.75,-2.25,-2.75]),a:pick([10,30,45,60,90,120,150,170,180]),r:pick([-30,-20,-15,-10,10,15,20,30])}}while(previous&&q.c===previous.c&&q.a===previous.a&&q.r===previous.r);
-    $("question").textContent="A soft toric lens of "+q.c.toFixed(2)+" DC × "+q.a+" rotates "+rotationText(q.r)+". What is the residual cylinder magnitude and what labelled axis compensates for the rotation?";
+    $("question").textContent="A soft toric lens with cylinder power "+q.c.toFixed(2)+" × "+q.a+" rotates "+rotationText(q.r)+". What is the residual cylinder magnitude and what labelled axis compensates for the rotation?";
     $("answer-mag").value="";$("answer-axis").value="";$("practice-feedback").hidden=true;
   }
   $("next-question").addEventListener("click",newQuestion);

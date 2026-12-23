@@ -1,5 +1,5 @@
 {
-  "version": "0.8.2",
+  "version": "0.9.0",
   "review": false,
   "modules": [
     {
@@ -24,7 +24,7 @@
     },
     {
       "file": "oxygen-transmissibility.html",
-      "title": "Oxygen transmissibility"
+      "title": "Oxygen permeability and transmissibility"
     },
     {
       "file": "soft-lens-geometry.html",

@@ -4,23 +4,43 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#660099">
 <meta name="description" content="Explore oxygen permeability, contact lens thickness and oxygen transmissibility.">
-<title>Oxygen transmissibility · Contact Lens Calculator</title>
+<title>Oxygen permeability and transmissibility · Contact Lens Calculator</title>
 <link rel="icon" href="contact-lenses-192.png" type="image/png">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="oxygen.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="contact-lenses-180.png">
 <script src="pwa.js" defer></script><script src="oxygen-calculations.js" defer></script><script src="oxygen.js" defer></script>
 </head>
 <body>
-<header class="masthead"><div class="wrap head"><div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div><div><h1>Contact Lens Calculator</h1><p>Optometry · University of Manchester</p></div><span class="version">v0.8.2</span></div></header>
+<header class="masthead"><div class="wrap head"><div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div><div><h1>Contact Lens Calculator</h1><p>Optometry · University of Manchester</p></div><span class="version">v0.9.0</span></div></header>
 <main class="wrap">
-<nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a aria-current="page" href="oxygen-transmissibility.html">Oxygen transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a></nav>
+<nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a aria-current="page" href="oxygen-transmissibility.html">Oxygen permeability and transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a></nav>
 <section class="panel">
-<div class="panel-heading"><h2>Oxygen transmissibility</h2><p>Explore how material permeability and lens thickness affect oxygen transmissibility (Dk/t).</p></div>
+<div class="panel-heading"><h2>Oxygen permeability and transmissibility</h2><p>Explore how material permeability and lens thickness affect oxygen transmissibility (Dk/t).</p></div>
 <div class="panel-body oxygen-body">
 <div class="oxygen-intro">
 <div><strong>Dk</strong><p>Oxygen permeability: a property of the lens material.</p></div>
 <div><strong>Dk/t</strong><p>Oxygen transmissibility: a property of the lens material and its thickness.</p></div>
 </div>
+<section class="hydrogel-permeability" aria-labelledby="hydrogel-heading">
+<h3 id="hydrogel-heading">Oxygen permeability of conventional hydrogels</h3>
+<p class="note">For conventional (non-silicone) hydrogels only, Dk can be estimated from water content. This relationship does not apply to silicone hydrogels.</p>
+<div class="equation hydrogel-equation"><span>Dk = 1.67 e<sup>0.0397W</sup></span><small>W = water content (%), entered as a percentage (e.g. 58).</small></div>
+<div class="hydrogel-fields">
+<div>
+<label for="water-content">Water content (%)<input id="water-content" type="number" min="1" max="99" step="0.1" value="58" aria-describedby="hydrogel-error hydrogel-range-note"></label>
+<input id="water-content-range" type="range" min="1" max="99" step="0.1" value="58" aria-label="Water content (%) slider">
+<div class="range-labels"><span>1%</span><span>99%</span></div>
+</div>
+<div class="hydrogel-result" aria-live="polite">
+<div class="result-label">Estimated Dk</div><output class="large-result" id="hydrogel-dk" for="water-content water-content-range">16.7</output>
+<small>10⁻¹¹ (cm²/s)(mL O₂/mL/mmHg)</small>
+</div>
+</div>
+<p id="hydrogel-error" class="error" role="status"></p>
+<p id="hydrogel-range-note" class="note" role="status">Study range: 38–70% water content at 35°C.</p>
+<p class="note" id="hydrogel-working"></p>
+<p class="note"><strong>Reference:</strong> Morgan PB, Efron N. The oxygen performance of contemporary hydrogel contact lenses. <em>Contact Lens and Anterior Eye</em>. 1998;21(1):3–6. The original printed equation omitted the exponential base e; the corrected equation is used here (R² = 0.96, n = 17 lens types).</p>
+</section>
 <h3>Compare two lenses</h3>
 <p class="note oxygen-note">Enter Dk in traditional units and thickness in micrometres (µm). The starting values are illustrative, not brand specifications.</p>
 <div class="oxygen-compare">
@@ -46,6 +66,7 @@
 <div class="oxygen-figures"><div class="oxygen-figure"><h3>Optic zone cross-section</h3><canvas id="thickness-canvas" width="640" height="265" role="img" aria-label="Idealised lens thickness profile"></canvas><p class="caption">Thickness is exaggerated relative to lateral dimensions. The outer optic-zone point is not the physical lens edge.</p></div><div class="oxygen-figure"><h3>Local oxygen transmissibility</h3><canvas id="oxygen-canvas" width="640" height="320" role="img" aria-label="Local Dk/t across the optic zone"></canvas><p class="caption">Dk/t is calculated separately at each radial position, not averaged or treated as corneal oxygen delivery.</p></div></div>
 </div></section>
 <details class="panel practice-panel" id="oxygen-practice"><summary>Test yourself <span>Optional practice</span></summary><div class="practice-body"><p id="question" class="practice-prompt"></p><form id="quiz"><div class="fields practice-fields"><label id="answer-label" for="answer">Answer<input id="answer" type="number" step="any" required min="0"></label></div><div class="actions"><button class="secondary practice-check" type="submit">Check answer</button><button class="secondary" type="button" id="next">New question</button></div></form><div id="feedback" class="practice-feedback" role="status" hidden></div></div></details>
-<section class="oxygen-source note"><strong>Teaching context:</strong> Sessions 03 and 07. The distinction between Dk and Dk/t and local thickness variation is discussed in <a href="https://www.sciencedirect.com/science/article/abs/pii/S1367048414003440" target="_blank" rel="noopener">Importance of contact lens power and thickness in oxygen transmissibility</a>. This is an educational calculation, not a prediction of corneal oxygen uptake, hypoxia, safety or suitable wearing schedule.</section>
+<section class="teaching-context oxygen-source note"><strong>Teaching context:</strong> Sessions 03 and 07. The distinction between Dk and Dk/t and local thickness variation is discussed in <a href="https://www.sciencedirect.com/science/article/abs/pii/S1367048414003440" target="_blank" rel="noopener">Importance of contact lens power and thickness in oxygen transmissibility</a>.</section>
+<p class="oxygen-source note">This is an educational calculation, not a prediction of corneal oxygen uptake, hypoxia, safety or suitable wearing schedule.</p>
 <footer>Educational prototype · No patient data is saved. Verify results independently before clinical use.<br><span class="credit">Developed by PB Morgan (2026)</span></footer>
 </main></body></html>

@@ -15,17 +15,17 @@
 <script src="../calculations.js" defer></script>
 <script src="../axial-length.js" defer></script>
 <script src="../test-yourself.js" defer></script>
-<link rel="stylesheet" href="../iacle-assets/theme.css"></head>
+<link rel="stylesheet" href="../iacle-assets/theme.css"><script src="../iacle-assets/localisation.js" defer></script></head>
 <body>
 <header class="masthead">
   <div class="wrap head">
     <div class="brand-icon"><img src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"></div>
-    <div><h1>Contact Lens Calculator</h1><p>IACLE · Contact lens education</p></div>
-    <span class="version">v0.8.2</span>
+    <div><h1>Contact Lens Calculator</h1></div>
+    <span class="version">v0.9.0</span>
   </div>
 </header>
 <main class="wrap">
-  <nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a aria-current="page" href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a><a href="about.html">About IACLE</a></nav>
+  <nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a aria-current="page" href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen permeability and transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a><a href="about.html">About IACLE</a></nav>
   <section class="panel axial-panel" aria-labelledby="axial-title">
     <div class="panel-heading"><h2 id="axial-title">Axial length estimation</h2><p>Morgan, McCullough, Saunders &amp; McParland · Academy 2024</p></div>
     <div class="panel-body">
@@ -55,7 +55,7 @@
       <p id="al-warning" class="warning" role="status" hidden></p>
       <div class="evidence">
         <strong>Reported 95% limits of agreement</strong>
-        <div class="result-line"><span>MiSight 1 day dataset</span><b>±0.69 mm</b></div>
+        <div class="result-line"><span>CooperVision MiSight 1 day dataset</span><b>±0.69 mm</b></div>
         <div class="result-line"><span>CYPRESS dataset</span><b>±0.81 mm</b></div>
         <p class="note">These are study-level limits, not a personalised prediction interval. The estimate is not a substitute for optical biometry and is not sufficiently precise to monitor axial elongation over time.</p>
       </div>

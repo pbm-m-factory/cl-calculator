@@ -31,6 +31,7 @@ for e,folder in [('manchester',root),('iacle',root/'iacle')]:
         assert '© University of Manchester' not in h
         assert '<h1>Contact Lens Calculator</h1>' in h
         assert 'with AI assistance' not in h
+        assert 'CL Calculator' not in h
         assert 'Contact Lens Calculator</title>' in h
         for link in p.assets: assert (folder/link.split('#')[0]).exists(),(name,link)
         if e=='iacle':
@@ -39,12 +40,19 @@ for e,folder in [('manchester',root),('iacle',root/'iacle')]:
             assert 'href="../iacle-assets/theme.css"' in h
             assert 'src="../iacle-assets/logo.png"' in h
             assert 'Optometry Manchester' not in h
+            assert 'IACLE · Contact lens education' not in h
+            assert 'Teaching context:' not in h
+            assert not re.search(r'Sessions? 0[1-9]',h)
             assert '2027 sponsorship brochure' in h
-            if name!='about.html': assert [(folder/x).resolve() for x in p.scripts]==[(root/x).resolve() for x in Page(root/name).scripts]
-        else: assert not p.sponsors
+            assert '../iacle-assets/localisation.js' in p.scripts
+            if name!='about.html': assert [(folder/x).resolve() for x in p.scripts if x!='../iacle-assets/localisation.js']==[(root/x).resolve() for x in Page(root/name).scripts]
+        else:
+            assert not p.sponsors
+            assert "Teaching context:" in h
+            assert "localisation.js" not in h
     manifest=json.loads((folder/'manifest.webmanifest').read_text())
     assert manifest['scope']=='./' and manifest['id']=='./'
-    assert manifest['name']=='Contact Lens Calculator'
+    assert manifest['name']==manifest['short_name']=='Contact Lens Calculator'
     for icon in manifest['icons']:assert (folder/icon['src']).is_file()
     sw=(folder/'sw.js').read_text()
     assets=json.loads(re.search(r'const ASSETS = (\[.*?\]);',sw,re.S).group(1))

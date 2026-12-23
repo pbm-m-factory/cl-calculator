@@ -1,6 +1,11 @@
 /* Teaching model: traditional Dk 10^-11 and Dk/t 10^-9 units. Thickness in µm. */
 (function(root){
   "use strict";
+  // Morgan & Efron (1998): conventional hydrogels only; W in percentage points.
+  function hydrogelPermeability(waterPercent){
+    if(!Number.isFinite(waterPercent)||waterPercent<=0||waterPercent>=100)throw new RangeError("Water content must be between 0 and 100 percent");
+    return 1.67*Math.exp(0.0397*waterPercent);
+  }
   function transmissibility(dk,t){
     if(!Number.isFinite(dk)||dk<=0||!Number.isFinite(t)||t<=0)throw new RangeError("Dk and thickness must be positive");
     return dk*100/t;
@@ -19,6 +24,6 @@
       return {r,t,dkt:transmissibility(dk,t)}
     });
   }
-  const api={transmissibility,thicknessFor,thicknessAt,profile};
+  const api={hydrogelPermeability,transmissibility,thicknessFor,thicknessAt,profile};
   if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.OxygenCalculations=api;
 })(typeof window!=="undefined"?window:this);
