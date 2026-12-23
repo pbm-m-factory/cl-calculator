@@ -18,15 +18,15 @@
       const a = integer(1, 36) * 5, d = integer(10, 14);
       const r = math.ocular(s, c, a, d);
       q = {
-        prompt: "A spectacle prescription is " + signed(s) + " / " + signed(c) + " × " + a + "° at a back vertex distance of " + d + " mm. Calculate the ocular refraction at the corneal plane.",
+        prompt: "A spectacle prescription is " + signed(s) + " / " + signed(c) + " × " + a + " at a back vertex distance of " + d + " mm. Calculate the ocular refraction at the corneal plane.",
         instruction: "Use minus-cylinder form. Round the final sphere and cylinder independently to the nearest 0.25 D; enter the axis in degrees (1–180). Keep full precision until the final step.",
-        fields: [field("Answer sphere", "D", r.rounded.s, 2, true), field("Answer cylinder", "D", r.rounded.c, 2, true), field("Answer axis", "°", a, 0)],
+        fields: [field("Answer sphere", "D", r.rounded.s, 2, true), field("Answer cylinder", "D", r.rounded.c, 2, true), field("Answer axis", "", a, 0)],
         steps: [
           "The spectacle powers of the two principal meridians are S = " + signed(s) + " D at " + a + "°, and S + C = " + signed(r.m2) + " D at " + r.a2 + "°.",
           "Convert BVD to metres: " + d + " mm = " + fixed(d / 1000, 3) + " m.",
           "Apply F′ = F / (1 − dF) separately: " + signed(r.m1) + " / (1 − " + fixed(d/1000,3) + " × (" + signed(r.m1) + ")) = " + signed(r.v1,4) + " D; the other meridian becomes " + signed(r.v2,4) + " D.",
           "Reconstruct the prescription: sphere = " + signed(r.raw.s,4) + " D; cylinder = " + signed(r.v2,4) + " − (" + signed(r.v1,4) + ") = " + signed(r.raw.c,4) + " D. The axis is unchanged.",
-          "Round each final power to the nearest quarter dioptre: " + signed(r.rounded.s) + " / " + signed(r.rounded.c) + " × " + a + "°."
+          "Round each final power to the nearest quarter dioptre: " + signed(r.rounded.s) + " / " + signed(r.rounded.c) + " × " + a + "."
         ]
       };
     } else if (type === "cornea") {
@@ -91,7 +91,7 @@
     inputs = q.fields.map((f, i) => {
       const label = document.createElement("label");
       label.htmlFor = "practice-answer-" + i;
-      label.textContent = f.label + " (" + f.unit + ")";
+      label.textContent = f.label + (f.unit ? " (" + f.unit + ")" : "");
       const input = document.createElement("input");
       input.id = label.htmlFor; input.type = "text"; input.inputMode = f.sign ? "text" : f.dp === 0 ? "numeric" : "decimal";
       input.autocomplete = "off"; input.spellcheck = false; input.required = true;

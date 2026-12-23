@@ -20,3 +20,14 @@ const sphere=T.calculate({sphere:-3,cylinder:0,axis:90},{sphere:-2,cylinder:0,ax
 close(sphere.residual.sphere,-1);assert.equal(sphere.residual.axis,null);
 for(let a=1;a<=180;a++){const p={sphere:2,cylinder:-1.25,axis:a},v=T.fromVector(T.vector(p.sphere,p.cylinder,p.axis));close(v.sphere,p.sphere);close(v.cylinder,p.cylinder);close(v.axis,a);}
 console.log("PASS: 180-axis round trips, rotation sign/wrap, matched-cylinder identity, compensation, crossed cylinder and power mismatch.");
+// Drag angular deltas: crossing the atan2 seam must not reverse direction.
+close(T.dragDelta(-90,-45),45);
+close(T.dragDelta(-90,-135),-45);
+close(T.dragDelta(179,-179),2);
+close(T.dragDelta(-179,179),-2);
+close(T.dragRotation(85,20),90);
+close(T.dragRotation(-85,-20),-90);
+close(T.dragRotation(90,-7),83);
+close(T.dragRotation(-90,7),-83);
+close(T.dragRotation(20,T.dragDelta(-70,-100)),-10);
+console.log("PASS: direct drag direction, angular seam, clamping and immediate reversal.");
