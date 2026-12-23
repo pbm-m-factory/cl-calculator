@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0777a1"><meta name="description" content="Compare idealised soft lens and ocular sagittal geometry.">
+<title>IACLE · Soft lens geometry · CL Calculator</title>
+<link rel="icon" href="../iacle-assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../sag.css">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../iacle-assets/icon-180.png">
+<script src="../pwa.js" defer></script><script src="../sag-calculations.js" defer></script><script src="../sag.js" defer></script>
+<link rel="stylesheet" href="../iacle-assets/theme.css"></head>
+<body>
+<header class="masthead"><div class="wrap head"><div class="brand-icon"><img src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"></div><div><h1>CL Calculator</h1><p>IACLE · Contact lens education</p></div><span class="version">v0.8.1</span></div></header>
+<main class="wrap">
+<nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen transmissibility</a><a aria-current="page" href="soft-lens-geometry.html">Soft lens geometry</a></nav>
+<section class="panel">
+<div class="panel-heading"><h2>Soft lens sagittal geometry</h2><p>Explore why BOZR, total diameter and peripheral shape all matter. Compare two theoretical lens back surfaces with a model anterior eye.</p></div>
+<div class="panel-body">
+<div class="sag-layout">
+<div class="sag-controls">
+<section class="sag-input eye"><h3>Anterior eye</h3><div class="fields">
+<label for="eye-r">Corneal radius (mm)<input id="eye-r" type="number" min="7" max="9" step="0.05" value="7.8"></label>
+<label for="eye-d">Corneal diameter (mm)<input id="eye-d" type="number" min="10" max="13.5" step="0.1" value="11.8"></label>
+<label for="eye-e">Corneal eccentricity<input id="eye-e" type="number" min="0" max="1" step="0.05" value="0.5"></label>
+</div><label for="eye-e-range">Eccentricity <input id="eye-e-range" type="range" min="0" max="1" step="0.05" value="0.5"></label></section>
+<section class="sag-input a"><h3>Lens A</h3><div class="fields">
+<label for="a-r">BOZR (mm)<input id="a-r" type="number" min="7.5" max="10" step="0.05" value="8.6"></label>
+<label for="a-d">Total diameter (mm)<input id="a-d" type="number" min="12" max="16" step="0.1" value="14.0"></label>
+<label for="a-e">Model eccentricity<input id="a-e" type="number" min="0" max="1" step="0.05" value="0.4"></label></div>
+<label for="a-d-range">Total diameter <input id="a-d-range" type="range" min="12" max="16" step="0.1" value="14.0"></label></section>
+<section class="sag-input b"><h3>Lens B</h3><div class="fields">
+<label for="b-r">BOZR (mm)<input id="b-r" type="number" min="7.5" max="10" step="0.05" value="8.6"></label>
+<label for="b-d">Total diameter (mm)<input id="b-d" type="number" min="12" max="16" step="0.1" value="14.5"></label>
+<label for="b-e">Model eccentricity<input id="b-e" type="number" min="0" max="1" step="0.05" value="0.4"></label></div>
+<label for="b-d-range">Total diameter <input id="b-d-range" type="range" min="12" max="16" step="0.1" value="14.5"></label></section>
+</div>
+<div class="sag-visual">
+<h3>Cross-section · apices aligned</h3>
+<div class="sag-legend"><span class="eye-key">Anterior eye</span><span class="a-key">Lens A</span><span class="b-key">Lens B</span></div>
+<canvas id="sag-plot" width="800" height="500" role="img" aria-label="Model anterior eye and two lens back surfaces"></canvas>
+<p class="caption">Equal horizontal and vertical scale. Dashed grey beyond the limbus is a straight tangent, not measured scleral curvature. Lens curves represent undeformed back surfaces, not on-eye position or clearance.</p>
+<div class="sag-table"><table><thead><tr><th scope="col">At each lens diameter</th><th scope="col" class="a-text">Lens A</th><th scope="col" class="b-text">Lens B</th></tr></thead><tbody id="sag-results"></tbody></table></div>
+<div class="sag-common"><strong>Like-for-like comparison</strong><p id="common-sag"></p><p class="caption">Different total diameters must not be compared as if their edge sag values were measured at the same chord.</p></div>
+<p class="error" id="sag-error" role="status"></p>
+<div class="actions sag-actions"><button class="secondary" data-example="diameter">Same BOZR, different diameter</button><button class="secondary" data-example="radius">Same diameter, different BOZR</button><button class="secondary" data-example="shape">Same BOZR and diameter, different shape</button><button class="secondary" id="new-example">Load example</button><button class="secondary" id="reset">Reset</button></div>
+</div></div>
+<details class="working"><summary>Calculation and model assumptions</summary>
+<div class="equation"><span>s = x² / [r + √(r² − (1 − e²)x²)]</span><small>r = apical radius (mm), e = eccentricity, x = half chord (mm); s in mm. Multiply by 1000 for µm. For e = 0 this equals r − √(r² − x²).</small></div>
+<p class="note">The cornea is an axisymmetric conic until the limbus, then extrapolated as a straight tangent. Each lens is a single conic over its full diameter; commercial lenses use more complex peripheral geometry. Sag difference is lens sag minus model ocular sag at the <em>same</em> chord; positive means greater lens depth, not measured clearance or tightness. Centred radial overlap is half the difference between lens and corneal diameter, not a clinical coverage score. Lens flexure, material, thickness, lids, tear film and actual scleral shape are not modelled.</p><p id="worked-sag" class="note"></p></details>
+</div></section>
+<section class="panel sag-teaching"><div class="panel-heading"><h2>From geometry to clinical assessment</h2><p>Session 04 · Fitting soft contact lenses</p></div><div class="panel-body">
+<p>Geometry is only one aspect of fit. In clinical assessment, record horizontal and vertical centration, corneal coverage, movement on blink, lag in different gaze directions and the push-up response. These are observations, not outputs of this geometric model.</p>
+<ul><li><a href="https://doi.org/10.1016/0141-7037(92)80031-T" target="_blank" rel="noopener">Young (1992), Ocular sagittal height and soft contact lens fit</a></li><li><a href="https://www.sciencedirect.com/science/article/pii/S1367048422002028" target="_blank" rel="noopener">Comparing calculated and measured ocular sagittal heights</a></li></ul>
+</div></section>
+<details class="panel practice-panel"><summary>Test yourself <span>Optional practice</span></summary><div class="practice-body">
+<p class="practice-prompt" id="question"></p><form id="quiz"><div class="fields practice-fields"><label for="answer">Sag (µm)<input id="answer" type="number" min="0" step="any" required></label></div><div class="actions practice-actions"><button class="secondary practice-check" type="submit">Check answer</button><button class="secondary" type="button" id="next">New question</button></div></form><div id="feedback" class="practice-feedback" role="status" hidden></div>
+</div></details>
+<div class="iacle-sponsor-wrap"><section class="sponsor-panel" aria-label="IACLE industry partners"><h2>IACLE industry partners</h2><section class="sponsor-tier"><h3>Silver partners</h3><div class="sponsor-logos" style="--count:4"><img class="sponsor-logo" src="../iacle-assets/alcon.png" alt="Alcon"><img class="sponsor-logo" src="../iacle-assets/coopervision.png" alt="CooperVision"><img class="sponsor-logo" src="../iacle-assets/johnson-johnson.png" alt="Johnson &amp; Johnson"><img class="sponsor-logo" src="../iacle-assets/bausch-lomb.png" alt="Bausch + Lomb"></div></section><section class="sponsor-tier"><h3>Bronze partners</h3><div class="sponsor-logos" style="--count:3"><img class="sponsor-logo" src="../iacle-assets/menicon.png" alt="Menicon"><img class="sponsor-logo" src="../iacle-assets/ophtecs.png" alt="Ophtecs"><img class="sponsor-logo" src="../iacle-assets/seed.png" alt="SEED"></div></section><p class="review-notice">2027 sponsorship brochure</p></section></div><footer>Educational prototype · No patient data is saved. Verify results independently before clinical use.<br><span class="credit">Developed by PB Morgan (2026) with AI assistance</span></footer>
+</main></body></html>

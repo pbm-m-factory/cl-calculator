@@ -1,0 +1,34 @@
+/* IACLE edition: visual skin only; scientific series colours remain unchanged. */
+:root{--navy:#0777a1;--teal:#0777a1;--purple:#0777a1;--light:#eaf6fb;--brand-grey:#9eb4bf;--line:#d4e0e5}
+header.masthead{background:#fff;color:#16334a;border-bottom:5px solid #00a9e0}
+.masthead .brand-icon{background:transparent;border:0;border-radius:0;width:clamp(122px,19vw,225px);height:auto;overflow:visible}
+.masthead .brand-icon img{width:100%;height:auto;object-fit:contain}
+.masthead h1{color:#14364c}
+.masthead .head p{color:#526674}
+.masthead .version{color:#075c80;border-color:#99d7ed;white-space:nowrap}
+.nav a,.calculator-nav-wrap .nav a{color:#075c80;border-color:#9eb4bf}
+.nav a:hover,.calculator-nav-wrap .nav a:hover{background:#eaf6fb;border-color:#0777a1}
+.nav a[aria-current="page"],.calculator-nav-wrap .nav a[aria-current="page"]{background:#0777a1;color:#fff;border-color:#0777a1}
+.sim-heading h2{color:#0777a1}
+.panel-heading,.practice-panel{border-top-color:#00a9e0}
+button,.secondary{border-color:#0777a1;color:#075c80}
+button:hover{background:#eaf6fb}
+button.primary,.practice-check,#install-app{background:#0777a1;color:white;border-color:#0777a1}
+button.primary:hover,.practice-check:hover,#install-app:hover{background:#065d80}
+:focus-visible{outline-color:#0777a1;box-shadow:0 0 0 3px #9ddff2}
+.result{background:#eaf6fb;border-color:#b7dce8;border-left-color:#0777a1}
+.result-label,.result-line{color:#20516a}.result-line{border-top-color:#b7dce8}
+.large-result,.result-line output,.small-result output,.practice-panel>summary{color:#075c80}
+.sign{background:#eaf6fb}.rule,.sag-common{background:#eaf6fb;border-left-color:#00a9e0}
+.oxygen-intro>div{background:#f2fafd;border-left-color:#0777a1}
+.oxygen-source a,.sag-teaching a{color:#075c80}
+.sponsor-panel{box-sizing:border-box;max-width:1132px;margin:32px auto 20px;padding:24px;background:#fff;border:1px solid #d4e0e5;border-top:4px solid #00a9e0;border-radius:6px;text-align:center}
+.sponsor-panel h2{font-size:18px;color:#16334a;margin:0 0 16px;font-weight:700}
+.sponsor-tier{margin:0 auto 18px}.sponsor-tier:last-child{margin-bottom:0}
+.sponsor-tier h3{font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:#526674;margin:0 0 10px;display:flex;gap:12px;align-items:center;justify-content:center}
+.sponsor-tier h3:before,.sponsor-tier h3:after{content:"";background:#d4e0e5;height:1px;flex:1}
+.sponsor-logos{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:18px;align-items:center;max-width:950px;margin:auto}
+.sponsor-logo{display:block;width:100%;max-width:230px;height:auto;max-height:60px;object-fit:contain;margin:auto}
+.iacle-sponsor-wrap{padding:0 16px;box-sizing:border-box}
+.sponsor-panel .review-notice{color:#526674;font-size:12px;margin:12px 0 0}
+@media(max-width:650px){.masthead .head{flex-wrap:wrap}.masthead .brand-icon{width:138px}.masthead .head h1{font-size:23px}.masthead .head p{font-size:12px}.masthead .version{margin-left:auto}.sponsor-panel{padding:16px}.sponsor-logos{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;}.sponsor-logo{max-height:54px}}

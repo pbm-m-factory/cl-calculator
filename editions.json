@@ -1,0 +1,80 @@
+{
+  "version": "0.8.1",
+  "review": false,
+  "modules": [
+    {
+      "file": "index.html",
+      "title": "Ocular refraction"
+    },
+    {
+      "file": "corneal-astigmatism.html",
+      "title": "Corneal astigmatism"
+    },
+    {
+      "file": "axial-length.html",
+      "title": "Axial length"
+    },
+    {
+      "file": "rigid-lens-simulator.html",
+      "title": "Rigid lens simulator"
+    },
+    {
+      "file": "soft-toric-simulator.html",
+      "title": "Soft toric lens simulator"
+    },
+    {
+      "file": "oxygen-transmissibility.html",
+      "title": "Oxygen transmissibility"
+    },
+    {
+      "file": "soft-lens-geometry.html",
+      "title": "Soft lens geometry"
+    }
+  ],
+  "manchester": {
+    "enabled": "all"
+  },
+  "iacle": {
+    "enabled": "all",
+    "sponsors": [
+      {
+        "tier": "Silver partners",
+        "logos": [
+          {
+            "name": "Alcon",
+            "file": "alcon.png"
+          },
+          {
+            "name": "CooperVision",
+            "file": "coopervision.png"
+          },
+          {
+            "name": "Johnson & Johnson",
+            "file": "johnson-johnson.png"
+          },
+          {
+            "name": "Bausch + Lomb",
+            "file": "bausch-lomb.png"
+          }
+        ]
+      },
+      {
+        "tier": "Bronze partners",
+        "logos": [
+          {
+            "name": "Menicon",
+            "file": "menicon.png"
+          },
+          {
+            "name": "Ophtecs",
+            "file": "ophtecs.png"
+          },
+          {
+            "name": "SEED",
+            "file": "seed.png"
+          }
+        ]
+      }
+    ]
+  }
+}

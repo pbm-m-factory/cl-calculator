@@ -1,12 +1,38 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.8.0";
+const CACHE = PREFIX + "v0.8.1";
 const ASSETS = [
-  "./", "./index.html", "./corneal-astigmatism.html", "./axial-length.html", "./rigid-lens-simulator.html", "./soft-toric-simulator.html", "./oxygen-transmissibility.html", "./soft-lens-geometry.html", "./sag.css", "./sag.js", "./sag-calculations.js", "./oxygen.css", "./oxygen.js", "./oxygen-calculations.js", "./toric.css", "./toric.js", "./toric-calculations.js", "./styles.css",
-  "./app.js", "./calculations.js", "./axial-length.js", "./pwa.js", "./test-yourself.js",
-  "./OpenSans-Regular.ttf", "./OpenSans-Semibold.ttf", "./OpenSans-Bold.ttf",
-  "./manifest.webmanifest", "./contact-lenses-192.png",
-  "./contact-lenses-512.png", "./contact-lenses-maskable.png", "./contact-lenses-180.png"
+  "./",
+  "./index.html",
+  "./corneal-astigmatism.html",
+  "./axial-length.html",
+  "./rigid-lens-simulator.html",
+  "./soft-toric-simulator.html",
+  "./oxygen-transmissibility.html",
+  "./soft-lens-geometry.html",
+  "./sag.css",
+  "./sag.js",
+  "./sag-calculations.js",
+  "./oxygen.css",
+  "./oxygen.js",
+  "./oxygen-calculations.js",
+  "./toric.css",
+  "./toric.js",
+  "./toric-calculations.js",
+  "./styles.css",
+  "./app.js",
+  "./calculations.js",
+  "./axial-length.js",
+  "./pwa.js",
+  "./test-yourself.js",
+  "./OpenSans-Regular.ttf",
+  "./OpenSans-Semibold.ttf",
+  "./OpenSans-Bold.ttf",
+  "./manifest.webmanifest",
+  "./contact-lenses-192.png",
+  "./contact-lenses-512.png",
+  "./contact-lenses-maskable.png",
+  "./contact-lenses-180.png"
 ];
 const scope = self.registration.scope;
 const urls = new Set(ASSETS.map(path=>new URL(path,scope).href));
