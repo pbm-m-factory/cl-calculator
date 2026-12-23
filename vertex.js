@@ -28,11 +28,19 @@ function ray(f,h){
   const u=-f.p*h/1000, hc=h+f.d*u;
   return {h,hc,u,v:(u-f.eyePower*hc/1000)/n};
 }
-const model={effective,required,frame,ray,n,axial,duration};
+// Keep the fixed retinal inset within its visible range.
+const powerLimit=15;
+function parsePower(value){
+  const normalized=String(value).trim().replace(/−/g,"-").replace(",",".");
+  if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(normalized))return null;
+  const p=Number(normalized);
+  return Number.isFinite(p)&&Math.abs(p)<=powerLimit?p: null;
+}
+const model={effective,required,frame,ray,n,axial,duration,parsePower,powerLimit};
 if(typeof module!=="undefined"&&module.exports)module.exports=model;
 root.VertexDemo=model;
 if(typeof document==="undefined")return;
-const fmt=x=>(x>=0?"+":"−")+Math.abs(x).toFixed(2);
+const fmt=x=>x===0?"0.00":(x>0?"+":"−")+Math.abs(x).toFixed(2);
 const stageText=[
  "Corrected at 10 mm · light focuses on the retina.",
  "Moving the spectacle lens away · lens power is unchanged.",
@@ -48,7 +56,9 @@ const X=338,Y=150,S=12,R=X+S*axial;
 const rayHeights=[-5,-2.5,0,2.5,5];
 function mainDiagram(f){
   const lx=X-S*f.d, fx=X+S*f.focus, contact=f.d<0.35;
-  const lensShape=contact
+  const lensShape=f.p===0&&!contact
+    ? `M ${lx-3} 79 H ${lx+3} V 221 H ${lx-3} Z`
+    : contact
     ? `M ${X+12} 86 Q ${X-13} 150 ${X+12} 214 Q ${X-5} 150 ${X+12} 86 Z`
     : f.p>0
       ? `M ${lx} 79 Q ${lx-24} 150 ${lx} 221 Q ${lx+24} 150 ${lx} 79 Z`
@@ -90,32 +100,52 @@ function insetDiagram(f){
   <text x="20" y="145" class="vd-svg-label">Anterior</text><text x="380" y="145" text-anchor="end" class="vd-svg-label">Posterior</text>`;
 }
 document.querySelectorAll("[data-vertex]").forEach(card=>{
-  const start=Number(card.dataset.vertex), q=s=>card.querySelector(s);
+  let start=Number(card.dataset.vertex); const q=s=>card.querySelector(s);
   const play=q(".vd-play"), restart=q(".vd-reset"), seek=q(".vd-seek"),
     stage=q(".vd-stage"), diagram=q(".vd-main"), inset=q(".vd-inset");
-  let t=0,prev=null,raf=0,playing=false,lastStage=-1;
+  const input=q(".vd-start"), sign=q(".vd-sign"), error=q(".vd-error"), eyeType=q(".vd-eye-type");
+  let t=0,prev=null,raf=0,playing=false,lastStage=-1,valid=true;
   function render(){
     const f=frame(start,t);
     diagram.innerHTML=mainDiagram(f);inset.innerHTML=insetDiagram(f);
     q(".vd-distance").textContent=f.d.toFixed(1)+" mm";
     q(".vd-power").textContent=fmt(f.p)+" D";
-    q(".vd-needed").textContent=fmt(required(f.target,f.d))+" D";
     const shift=Math.abs(f.shift);
-    q(".vd-focus").textContent=shift<0.005?"On retina":shift.toFixed(2)+" mm "+(f.shift<0?"in front":"behind");
+    q(".vd-focus").textContent=shift<1e-10?"On retina":(shift<0.005?"<0.01":shift.toFixed(2))+" mm "+(f.shift<0?"in front":"behind");
     seek.value=t;
-    if(f.stage!==lastStage){stage.textContent=stageText[f.stage];lastStage=f.stage;}
+    if(f.stage!==lastStage){
+      stage.textContent=start===0?(f.stage===0?"Plano lens at 10 mm · light focuses on the retina.":f.stage===1||f.stage===5?"Moving the plano lens · focus remains on the retina.":f.stage===3||f.stage===7?"No lens power adjustment is needed.":"Plano lens · light remains focused on the retina."):stageText[f.stage];
+      lastStage=f.stage;
+    }
+    eyeType.textContent=start>0?"Plus-powered lens · hyperopic eye":start<0?"Minus-powered lens · myopic eye":"Plano lens · emmetropic eye";
     play.textContent=playing?"Pause":t>=duration?"Replay animation":"Play animation";
   }
   function stop(){playing=false;cancelAnimationFrame(raf);prev=null;render();}
   function tick(now){
+    if(!playing)return;
     if(prev!==null)t=Math.min(duration,t+(now-prev)/1000);
     prev=now;
     if(t>=duration){stop();return;}
     render();raf=requestAnimationFrame(tick);
   }
-  play.addEventListener("click",()=>{if(playing){stop();return;}if(t>=duration)t=0;playing=true;prev=null;render();raf=requestAnimationFrame(tick);});
+  play.addEventListener("click",()=>{if(!valid)return;if(playing){stop();return;}if(t>=duration)t=0;playing=true;prev=null;render();raf=requestAnimationFrame(tick);});
   restart.addEventListener("click",()=>{t=0;stop();});
   seek.addEventListener("input",()=>{t=Number(seek.value);stop();});
+  function updatePower(){
+    const next=parsePower(input.value);
+    valid=next!==null;
+    input.setAttribute("aria-invalid",String(!valid));
+    error.textContent=valid?"":"Enter a lens power from −15 to +15 D. The diagram shows the last valid power.";
+    play.disabled=seek.disabled=restart.disabled=!valid;
+    if(valid){start=next;t=0;lastStage=-1;}
+    stop();
+  }
+  input.addEventListener("input",updatePower);
+  sign.addEventListener("click",()=>{
+    const value=input.value.trim().replace(/−/g,"-");
+    input.value=value.startsWith("-")?"+"+value.slice(1):value.startsWith("+")?"-"+value.slice(1):"-"+value;
+    updatePower();
+  });
   render();
 });
 })(typeof globalThis!=="undefined"?globalThis:this);
