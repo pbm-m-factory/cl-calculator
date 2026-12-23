@@ -1,6 +1,6 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.9.0";
+const CACHE = PREFIX + "v0.9.1";
 const ASSETS = [
   "./",
   "./index.html",
@@ -12,6 +12,7 @@ const ASSETS = [
   "./soft-lens-geometry.html",
   "./sag.css",
   "./sag.js",
+  "./drape.js",
   "./sag-calculations.js",
   "./oxygen.css",
   "./oxygen.js",
