@@ -1,6 +1,10 @@
-# Contact Lens Calculator v0.9.6
+# Contact Lens Calculator v0.9.7
 
 A standalone, browser-based educational calculator based on Philip Morgan's Google Sheet.
+
+## v0.9.7 release
+
+Rigid lens simulator: both corneal radius sliders now share the 6.50–9.00 mm range and 0.05 mm increment, preserving flat radius ≥ steep radius. Equal radii align visually and produce zero central tear-lens cylinder.
 
 ## v0.9.6 release
 
@@ -58,7 +62,7 @@ Verified against Philip Morgan's presentation "Axial length update", slide 31, w
 The downloadable v0.2 development package includes automated calculation and PWA checks. This public repository contains the deployable runtime files.
 
 ## Scope
-This is v0.9.6, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
+This is v0.9.7, a testable educational prototype. No patient information is stored or transmitted by the calculator. Hosting providers may record ordinary web-server access information. The calculator has no runtime network dependencies. Open Sans fonts are bundled locally with their Apache 2.0 licence. The visual style follows the publicly stated University of Manchester core colours and web typography recommendations; this is not an official University brand approval. The hosted app includes a web app manifest and service worker that precaches the seven calculator pages, scripts, styles and icons. Local unzipped files work offline but are not installable as a PWA. Use HTTPS (e.g. GitHub Pages) to install, and open once online before testing offline. The app updates after all open app tabs/windows close. Bump the cache version in sw.js on subsequent releases. The calculator is not a lens availability or clinical decision engine. Independent clinical validation is required before clinical use.
 
 ## Test yourself
 
