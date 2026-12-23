@@ -23,3 +23,23 @@ play.listeners.click();assert.equal(play.textContent,'Pause animation');assert.e
 nextFrame(100);nextFrame(2000);assert.equal(slider.value,50);play.listeners.click();assert.equal(play.textContent,'Resume animation');assert.equal(nextFrame,undefined);
 play.listeners.click();nextFrame(2100);nextFrame(5000);assert.equal(slider.value,100);assert.equal(play.textContent,'Replay animation');assert.equal(label.textContent,D.stage(1));
 console.log('Draping playback, pause, replay and scrub handlers passed');
+
+// Verify both layouts paint the same fixed detail rectangle at every progress value.
+const calls=[];const detailCtx=new Proxy({}, {get:(o,k)=>o[k]||((...args)=>calls.push([k,...args])),set:(o,k,v)=>(o[k]=v,true)});
+const mCanvas=Object.assign(element(),{width:800,height:370,getContext:()=>detailCtx});
+const mPlay=element(),mSlider=element(),mLabel=element();
+let onLayoutChange;const media={matches:false,addEventListener:(event,cb)=>{onLayoutChange=cb}};global.matchMedia=()=>media;
+D.mount({getElementById:id=>({'drape-plot':mCanvas,'drape-play':mPlay,'drape-progress':mSlider,'drape-stage':mLabel})[id]});
+function verifyDetail(mobile){
+ let crop;
+ for(const p of [0,36,50,100]){
+  calls.length=0;mSlider.value=String(p);mSlider.listeners.input();
+  const rect=calls.find(c=>c[0]==='rect');assert(rect);assert(calls.some(c=>c[0]==='clip'));
+  if(crop)assert.deepEqual(rect,crop);crop=rect;
+  assert(calls.some(c=>c[0]==='fillText'&&c[1].includes('Corneoscleral junction')));
+  assert(rect[1]>=0&&rect[2]>=0&&rect[1]+rect[3]<mCanvas.width&&rect[2]+rect[4]<mCanvas.height);
+ }
+ assert.equal(mCanvas.width,mobile?480:800);
+}
+verifyDetail(false);media.matches=true;onLayoutChange();verifyDetail(true);delete global.matchMedia;
+console.log('Fixed inset crop, drawing and responsive layout checks passed');

@@ -21,31 +21,71 @@
   function mount(doc){
     const canvas=doc.getElementById('drape-plot');if(!canvas)return;
     const ctx=canvas.getContext('2d'), play=doc.getElementById('drape-play'), slider=doc.getElementById('drape-progress'), label=doc.getElementById('drape-stage');
-    const W=canvas.width,H=canvas.height,scale=43,apex=139;
-    const X=x=>W/2+x*scale,Y=z=>apex+z*scale;
-    const trace=(fn,lo,hi,move=true)=>{for(let i=0;i<=150;i++){let x=lo+(hi-lo)*i/150;(i===0&&move?ctx.moveTo:ctx.lineTo).call(ctx,X(x),Y(fn(x)));}};
-    function band(front,back,left,right,fill,stroke,width){
-      ctx.beginPath();trace(front,left,right);trace(back,right,left,false);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+    const narrow=typeof matchMedia==='function'?matchMedia('(max-width: 600px)'):null;
+    let W,H,main,inset,detail;
+    const roi={left:4.2,right:7.55,top:-1.05,bottom:4.12};
+    function layout(){
+      const mobile=narrow&&narrow.matches;
+      W=canvas.width=mobile?480:800;H=canvas.height=mobile?650:370;
+      main=mobile?{cx:240,apex:472,scale:26}:{cx:275,apex:143,scale:32};
+      inset=mobile?{x:177,y:12,w:291,h:377,scale:64}:{x:554,y:12,w:234,h:350,scale:58};
+      const ix=inset.x+inset.w/2-(roi.left+roi.right)/2*inset.scale;
+      detail={cx:ix,apex:inset.y+32-roi.top*inset.scale,scale:inset.scale};
+    }
+    // Both views use the same physical coordinates and lens profile.
+    layout();
+    const X=(view,x)=>view.cx+x*view.scale,Y=(view,z)=>view.apex+z*view.scale;
+    function trace(view,fn,lo,hi,move=true){
+      for(let i=0;i<=150;i++){const x=lo+(hi-lo)*i/150;(i===0&&move?ctx.moveTo:ctx.lineTo).call(ctx,X(view,x),Y(view,fn(x)));}
+    }
+    function band(view,front,back,left,right,fill,stroke,width){
+      ctx.beginPath();trace(view,front,left,right);trace(view,back,right,left,false);ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+      if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke();}
+    }
+    function anatomy(view,p,lo,hi,bottom){
+      ctx.fillStyle='#d9edf4';ctx.beginPath();trace(view,ocular,lo,hi);ctx.lineTo(X(view,hi),bottom);ctx.lineTo(X(view,lo),bottom);ctx.closePath();ctx.fill();
+      band(view,ocular,x=>ocular(x)+.24,lo,hi,'#f8fafb','#7e919a',1.6);
+      band(view,ocular,x=>ocular(x)+.24,Math.max(lo,-eye.d/2),Math.min(hi,eye.d/2),'#d7eaf0','#607d8b',1.3);
+      for(const x of [-eye.d/2,eye.d/2]){
+        if(x<lo||x>hi)continue;
+        ctx.beginPath();ctx.arc(X(view,x),Y(view,ocular(x)),3.2,0,Math.PI*2);ctx.fillStyle='#627986';ctx.fill();
+      }
+      const rear=x=>profile(x,p);
+      const front=x=>rear(x)-(.04+.18*Math.pow(Math.max(0,1-(x/(lens.d/2))**2),.45));
+      band(view,front,rear,Math.max(lo,-lens.d/2),Math.min(hi,lens.d/2),'rgba(51,178,206,.42)','#087c9c',2.2);
     }
     function draw(p){
       ctx.clearRect(0,0,W,H);
-      // Simplified anterior section: continuous surface from cornea to scleral tangent.
-      ctx.fillStyle='#d9edf4';ctx.beginPath();trace(ocular,-8.7,8.7);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
-      band(ocular,x=>ocular(x)+.24,-8.7,8.7,'#f8fafb','#7e919a',1.6);
-      band(ocular,x=>ocular(x)+.24,-eye.d/2,eye.d/2,'#d7eaf0','#607d8b',1.3);
-      // Limbus marks outside the cornea, not a discontinuity in the surface.
-      for(const x of [-eye.d/2,eye.d/2]){ctx.beginPath();ctx.arc(X(x),Y(ocular(x)),3.2,0,Math.PI*2);ctx.fillStyle='#627986';ctx.fill();}
-      const rear=x=>profile(x,p);
-      // Taper the schematic lens at either edge.
-      const front=x=>rear(x)-(.04+.18*Math.pow(Math.max(0,1-(x/(lens.d/2))**2),.45));
-      band(front,rear,-lens.d/2,lens.d/2,'rgba(51,178,206,.42)','#087c9c',2.2);
+      anatomy(main,p,-8.7,8.7,H);
+      const left=X(main,roi.left),right=X(main,roi.right),top=Y(main,roi.top),bottom=Y(main,roi.bottom);
+      // Fixed region and matching detail window: no changing zoom or independent animation.
+      ctx.save();
+      ctx.strokeStyle='#69418b';ctx.lineWidth=1.6;ctx.setLineDash([5,4]);
+      ctx.strokeRect(left,top,right-left,bottom-top);
+      ctx.beginPath();
+      if(narrow&&narrow.matches){ctx.moveTo(right,top);ctx.lineTo(inset.x+inset.w-20,inset.y+inset.h);}
+      else {ctx.moveTo(right,top);ctx.lineTo(inset.x,inset.y+32);ctx.moveTo(right,bottom);ctx.lineTo(inset.x,inset.y+32+(roi.bottom-roi.top)*inset.scale);}
+      ctx.stroke();ctx.restore();
+      ctx.fillStyle='#ffffff';ctx.fillRect(inset.x,inset.y,inset.w,inset.h);
+      ctx.strokeStyle='#69418b';ctx.lineWidth=1.6;ctx.strokeRect(inset.x+.8,inset.y+.8,inset.w-1.6,inset.h-1.6);
+      ctx.font='600 15px sans-serif';ctx.fillStyle='#394054';ctx.textAlign='center';
+      ctx.fillText('Corneoscleral junction · ×'+(detail.scale/main.scale).toFixed(1),inset.x+inset.w/2,inset.y+20);
+      const dw=(roi.right-roi.left)*detail.scale,dh=(roi.bottom-roi.top)*detail.scale;
+      const dx=X(detail,roi.left),dy=Y(detail,roi.top);
+      ctx.save();ctx.beginPath();ctx.rect(dx,dy,dw,dh);ctx.clip();
+      anatomy(detail,p,roi.left,roi.right,dy+dh);ctx.restore();
+      ctx.strokeStyle='#c4d0d6';ctx.lineWidth=1;ctx.strokeRect(dx,dy,dw,dh);
+      ctx.font='12px sans-serif';ctx.fillStyle='#394054';
+      ctx.fillText('Cornea',inset.x+55,inset.y+inset.h-5);
+      ctx.fillText('Sclera',inset.x+inset.w-55,inset.y+inset.h-5);
     }
     let p=0, frame=0,last=0,running=false;
-    function render(){draw(p);slider.value=Math.round(100*p);const s=stage(p);if(label.textContent!==s){label.textContent=s;canvas.setAttribute('aria-label','Side view of eye and soft contact lens: '+s);}}
+    function render(){draw(p);slider.value=Math.round(100*p);const s=stage(p);if(label.textContent!==s){label.textContent=s;canvas.setAttribute('aria-label','Side view of eye and soft contact lens with synchronised magnified corneoscleral junction: '+s);}}
     function stop(){running=false;cancelAnimationFrame(frame);play.textContent=p>=1?'Replay animation':p>0?'Resume animation':'Play animation';}
     function tick(now){if(!running)return;if(!last)last=now;p=clamp(p+(now-last)/3800);last=now;render();if(p>=1)stop();else frame=requestAnimationFrame(tick);}
     play.addEventListener('click',()=>{if(running){stop();return;}if(p>=1)p=0;running=true;last=0;play.textContent='Pause animation';render();frame=requestAnimationFrame(tick);});
     slider.addEventListener('input',()=>{p=Number(slider.value)/100;stop();render();});
+    if(narrow&&narrow.addEventListener)narrow.addEventListener('change',()=>{layout();render();});
     render();
   }
   return {profile,stage,ocular,free,mount};
