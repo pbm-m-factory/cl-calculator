@@ -23,7 +23,7 @@
   <div class="wrap head">
     <div class="brand-icon"><img src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"></div>
     <div><h1>Contact Lens Calculator</h1></div>
-    <span class="version">v0.9.4</span>
+    <span class="version">v0.9.6</span>
   </div>
 </header>
 <main class="wrap">
@@ -56,28 +56,21 @@
 <section class="panel vertex-panel" aria-labelledby="vertex-title">
  <div class="panel-heading"><h2 id="vertex-title">How vertex distance affects lens power</h2><p>Watch the lens move away from the eye and then towards the contact lens plane. The lens power is held constant during movement, then adjusted to restore focus.</p></div>
  <div class="panel-body"><article class="vd-card" data-vertex="10">
-  <h3>Plus-powered lens · hyperopic eye</h3>
+ <div class="vd-input">
+  <label for="vd-start-power">Starting spectacle lens power <span class="unit">D</span></label>
+  <span class="input-wrap"><input id="vd-start-power" class="vd-start" type="text" inputmode="decimal" value="+10.00" autocomplete="off" spellcheck="false" aria-describedby="vd-power-help vd-power-error"><button type="button" class="sign vd-sign" aria-label="Change starting lens power sign">±</button></span>
+  <p class="note" id="vd-power-help">Enter −15 to +15 D at 10 mm. Changing the power restarts the animation.</p>
+  <p class="error vd-error" id="vd-power-error" role="status"></p>
+ </div>
+  <h3 class="vd-eye-type">Plus-powered lens · hyperopic eye</h3>
   <div class="vd-metrics">
+   <div><span>Lens power</span><output class="vd-power">+10.00 D</output></div>
    <div><span>Vertex distance</span><output class="vd-distance">10.0 mm</output></div>
-   <div><span>Current lens power</span><output class="vd-power">+10.00 D</output></div>
-   <div><span>Power for clear focus</span><output class="vd-needed">+10.00 D</output></div>
    <div><span>Focal point</span><output class="vd-focus">On retina</output></div>
   </div>
   <svg class="vd-main" viewBox="0 0 720 300" role="img" aria-label="Parallel rays through a corrective lens and reduced eye"></svg>
   <figure class="vd-zoom"><figcaption>Retinal focus · 8× magnification</figcaption><svg class="vd-inset" viewBox="0 0 400 150" role="img" aria-label="Magnified view of focus relative to the retina"></svg></figure>
-  <div class="vd-controls"><button class="secondary vd-play" type="button">Play animation</button><button class="secondary vd-reset" type="button">Reset</button><label for="vd-plus-seek">Animation progress<input class="vd-seek" id="vd-plus-seek" type="range" min="0" max="36" step="0.05" value="0"></label></div>
-  <p class="vd-stage" role="status">Corrected at 10 mm · light focuses on the retina.</p>
- </article><article class="vd-card" data-vertex="-10">
-  <h3>Minus-powered lens · myopic eye</h3>
-  <div class="vd-metrics">
-   <div><span>Vertex distance</span><output class="vd-distance">10.0 mm</output></div>
-   <div><span>Current lens power</span><output class="vd-power">-10.00 D</output></div>
-   <div><span>Power for clear focus</span><output class="vd-needed">-10.00 D</output></div>
-   <div><span>Focal point</span><output class="vd-focus">On retina</output></div>
-  </div>
-  <svg class="vd-main" viewBox="0 0 720 300" role="img" aria-label="Parallel rays through a corrective lens and reduced eye"></svg>
-  <figure class="vd-zoom"><figcaption>Retinal focus · 8× magnification</figcaption><svg class="vd-inset" viewBox="0 0 400 150" role="img" aria-label="Magnified view of focus relative to the retina"></svg></figure>
-  <div class="vd-controls"><button class="secondary vd-play" type="button">Play animation</button><button class="secondary vd-reset" type="button">Reset</button><label for="vd-minus-seek">Animation progress<input class="vd-seek" id="vd-minus-seek" type="range" min="0" max="36" step="0.05" value="0"></label></div>
+  <div class="vd-controls"><button class="secondary vd-play" type="button">Play animation</button><button class="secondary vd-reset" type="button">Reset</button><label for="vd-seek">Animation progress<input class="vd-seek" id="vd-seek" type="range" min="0" max="36" step="0.05" value="0"></label></div>
   <p class="vd-stage" role="status">Corrected at 10 mm · light focuses on the retina.</p>
  </article>
  <p class="note">Paraxial reduced-eye model, with no accommodation. The eye's equivalent power is applied at the corneal plane; the curved lens and eye outlines are schematic. Dashed rays beyond the retina show the theoretical focus. The lens powers are unrounded clinical equivalents displayed to two decimal places.</p>
