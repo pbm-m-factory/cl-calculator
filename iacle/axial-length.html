@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0777a1">
+<meta name="description" content="Educational axial length estimation using the Morgan et al. Academy 2024 model.">
+<title>IACLE · Axial length · CL Calculator</title>
+<link rel="icon" href="../iacle-assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../iacle-assets/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="../pwa.js" defer></script>
+<script src="../calculations.js" defer></script>
+<script src="../axial-length.js" defer></script>
+<script src="../test-yourself.js" defer></script>
+<link rel="stylesheet" href="../iacle-assets/theme.css"></head>
+<body>
+<header class="masthead">
+  <div class="wrap head">
+    <div class="brand-icon"><img src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"></div>
+    <div><h1>CL Calculator</h1><p>IACLE · Contact lens education</p></div>
+    <span class="version">v0.8.1</span>
+  </div>
+</header>
+<main class="wrap">
+  <nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a aria-current="page" href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a></nav>
+  <section class="panel axial-panel" aria-labelledby="axial-title">
+    <div class="panel-heading"><h2 id="axial-title">Axial length estimation</h2><p>Morgan, McCullough, Saunders &amp; McParland · Academy 2024</p></div>
+    <div class="panel-body">
+      <h3>Demographic data</h3>
+      <div class="fields axial-fields">
+        <label for="age">Age <span class="unit">years</span><input id="age" inputmode="decimal" type="text" value="10" autocomplete="off"></label>
+        <label for="sex">Sex <select id="sex"><option value="">Select</option><option value="0" selected>Male</option><option value="1">Female</option></select></label>
+      </div>
+      <h3 class="field-heading">Keratometry</h3>
+      <p class="note">Enter anterior corneal radii in millimetres, not dioptres.</p>
+      <div class="fields axial-fields">
+        <label for="k1">K1 <span class="unit">mm</span><input id="k1" inputmode="decimal" type="text" value="7.90" autocomplete="off"></label>
+        <label for="k2">K2 <span class="unit">mm</span><input id="k2" inputmode="decimal" type="text" value="7.70" autocomplete="off"></label>
+      </div>
+      <h3 class="field-heading">Cycloplegic refraction</h3>
+      <div class="fields axial-fields">
+        <div><label for="al-sphere">Sphere <span class="unit">D</span></label><span class="input-wrap"><input id="al-sphere" type="text" inputmode="decimal" value="-3.00" autocomplete="off"><button type="button" class="sign" aria-label="Change sphere sign" data-sign="al-sphere">±</button></span></div>
+        <div><label for="al-cylinder">Cylinder <span class="unit">D</span></label><span class="input-wrap"><input id="al-cylinder" type="text" inputmode="decimal" value="-0.50" autocomplete="off"><button type="button" class="sign" aria-label="Change cylinder sign" data-sign="al-cylinder">±</button></span></div>
+      </div>
+      <p id="al-error" class="error" role="status"></p>
+      <div class="result" aria-live="polite">
+        <div class="result-label">Estimated axial length</div>
+        <output id="al-result" class="large-result">—</output>
+        <div class="result-line"><span>Mean K radius</span><output id="al-mean">—</output></div>
+        <div class="result-line"><span>Spherical equivalent</span><output id="al-ser">—</output></div>
+      </div>
+      <p id="al-warning" class="warning" role="status" hidden></p>
+      <div class="evidence">
+        <strong>Reported 95% limits of agreement</strong>
+        <div class="result-line"><span>MiSight 1 day dataset</span><b>±0.69 mm</b></div>
+        <div class="result-line"><span>CYPRESS dataset</span><b>±0.81 mm</b></div>
+        <p class="note">These are study-level limits, not a personalised prediction interval. The estimate is not a substitute for optical biometry and is not sufficiently precise to monitor axial elongation over time.</p>
+      </div>
+      <details class="working">
+        <summary>Calculation and source</summary>
+        <div class="equation"><strong>2024 regression model</strong><span>A = 1 / (0.19992/k + 0.00068S − 0.00005y + 0.00043g + 0.01690)</span><small>A: axial length (mm); k: mean radius (mm); S: cycloplegic spherical equivalent (D); y: age (years); g: female = 1, male = 0.</small></div>
+        <p class="note">Mean K = (K1 + K2) / 2. Spherical equivalent = sphere + cylinder / 2. Axis is not needed for this model.</p>
+        <p class="note">Developed in myopic children aged 8–12 years at MiSight baseline, followed for three years; also evaluated in a younger CYPRESS cohort aged 6–10 at baseline, followed for one year. The model is not established for adults or non-myopic eyes.</p>
+        <p class="note">Morgan PB, McCullough SJ, Saunders KJ, McParland M. Performance of an axial length equation derived from standard optometric and demographic measures. Academy 2024, Indianapolis.</p>
+      </details>
+      <div class="actions"><button id="clear-al" class="secondary">Clear</button><button id="example-al" class="secondary">Load example</button></div>
+    </div>
+  </section>
+  <details class="panel practice-panel" data-practice="axial">
+    <summary>Test yourself <span>Optional practice</span></summary>
+    <div class="practice-body">
+      <p class="practice-prompt"></p>
+      <p class="note practice-instructions"></p>
+      <form hidden>
+        <div class="fields practice-fields"></div>
+        <div class="actions practice-actions"><button type="submit" class="secondary practice-check">Check answer</button><button type="button" class="secondary practice-next" hidden>New question</button></div>
+      </form>
+      <div class="practice-feedback" role="status" aria-live="polite" hidden></div>
+    </div>
+  </details>
+  <section class="install-panel" aria-label="Install the app">
+  <button id="install-app" class="secondary" hidden>Install CL Calculator</button>
+  <details id="install-help"><summary>Install on your device</summary>
+    <ul><li>iPhone or iPad: open in Safari, tap Share, then Add to Home Screen.</li><li>Android: open in Chrome, open its menu, and select Install app or Add to Home Screen.</li><li>Mac: use Safari's File → Add to Dock, or the install option in Chrome or Edge.</li><li>Windows: open in Edge or Chrome and choose the browser's app installation option.</li></ul>
+  </details>
+  <p id="offline-status" role="status">Checking offline availability…</p>
+</section>
+<div class="iacle-sponsor-wrap"><section class="sponsor-panel" aria-label="IACLE industry partners"><h2>IACLE industry partners</h2><section class="sponsor-tier"><h3>Silver partners</h3><div class="sponsor-logos" style="--count:4"><img class="sponsor-logo" src="../iacle-assets/alcon.png" alt="Alcon"><img class="sponsor-logo" src="../iacle-assets/coopervision.png" alt="CooperVision"><img class="sponsor-logo" src="../iacle-assets/johnson-johnson.png" alt="Johnson &amp; Johnson"><img class="sponsor-logo" src="../iacle-assets/bausch-lomb.png" alt="Bausch + Lomb"></div></section><section class="sponsor-tier"><h3>Bronze partners</h3><div class="sponsor-logos" style="--count:3"><img class="sponsor-logo" src="../iacle-assets/menicon.png" alt="Menicon"><img class="sponsor-logo" src="../iacle-assets/ophtecs.png" alt="Ophtecs"><img class="sponsor-logo" src="../iacle-assets/seed.png" alt="SEED"></div></section><p class="review-notice">2027 sponsorship brochure</p></section></div><footer>Educational prototype · Calculations run locally in your browser. No patient data is saved. Verify results independently before clinical use.<br><span class="credit">Developed by PB Morgan (2026) with AI assistance</span></footer>
+</main>
+</body>
+</html>

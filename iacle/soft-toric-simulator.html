@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0777a1">
+<meta name="description" content="Explore soft toric lens rotation and residual astigmatism.">
+<title>IACLE · Soft toric lens simulator · CL Calculator</title>
+<link rel="icon" href="../iacle-assets/icon-192.png" type="image/png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../toric.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../iacle-assets/icon-180.png">
+<script src="../pwa.js" defer></script>
+<script src="../toric-calculations.js" defer></script>
+<script src="../toric.js" defer></script>
+<link rel="stylesheet" href="../iacle-assets/theme.css"></head>
+<body>
+<header class="masthead"><div class="wrap head">
+  <div class="brand-icon"><img src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"></div>
+  <div><h1>CL Calculator</h1><p>IACLE · Contact lens education</p></div>
+  <span class="version">v0.8.1</span>
+</div></header>
+<main class="wrap">
+<nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a aria-current="page" href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a></nav>
+<section class="panel toric-panel">
+  <div class="panel-heading"><h2>Soft toric lens simulator</h2><p>Explore the effect of lens rotation on residual astigmatism and learn how to compensate the prescribed cylinder axis.</p></div>
+  <div class="panel-body toric-layout">
+    <div class="toric-controls">
+      <h3>Ocular refraction (corneal plane)</h3>
+      <div class="toric-fields">
+        <label for="ts">Sphere (D)<input id="ts" type="number" step="0.25" min="-30" max="30" value="-3.00"></label>
+        <label for="tc">Cylinder (D)<input id="tc" type="number" step="0.25" min="-10" max="0" value="-1.75"></label>
+        <label for="ta">Axis (°)<input id="ta" type="number" step="1" min="1" max="180" value="180"></label>
+      </div>
+      <div class="toric-subhead"><h3>Trial lens (labelled power)</h3><label class="toric-check"><input type="checkbox" id="match" checked> Match ocular Rx</label></div>
+      <div class="toric-fields">
+        <label for="ls">Sphere (D)<input id="ls" type="number" step="0.25" min="-30" max="30" value="-3.00" disabled></label>
+        <label for="lc">Cylinder (D)<input id="lc" type="number" step="0.25" min="-10" max="0" value="-1.75" disabled></label>
+        <label for="la">Axis (°)<input id="la" type="number" step="1" min="1" max="180" value="180" disabled></label>
+      </div>
+      <div class="rotation-control">
+        <div class="toric-subhead"><label for="rotation">Observed lens rotation</label><output id="rotation-readout" for="rotation">20° anticlockwise</output></div>
+        <input id="rotation" type="range" min="-90" max="90" step="1" value="20">
+        <div class="range-labels"><span>90° clockwise</span><span>0°</span><span>90° anticlockwise</span></div>
+        <div class="actions rotation-buttons"><button class="secondary" id="cw">−5°</button><button class="secondary" id="align">No rotation</button><button class="secondary" id="ccw">+5°</button></div>
+        <p class="note">As viewed by the examiner. Positive rotation increases the axis angle; clockwise rotation decreases it.</p>
+      </div>
+      <div id="toric-error" class="error" role="status"></div>
+      <div class="result" aria-live="polite">
+        <div class="result-label">Predicted residual over-refraction (corneal plane)</div>
+        <output id="residual" class="large-result">—</output>
+        <div class="result-line"><span>Residual cylinder magnitude</span><output id="magnitude">—</output></div>
+        <div class="result-line"><span>On-eye lens cylinder axis</span><output id="actual">—</output></div>
+        <div class="result-line"><span>Compensated labelled cylinder axis</span><output id="compensated">—</output></div>
+        <p class="note" id="interpretation"></p>
+      </div>
+      <div class="actions"><button id="reset-toric" class="secondary">Reset example</button><button id="apply-comp" class="secondary">Apply axis compensation</button></div>
+    </div>
+    <div class="toric-visuals">
+      <div class="toric-figure">
+        <h3>Lens on eye · examiner view</h3>
+        <canvas id="eye-view" width="600" height="390" role="img" aria-label="Schematic eye showing target axis and on-eye lens axis"></canvas>
+        <div class="toric-legend"><span><i class="target-key"></i> Target cylinder axis</span><span><i class="lens-key"></i> On-eye lens cylinder axis</span><span><i class="mark-key"></i> Illustrative scribe mark</span></div>
+        <p class="note">The scribe mark is a fitting mark, not a cylinder-axis indicator. This schematic assumes one mark at 6 o’clock when unrotated; actual markings vary between designs.</p>
+      </div>
+      <div class="toric-figure">
+        <h3>Residual cylinder versus rotation</h3>
+        <canvas id="rotation-chart" width="600" height="275" role="img" aria-label="Graph of residual cylinder magnitude against signed lens rotation"></canvas>
+        <p class="note" id="chart-note"></p>
+      </div>
+    </div>
+  </div>
+  <div class="toric-working">
+    <details class="working" open><summary>Worked calculation · power vectors</summary>
+      <div class="equation"><span>M = S + C/2</span><span>J₀ = −(C/2) cos(2α), J₄₅ = −(C/2) sin(2α)</span><small>Subtract the on-eye trial lens vector from the ocular refraction vector. Reconstruct in minus-cylinder notation without intermediate rounding.</small></div>
+      <table><thead><tr><th>Power vector (D)</th><th>M</th><th>J₀</th><th>J₄₅</th></tr></thead><tbody id="vectors"></tbody></table>
+      <p class="note">When equal cylinders differ only in axis by θ, residual cylinder magnitude = 2 × |C| × |sin θ|. Compensation changes the labelled lens axis opposite to the measured rotation; it assumes the rotation remains stable after changing the lens.</p>
+      <p class="note">Teaching source: Session 05, Presbyopia and astigmatism management with soft contact lenses. Calculation method: <a href="https://pubmed.ncbi.nlm.nih.gov/9255814/" target="_blank" rel="noopener">Thibos et al., Optometry and Vision Science (1997)</a>.</p>
+    </details>
+  </div>
+</section>
+<details class="panel practice-panel" id="toric-practice">
+  <summary>Test yourself <span>Optional practice</span></summary>
+  <div class="practice-body">
+    <p id="question" class="practice-prompt"></p>
+    <p class="note">Assume that the lens sphere and cylinder initially match the ocular refraction. Calculate the magnitude of residual cylinder and the compensated labelled axis.</p>
+    <form id="practice-form"><div class="fields practice-fields">
+      <label>Residual cylinder magnitude (D)<input id="answer-mag" type="number" min="0" max="20" step="any" required></label>
+      <label>Compensated axis (°)<input id="answer-axis" type="number" min="1" max="180" step="1" required></label>
+    </div><div class="actions practice-actions"><button type="submit" class="secondary practice-check">Check answer</button><button type="button" class="secondary" id="next-question">New question</button></div></form>
+    <div id="practice-feedback" class="practice-feedback" role="status" hidden></div>
+  </div>
+</details>
+<div class="iacle-sponsor-wrap"><section class="sponsor-panel" aria-label="IACLE industry partners"><h2>IACLE industry partners</h2><section class="sponsor-tier"><h3>Silver partners</h3><div class="sponsor-logos" style="--count:4"><img class="sponsor-logo" src="../iacle-assets/alcon.png" alt="Alcon"><img class="sponsor-logo" src="../iacle-assets/coopervision.png" alt="CooperVision"><img class="sponsor-logo" src="../iacle-assets/johnson-johnson.png" alt="Johnson &amp; Johnson"><img class="sponsor-logo" src="../iacle-assets/bausch-lomb.png" alt="Bausch + Lomb"></div></section><section class="sponsor-tier"><h3>Bronze partners</h3><div class="sponsor-logos" style="--count:3"><img class="sponsor-logo" src="../iacle-assets/menicon.png" alt="Menicon"><img class="sponsor-logo" src="../iacle-assets/ophtecs.png" alt="Ophtecs"><img class="sponsor-logo" src="../iacle-assets/seed.png" alt="SEED"></div></section><p class="review-notice">2027 sponsorship brochure</p></section></div><footer>Educational thin-lens model only · No vertex-distance adjustment within this simulator. No prediction of vision, lens fit or stability. Verify independently before clinical use.<br><span class="credit">Developed by PB Morgan (2026) with AI assistance</span></footer>
+</main>
+</body>
+</html>
