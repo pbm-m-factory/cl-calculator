@@ -1,6 +1,6 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.9.6";
+const CACHE = PREFIX + "v0.9.7";
 const ASSETS = [
   "./",
   "./index.html",

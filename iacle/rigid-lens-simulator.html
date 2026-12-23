@@ -39,7 +39,7 @@ header.masthead{display:block;background:#660099;color:#fff;padding:23px 0 25px;
   <div class="wrap head">
     <div class="brand-icon"><img src="../iacle-assets/logo.png" alt="International Association of Contact Lens Educators (IACLE)"></div>
     <div><h1>Contact Lens Calculator</h1></div>
-    <span class="version">v0.9.6</span>
+    <span class="version">v0.9.7</span>
   </div>
 </header>
 <div class="calculator-nav-wrap"><nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a aria-current="page" href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen permeability and transmissibility</a><a href="soft-lens-geometry.html">Soft lens geometry</a><a href="about.html">About IACLE</a></nav></div>
@@ -80,7 +80,7 @@ const DEFAULT={flat:7.8,steep:7.75,axis:180,e:.5,bozr:7.8,diam:9,bozd:7.4,mid:8.
 let p={...DEFAULT},probe={x:0,y:0};
 const $=id=>document.getElementById(id), clamp=(n,a,b)=>Math.max(a,Math.min(b,n)), rad=d=>d*Math.PI/180;
 const controls={
-corneaControls:[["flat","Flat radius",6.8,9,.05,"mm",2],["steep","Steep radius",6.5,9,.05,"mm",2],["axis","Flat meridian axis",0,180,5,"",0],["e","Corneal eccentricity",0,.8,.05,"",2]],
+corneaControls:[["flat","Flat radius",6.5,9,.05,"mm",2],["steep","Steep radius",6.5,9,.05,"mm",2],["axis","Flat meridian axis",0,180,5,"",0],["e","Corneal eccentricity",0,.8,.05,"",2]],
 lensControls:[["bozr","Back optic zone radius",6.5,9,.05,"mm",2]],
 advancedControls:[["diam","Total diameter",8,10.5,.1,"mm",2],["bozd","Back optic zone diameter",6,9,.1,"mm",2],["mid","Intermediate radius",7,14,.1,"mm",1],["edge","Peripheral radius",8,18,.1,"mm",1],["midWidth","Intermediate zone width",.1,1,.05,"mm",2]],
 positionControls:[["dx","Horizontal offset",-1.5,1.5,.1,"mm",1],["dy","Vertical offset",-1.5,1.5,.1,"mm",1],["lift","Additional axial clearance",0,100,5,"µm",0]],
