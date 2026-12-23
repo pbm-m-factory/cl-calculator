@@ -1,6 +1,6 @@
 /* Change this version whenever releasing a new set of app files. */
 const PREFIX = "cl-calculator-" + self.registration.scope + "-";
-const CACHE = PREFIX + "v0.9.3";
+const CACHE = PREFIX + "v0.9.4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -22,6 +22,8 @@ const ASSETS = [
   "./toric-calculations.js",
   "./styles.css",
   "./app.js",
+  "./vertex.js",
+  "./vertex.css",
   "./calculations.js",
   "./axial-length.js",
   "./pwa.js",
