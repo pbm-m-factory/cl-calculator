@@ -7,10 +7,10 @@
 <link rel="icon" href="contact-lenses-192.png" type="image/png">
 <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="sag.css">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="contact-lenses-180.png">
-<script src="pwa.js" defer></script><script src="sag-calculations.js" defer></script><script src="sag.js" defer></script>
+<script src="pwa.js" defer></script><script src="sag-calculations.js" defer></script><script src="sag.js" defer></script><script src="drape.js" defer></script>
 </head>
 <body>
-<header class="masthead"><div class="wrap head"><div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div><div><h1>Contact Lens Calculator</h1><p>Optometry · University of Manchester</p></div><span class="version">v0.9.0</span></div></header>
+<header class="masthead"><div class="wrap head"><div class="brand-icon"><img src="contact-lenses-192.png" alt="Contact lenses · Optometry Manchester"></div><div><h1>Contact Lens Calculator</h1><p>Optometry · University of Manchester</p></div><span class="version">v0.9.1</span></div></header>
 <main class="wrap">
 <nav aria-label="Calculators" class="nav"><a href="index.html">Ocular refraction</a><a href="corneal-astigmatism.html">Corneal astigmatism</a><a href="axial-length.html">Axial length</a><a href="rigid-lens-simulator.html">Rigid lens simulator</a><a href="soft-toric-simulator.html">Soft toric lens simulator</a><a href="oxygen-transmissibility.html">Oxygen permeability and transmissibility</a><a aria-current="page" href="soft-lens-geometry.html">Soft lens geometry</a></nav>
 <section class="panel">
@@ -48,6 +48,15 @@
 <div class="equation"><span>s = x² / [r + √(r² − (1 − e²)x²)]</span><small>r = apical radius (mm), e = eccentricity, x = half chord (mm); s in mm. Multiply by 1000 for µm. For e = 0 this equals r − √(r² − x²).</small></div>
 <p class="note">The cornea is an axisymmetric conic until the limbus, then extrapolated as a straight tangent. Each lens is a single conic over its full diameter; commercial lenses use more complex peripheral geometry. Sag difference is lens sag minus model ocular sag at the <em>same</em> chord; positive means greater lens depth, not measured clearance or tightness. Centred radial overlap is half the difference between lens and corneal diameter, not a clinical coverage score. Lens flexure, material, thickness, lids, tear film and actual scleral shape are not modelled.</p><p id="worked-sag" class="note"></p></details>
 </div></section>
+<section class="panel sag-teaching drape-panel">
+<div class="panel-heading"><h2>How a soft lens drapes</h2><p>A soft lens can flex to follow the anterior ocular surface even when its unloaded curvature differs from that of the eye.</p></div>
+<div class="panel-body">
+<div class="drape-legend sag-legend"><span class="eye-key">Ocular surface</span><span class="drape-key">Soft lens</span></div>
+<canvas id="drape-plot" width="800" height="370" role="img" aria-label="Cross-section showing a soft contact lens above the cornea."></canvas>
+<div class="drape-controls"><button type="button" id="drape-play" class="secondary">Play animation</button><label for="drape-progress">Draping progress <input id="drape-progress" type="range" min="0" max="100" step="1" value="0"></label></div>
+<p id="drape-stage" class="drape-stage" aria-live="polite">Before application · undeformed lens</p>
+<p class="caption">Schematic illustration: the lens approaches the eye and flexes to follow the surface, including beyond the limbus. The motion and thickness are exaggerated. This is not a mechanical simulation or a prediction of lens fit.</p>
+</div></section>
 <section class="panel sag-teaching"><div class="panel-heading"><h2>From geometry to clinical assessment</h2></div><div class="panel-body">
 <p>Geometry is only one aspect of fit. In clinical assessment, record horizontal and vertical centration, corneal coverage, movement on blink, lag in different gaze directions and the push-up response. These are observations, not outputs of this geometric model.</p>
 <ul><li><a href="https://doi.org/10.1016/0141-7037(92)80031-T" target="_blank" rel="noopener">Young (1992), Ocular sagittal height and soft contact lens fit</a></li><li><a href="https://www.sciencedirect.com/science/article/pii/S1367048422002028" target="_blank" rel="noopener">Comparing calculated and measured ocular sagittal heights</a></li></ul>
@@ -55,6 +64,6 @@
 <details class="panel practice-panel"><summary>Test yourself <span>Optional practice</span></summary><div class="practice-body">
 <p class="practice-prompt" id="question"></p><form id="quiz"><div class="fields practice-fields"><label for="answer">Sag (µm)<input id="answer" type="number" min="0" step="any" required></label></div><div class="actions practice-actions"><button class="secondary practice-check" type="submit">Check answer</button><button class="secondary" type="button" id="next">New question</button></div></form><div id="feedback" class="practice-feedback" role="status" hidden></div>
 </div></details>
-<section class="teaching-context note"><strong>Teaching context:</strong> Session 04 · Fitting soft contact lenses. Explore the influence of diameter and back surface shape on sagittal depth and relate the model to clinical fitting observations.</section>
+<section class="teaching-context note"><strong>Teaching context:</strong> Session 04 · Fitting soft contact lenses. Explore the influence of diameter and back surface shape on sagittal depth and relate the model to clinical fitting observations. The draping concept is illustrated in the <a href="https://youtu.be/piHKxfh2Cso" target="_blank" rel="noopener">Session 04 parameters video</a>.</section>
 <footer>Educational prototype · No patient data is saved. Verify results independently before clinical use.<br><span class="credit">Developed by PB Morgan (2026)</span></footer>
 </main></body></html>

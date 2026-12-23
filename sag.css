@@ -6,3 +6,10 @@
 #sag-plot{width:100%;height:auto;display:block;background:#faf8fb;border:1px solid var(--line);border-radius:4px}
 .caption{font-size:12px;color:var(--muted);margin-top:8px}.sag-table{margin-top:15px}.sag-table th,.sag-table td{font-size:14px}.sag-common{margin-top:18px;border-left:4px solid #ffcc33;background:#fff8dc;padding:12px 14px;border-radius:4px;font-size:14px}.sag-common p{margin-top:5px}.sag-actions{flex-wrap:wrap;gap:8px}.sag-teaching{margin-top:20px}.sag-teaching ul{margin:10px 0 0;padding-left:20px}.sag-teaching li{margin-top:5px}.sag-teaching a{color:#660099}
 @media(max-width:830px){.sag-layout{grid-template-columns:1fr}.sag-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.sag-input.eye{grid-column:1/-1}}@media(max-width:500px){.sag-controls{grid-template-columns:1fr}.sag-input.eye{grid-column:auto}.sag-table th,.sag-table td{font-size:12px}.sag-table th,.sag-table td{padding:8px 3px}}
+.drape-panel #drape-plot{width:100%;height:auto;display:block;background:#f4f9fb;border:1px solid var(--line);border-radius:4px}
+.drape-key{color:#077f9d}
+.drape-controls{display:flex;align-items:center;gap:16px;margin-top:14px;flex-wrap:wrap}
+.drape-controls button{min-width:145px;min-height:44px}
+.drape-controls label{flex:1;min-width:160px;font-size:13px}
+.drape-controls input[type=range]{display:block;width:100%;min-height:30px;padding:0;margin:3px 0 0;accent-color:var(--purple,#660099)}
+.drape-stage{font-size:14px;font-weight:600;margin-top:10px;color:var(--navy)}
